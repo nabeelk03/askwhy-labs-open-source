@@ -4,6 +4,8 @@ Free, local-first experiments from The Ask Why Company LLC. Most work entirely i
 
 Download or clone this repository and open a tool's `index.html` in a modern browser. For Third Door, use a local static server (`python3 -m http.server 8080` from this directory), then open `http://localhost:8080/tools/third-door/`. Keep files together. No dependency installation or cloud account required.
 
+Third Door works offline when served locally. To invite a friend who is not running the same checkout, open [the hosted game](https://labs.theaskwhy.com/third-door/), select the same case and intended friend pack, then create a new invitation there. A localhost link does not connect to your device from theirs or transfer your progress.
+
 | Tool | Purpose |
 | --- | --- |
 | [Please Wave](tools/please-wave/index.html) | Bilingual pickup signal cards; not a live notification service. |
