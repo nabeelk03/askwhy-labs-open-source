@@ -1,0 +1,302 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'"><title>Back to the Hook · Find your place in a crochet round</title><style id="style">:root{color-scheme:light;--ink:#2b2133;--paper:#fffcf6;--green:#165e53;--light:#e6f4ed;--sub:#605663;--edge:#ddd5ce;--red:#973425;--rose:#f5e4d8;--violet:#533868}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);font:16px/1.5 ui-rounded,"Avenir Next",system-ui,sans-serif;color:var(--ink);-webkit-text-size-adjust:100%}
+main{max-width:1040px;margin:auto;padding:clamp(12px,3vw,30px);overflow-wrap:anywhere}
+header,nav,.row,.responses,.title,.actions,.presets,.track{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+header{padding:0 0 15px;border-bottom:1px solid var(--edge)}
+.brand{display:flex;align-items:center;gap:9px;font-size:19px;font-weight:780;letter-spacing:-.6px}
+.brand svg{width:38px;height:auto}
+.title{margin:22px 0 18px}
+h1,h2,h3,p{margin:0}
+h1,h2{font:500 clamp(1.95rem,4.8vw,3.35rem)/1.03 Georgia,serif;letter-spacing:-.04em;text-wrap:balance}
+h2{font-size:clamp(1.58rem,3.3vw,2.15rem);line-height:1.12}
+h3{font-size:1.05rem}
+p{margin-top:8px;color:var(--sub)}
+small,.small,.help{display:block;font-size:.88rem;color:var(--sub);font-weight:450;line-height:1.45}
+button,input,textarea{font:inherit;color:inherit;border:1px solid #b8aeb8;border-radius:10px;padding:9px 12px;max-width:100%;min-height:46px}
+button,summary{cursor:pointer;font-weight:680;line-height:1.25}
+button{background:white;touch-action:manipulation}
+button.primary{background:var(--green);color:white;border-color:transparent}
+button.flat{background:none;border:0;padding:6px;color:var(--violet);text-decoration:underline;text-underline-offset:3px;font-size:.94rem}
+button:disabled{opacity:.45;cursor:default}
+button:hover:not(:disabled){box-shadow:0 0 0 2px var(--violet)}
+:focus-visible{outline:3px solid #704aad;outline-offset:3px}
+[hidden]{display:none!important}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);align-items:start;gap:18px}
+.panel{min-width:0;background:white;border:1px solid var(--edge);border-radius:20px;padding:clamp(14px,2.5vw,25px)}
+.kicker{display:block;text-transform:uppercase;font-weight:800;font-size:.76rem;letter-spacing:.095em;color:var(--green);margin:0 0 10px}
+.pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(78px,25%);gap:12px}
+.counts{grid-template-columns:repeat(2,minmax(0,1fr));margin:14px 0}
+label{display:block;font-weight:690}
+label input{width:100%;background:#fffefa;display:block;margin:6px 0;font-size:1.15rem;font-variant-numeric:tabular-nums}
+input[aria-invalid=true]{border-color:var(--red)}
+.presets,.actions{justify-content:flex-start;gap:7px}
+.presets button{font-size:.88rem;padding:6px 10px;background:#faf7fb}
+.note,.hint{background:var(--light);color:#154a43;padding:12px 14px;border-radius:12px;margin-top:14px}
+.note{font-size:.95rem}
+.hint{background:#f7f3f9;color:#493656}
+.error{background:#fff2ea;color:var(--red)}
+hr{border:0;border-top:1px solid var(--edge);margin:20px 0}
+#out{background:#f7f2f9;border-color:#dfd2e7}
+#out .kicker{color:#604077}
+.responses{flex-wrap:nowrap;margin:18px 0 6px;align-items:stretch}
+.responses>button{display:flex;flex:1;flex-direction:column;align-items:center;padding:12px 6px;gap:6px;min-width:0;border-color:#c6b4d0;font-size:1.05rem}
+.responses svg{width:100%;max-width:146px}
+.responses button:hover{background:#fffdf5}
+.track{margin:16px 0 7px;font-size:.88rem}
+progress{display:block;width:100%;height:11px;accent-color:var(--green);margin-bottom:16px}
+.guide{display:grid;grid-template-columns:minmax(82px,31%) 1fr;gap:10px;align-items:center;background:white;border-radius:14px;margin:16px 0;padding:12px}
+.guide svg{max-width:100%;margin:auto}
+.guide strong{display:block}
+.guide p{margin:3px 0 0;font-size:.95rem}
+.actions .primary{flex:1}
+ol{margin:8px 0 0;padding-left:1.35em;font-size:.95rem}
+li{padding:4px 0}
+details{border-top:1px solid var(--edge);margin-top:14px;padding-top:12px}
+summary{padding:6px 0}
+footer{padding:0 0 8px}
+textarea{width:100%;margin:10px 0;resize:vertical}
+#note:not(:empty){position:fixed;bottom:12px;left:12px;right:12px;max-width:32rem;margin:auto;background:var(--ink);color:white;border-radius:12px;padding:12px;text-align:center;z-index:4}
+@media(max-width:760px){.wrap{grid-template-columns:minmax(0,1fr);gap:12px}.title{margin:14px 0}h1{font-size:2rem}#out{scroll-margin-top:6px}.title p{font-size:.94rem}.panel{border-radius:14px}header{padding-bottom:6px}nav{gap:5px}}
+@media(max-width:355px){.pair,.guide{grid-template-columns:minmax(0,1fr)}.responses{flex-direction:column}.guide svg{max-width:110px}}
+@media print{header,.title,button,#input,footer,#note,#status{display:none!important}main{padding:0}.wrap{display:block}.panel{border:0;background:white!important}details>*{display:block}}
+/*hook-end*/
+@media(max-width:790px){
+  main{container-type:inline-size}
+  @container(max-width:19rem){
+    header{height:auto;flex-wrap:wrap;padding-block:.4rem;gap:.25rem}
+    header :is(.stamp,.mast,.private){max-width:100%;text-align:left}
+    .open,.sides,.import{flex-wrap:wrap}
+    .import button{max-width:100%;padding-inline:.3rem}
+  }
+}
+</style></head><body><main><div id="app"><noscript><h1>Back to the Hook</h1><p>This tool needs JavaScript. Open the saved HTML file in a browser to find the next stitch.</p></noscript></div></main><div id="status" class="sr" role="status"></div><div id="note" role="status"></div><script id="head-start" type="application/json">"\u003c!doctype html>\u003chtml lang=\"en\">\u003chead>\u003cmeta charset=\"utf-8\">\u003cmeta name=\"viewport\" content=\"width=device-width,initial-scale=1\">\u003cmeta name=\"referrer\" content=\"no-referrer\">\u003cmeta http-equiv=\"Content-Security-Policy\" content=\"default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'\">\u003ctitle>Back to the Hook · Find your place in a crochet round\u003c/title>\u003cstyle id=\"style\">"</script><script id="logic">function decode(line,reps){
+ const valid=(n,cap)=>/^\d{1,4}$/.test(String(n).trim())&&Number(n)>=1&&Number(n)<=cap
+ if(!valid(reps,500))return {error:'Enter 1 to 500 repeats.'}
+ if(typeof line!=='string'||line.length>400)return {error:'Use up to 400 characters for the repeat.'}
+ if(!line.trim())return {error:'Enter one repeat, such as 2 sc, inc.'}
+ let seq=''
+ const tokens=line.toLowerCase().split(',')
+ for(let j=0;j<tokens.length;j++){
+   const token=tokens[j].trim(),m=token.match(/^(?:(\d{1,3})\s*)?(sc2tog|sc|inc|dec)$/)
+   if(!m||m[1]&&!valid(m[1],500))return {error:'Check item '+(j+1)+'. Use sc, inc or dec with commas between them. Put a count first, as in 2 sc.'}
+   const k=Number(m[1]||1)
+   if((seq.length+k)*Number(reps)>500)return {error:'Use up to 500 instructions in the whole round, counting each inc or dec once.'}
+   seq+=({sc:'S',inc:'I',dec:'D',sc2tog:'D'})[m[2]].repeat(k)
+ }
+ return {seq,reps:Number(reps)}
+}
+function recover(seq,reps,made=null,left=null){
+ if(typeof seq!=='string'||!seq.length||/[^SID]/.test(seq)||!Number.isInteger(reps)||reps<1||seq.length*reps>500)throw Error('Invalid round')
+ const ops=seq.repeat(reps)
+ let bases=0
+ const turns=[]
+ for(let i=0;i<ops.length;i++){
+   const op=ops[i],item={op,repeat:Math.floor(i/seq.length)+1,slot:i%seq.length+1,base:1+bases,part:1}
+   turns.push(item)
+   if(op==='I')turns.push({...item,part:2})
+   bases+=op==='D'?2:1
+ }
+ const points=turns.concat(null).map((next,n)=>{
+   const used=next?next.base-1+(next.part===2?1:0):bases
+   return {made:n,left:bases-used,next}
+ })
+ const wrong=[made,left].some(v=>v!==null&&(!Number.isSafeInteger(v)||v<0))
+ const state=wrong?'invalid':made===null&&left===null?'blank':'count'
+ const matches=state==='count'?points.filter(p=>(made===null||p.made===made)&&(left===null||p.left===left)):[]
+ return {state,matches,points,bases,total:turns.length}
+}
+function sketch(kind,action=false){
+ const old=kind==='D'?[40,104]:[72],tops=kind==='2'?[44,100]:[72]
+ const yarn=(path,color,w=9)=>`<path d="${path}" fill="none" stroke="${color}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`
+ const base=old.map(x=>yarn(`M${x-25} 90 q25 -19 50 0 q-25 19 -50 0Z`,'#ab8d78',7)).join('')
+ const stems=tops.map((x,i)=>{
+   const c=action&&i===tops.length-1?'#146759':'#633c7b'
+   return yarn(`M${x-18} 20 Q${x-17} 32 ${x} 53 Q${x+17} 32 ${x+18} 20`,c,10)+old.map(b=>yarn(`M${x} 53 Q${x} 64 ${b} 88`,c,7)).join('')
+ }).join('')
+ return `<svg viewBox="0 0 144 110" role="img" aria-label="${kind==='D'?'One new stitch across two old bases':kind==='2'?'Two new stitches enter the same old base':'One new stitch enters one old base'}">${base}${stems}</svg>`
+}
+function direction(t){
+ if(!t)return ['This round is complete.','Check the total before moving the marker.','']
+ const b=t.base
+ if(t.op==='D')return ['Decrease across the next two bases.','Use old stitches '+b+' and '+(b+1)+' together for one new stitch. Follow your pattern’s decrease method.','D']
+ if(t.op==='S')return ['Single crochet in the next base.','Work one sc into old stitch '+b+'.','1']
+ if(t.part===1)return ['Start an increase.','Work one sc into old stitch '+b+'. The second sc will go into that same base.','1']
+ return ['Go back into the same base.','Make one more sc in old stitch '+b+' to finish the increase. Leave the next base untouched for now.','2']
+}
+function showResults(info,r,idx){
+ const {seq,reps}=info,{total,bases,points}=r
+ const p=points[idx],t=p.next,[title,body,icon]=direction(t)
+ const word=(x,n)=>x+' '+n+(x===1?'':'s')
+ const nextSteps=points.slice(idx+1,idx+4).filter(v=>v.next).map(v=>{
+   const q=v.next
+   const msg=q.op==='S'?'1 sc into base '+q.base:q.op==='D'?'Decrease across bases '+q.base+' and '+(q.base+1):q.part===1?'Begin increase in base '+q.base:'Finish increase in that same base '+q.base
+   return '<li>'+msg+' <small>Repeat '+q.repeat+' of '+reps+'</small></li>'
+ }).join('')
+ const detail=t?`<div class="guide">${sketch(icon,true)}<div><strong>New stitch ${idx+1} of ${total}</strong><p>${body}</p></div></div>`:`<p>${total} completed stitches should use all ${word(bases,'base')}. Check the count against your pattern.</p>`
+ return `<div class="kicker">${t?'Repeat '+t.repeat+' of '+reps+' &nbsp;·&nbsp; Step '+t.slot+' of '+seq.length:'End of round'}</div>
+ <h2>${title}</h2>${detail}
+ <div class="track"><b>${idx} of ${total} made</b><span>${p.left} untouched of ${bases}</span></div>
+ <progress value="${idx}" max="${total}" aria-label="New stitches completed"></progress>
+ <div class="actions">${t?'<button class="primary" id="forward">Made this stitch →</button>':''}<button class="flat" id="restore">Back to my count</button></div>
+ ${nextSteps?'<details><summary>After this stitch</summary><ol start="'+(idx+2)+'">'+nextSteps+'</ol></details>':''}
+ <p class="small">These steps assume the stitches so far follow the repeat. If the fabric disagrees, pause and check the last repeat.</p>`
+}
+function shell(front,scripts,seed){
+  const doc='<bo'+'dy><ma'+'in><div id="app"><noscript><h1>Back to the Hook</h1><p>This tool needs JavaScript. Open the saved HTML file in a browser to find the next stitch.</p></noscript></div></ma'+'in><div id="status" class="sr" role="status"></div><div id="note" role="status"></div>'
+  const end='<'+'/script>'
+  return doc+'<script id="head-start" type="application/json">'+JSON.stringify(front).replace(/</g,'\\u003c')+end+'<script id="logic">'+scripts+end+'<script>boot('+seed+')'+end+'</bo'+'dy></html>'
+}
+function boot(seed){
+'use strict'
+const $=id=>document.getElementById(id),root=$('app')
+const example=()=>({line:'2 sc, inc',copies:'6',made:'',left:'9',demo:true,choice:null,extra:0})
+const blank=()=>({line:'',copies:'1',made:'',left:'',demo:false,choice:null,extra:0})
+let s=seed||example(),other=null,r,info,idx=null,anchor=null,undo=null,timer
+const count=v=>v.trim()===''?null:/^\d{1,4}$/.test(v.trim())?Number(v):NaN
+function notice(t){
+ clearTimeout(timer);$('note').textContent=t
+ if(t)timer=setTimeout(()=>$('note').textContent='',5600)
+}
+function layout(){
+root.innerHTML=`<header><div class="brand"><svg aria-hidden="true" viewBox="0 0 38 38" fill="none"><rect width="38" height="38" rx="12" fill="#533868"/><path d="M7 11q2 8 6 12q4-4 6-12q2 8 6 12q4-4 6-12M13 23l6 6 6-6" stroke="#ffefdf" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>Back to the Hook</div>
+ <nav><button id="undo" class="flat">Undo</button><button class="flat" id="save">Save my round</button></nav></header>
+ <div class="title"><div><h1>Back to the Hook</h1><p>Find your place in a continuous single crochet round.</p></div>
+ <button class="primary" id="swap">${s.demo?(other?'Back to my round':'Use my round'):'Try the example'} →</button></div>
+ <div class="wrap"><section class="panel" id="input">
+ <div class="kicker">${s.demo?'Example':'My round'} &nbsp;·&nbsp; US terms</div>
+ <div class="pair"><label>One repeat<input id="line" autocomplete="off" spellcheck="false" placeholder="2 sc, inc" aria-describedby="syntax"></label>
+ <label>Repeats<input id="copies" inputmode="numeric" autocomplete="off"></label></div>
+ <div class="presets"><button id="sc">+ sc</button><button id="inc">+ inc</button><button id="dec">+ dec</button><button id="clear" class="flat">Clear line</button></div>
+ <p class="help" id="syntax">Separate steps with commas. Use 2 sc for one single crochet in each of two bases, inc for two in one, and dec or sc2tog for two bases together.</p>
+ <div class="note" id="total"></div>
+ <hr><h3>Count whichever side is easier.</h3><p class="note" id="progressInfo" hidden></p>
+ <p class="small">You need a reliable round marker. Finish the individual stitch on your hook first. Leave any unknown count blank.</p>
+ <div class="pair counts">
+ <label>New made<input id="made" aria-describedby="newhelp" placeholder="?" inputmode="numeric" autocomplete="off"><small id="newhelp">Completed V’s from the first stitch through the last one made. Exclude the live loop.</small></label>
+ <label>Old left<input id="left" aria-describedby="oldhelp" placeholder="?" inputmode="numeric" autocomplete="off"><small id="oldhelp">Untouched bases before the marker. A base used even once is already taken.</small></label>
+ </div>
+ <div class="row"><button class="primary" id="jump">Check my place ↓</button><button id="reset" class="flat">Clear counts</button></div>
+ </section>
+ <section id="out" class="panel" aria-label="Your place" tabindex="-1"></section></div>
+ <footer><details><summary>When will this work?</summary>
+ <p>Use one continuous round, worked in order from its known beginning. Enter just the steps inside the repeat. For a staggered round you can type the entire sequence once with Repeats set to 1.</p>
+ <p>Count a two-stitch increase as two new stitches, even though the two go into the same old stitch. A decrease contributes one new stitch. Always check the definition in your own pattern.</p>
+ <p>This assumes the previous round has the right number of stitches and there are no mistakes so far. It cannot locate a missing marker, a dropped stitch or a wrong increase by itself. This tool cannot interpret chains, joins, skipped stitches, clusters, post stitches or nested repeats. Use another method for those rounds.</p></details>
+ <details id="offline"><summary>Keep a copy of this round</summary><p>Use Save my round to download the tool with this round. The page keeps your edits in this tab only. If downloads are blocked, copy the complete text below to a plain text file called Back-to-the-Hook.html and open it with a browser.</p>
+ <button id="select">Select offline HTML</button><textarea hidden readonly id="code" rows="4" aria-label="Standalone source"></textarea></details></footer>`
+ for(let k of ['line','copies','made','left'])$(k).value=s[k]
+ solveView()
+}
+function output(body){
+ $('out').innerHTML=body
+ $('status').textContent=$('out').querySelector('h2').textContent
+ $('undo').disabled=undo===null
+ $('save').disabled=$('select').disabled=!!info.error||r?.state==='invalid'||(r?.state==='count'&&!r.matches.length)
+ $('code').hidden=true
+}
+function stop(title,reason){
+ output('<div class="kicker">Check the count</div><h2>'+title+'</h2><p>'+reason+'</p><p class="small">You can leave one side blank. Confirm the marker and the previous round’s total before continuing.</p>')
+}
+function solveView(){
+ info=decode(s.line,s.copies)
+ idx=null;anchor=null;r=null
+ $('progressInfo').hidden=s.extra===0
+ $('progressInfo').textContent='You have advanced '+s.extra+' since these counts. Editing any field takes you back to your counts.'
+ $('line').setAttribute('aria-invalid',String(!!info.error&&!info.error.includes('repeats')))
+ $('copies').setAttribute('aria-invalid',String(!!info.error&&info.error.includes('repeats')))
+ $('total').className='note'
+ if(info.error){
+   $('total').textContent=info.error
+   if(s.line!=='')$('total').classList.add('error')
+   output('<div class="kicker">Start here</div><h2>What does the pattern say?</h2><p>Enter a repeat and how many times it appears in this round. For example, <b>2 sc, inc</b> repeated <b>6</b> times uses 18 old stitches and makes 24 new ones.</p>');return
+ }
+ const made=count(s.made),left=count(s.left)
+ r=recover(info.seq,info.reps,made,left)
+ $('total').textContent='Whole round · '+r.bases+' old → '+r.total+' new'
+ for(let k of ['made','left'])$(k).setAttribute('aria-invalid',String(Number.isNaN(count(s[k]))))
+ if(r.state==='blank'){
+   output('<div class="kicker">From the marker</div><h2>One count is enough to start.</h2><p>Count the stitches you have made so far or the old stitches you haven’t touched. Use both counts for a cross-check.</p>');return
+ }
+ if(r.state==='invalid')return stop('Use whole numbers.','Enter 0 or a positive whole number, with up to four digits.')
+ if(!r.matches.length){
+   let reason='These counts cannot occur together in this repeat.'
+   if(made>r.total||left>r.bases)reason='The round allows at most '+r.total+' new stitches and '+r.bases+' untouched old bases.'
+   else if(left!==null&&!r.points.some(p=>p.left===left))reason='A decrease uses two old bases together, so '+left+' untouched cannot occur between completed stitches here.'
+   if(made!==null&&made<=r.total&&left!==null)reason+=' With '+made+' new, expect '+r.points[made].left+' untouched.'
+   return stop('The counts don’t fit.',reason)
+ }
+ if(r.matches.length===2&&s.choice===null){
+   const [a,b]=r.matches
+   output(`<div class="kicker">Two places fit</div><h2>One stitch or two in the last base?</h2>
+   <p>You’ve reached an increase in old stitch ${a.next.base}. Look at the most recent base you worked into. How many new stitches go into that same hole?</p>
+   <div class="responses"><button id="one">${sketch('1')}One stitch<small>${a.made} made</small></button><button id="two">${sketch('2')}Two stitches<small>${b.made} made</small></button></div>
+   <p class="small">These drawings show how the stitches connect. If you’re unsure, count the new V’s from your marker and fill in New made.</p><button class="flat" id="notSure">I’ll count the new stitches →</button>`);return
+ }
+ anchor=r.matches.length===1?r.matches[0].made:r.matches[s.choice].made
+ idx=Math.min(r.total,anchor+s.extra)
+ output(showResults(info,r,idx)+(r.matches.length===2&&s.extra===0?'<button class="flat" id="recheck">Check that last base again</button>':''))
+}
+function saved(){
+ const seed=JSON.stringify({...s,demo:false}).replace(/</g,'\\u003c').replace(/>/g,'\\u003e').replace(/&/g,'\\u0026')
+ const front=JSON.parse($('head-start').textContent)
+ return front+$('style').textContent.split('/*hook-end*/')[0]+'/*hook-end*/</sty'+'le></he'+'ad>'+shell(front,$('logic').textContent,seed)
+}
+function download(){
+ try{
+  const url=URL.createObjectURL(new Blob([saved()],{type:'text/html;charset=utf-8'})),a=document.createElement('a')
+  a.href=url;a.download='Back-to-the-Hook.html';document.body.appendChild(a);a.click();a.remove()
+  setTimeout(()=>URL.revokeObjectURL(url),50000)
+  notice('If the download is blocked, open Keep a copy below.')
+ }catch(e){$('offline').open=true;notice('Copy the offline HTML instead.')}
+}
+let typing=null
+function remember(k=null){
+ if(k===null||typing!==k)undo=JSON.stringify({s,other})
+ typing=k;notice('')
+}
+function clearGuess(){s.choice=null;s.extra=0}
+function look(){
+ $('out').focus({preventScroll:true});$('out').scrollIntoView({block:'nearest'})
+}
+root.addEventListener('input',e=>{
+ const id=e.target.id
+ if(!['line','copies','made','left'].includes(id))return
+ remember(id);s[id]=e.target.value;clearGuess();solveView()
+})
+root.addEventListener('change',()=>{typing=null})
+root.addEventListener('click',e=>{
+ const b=e.target.closest('button')
+ if(!b||b.disabled)return
+ const id=b.id
+ if(id==='save'){download();return}
+ if(id==='select'){$('code').value=saved();$('code').hidden=false;$('code').focus();$('code').select?.();return}
+ if(id==='notSure'){$('made').focus();return}
+ if(id==='jump'){look();return}
+ if(id==='undo'){
+   if(undo){({s,other}=JSON.parse(undo));undo=null;typing=null;layout();look();notice('Last change undone.')}
+   return
+ }
+ remember()
+ if(id==='swap'){
+   const next=other||(s.demo?blank():example());other=s;s=next;layout();$('line').focus();return
+ }
+ if(['sc','inc','dec','clear','reset'].includes(id)){
+   if(id==='reset'){s.made='';s.left=''}
+   else if(id==='clear')s.line=''
+   else s.line=(s.line.trim()?s.line.trim().replace(/,\s*$/,'')+', ':'')+id
+   clearGuess()
+   for(let k of ['line','made','left'])$(k).value=s[k]
+   solveView();if(id==='reset')$('made').focus()
+   return
+ }
+ if(id==='one'||id==='two')s.choice=id==='one'?0:1
+ if(id==='restore'||id==='recheck')clearGuess()
+ if(id==='forward'&&idx!==null&&idx<r.total)s.extra++
+ solveView()
+ if(id==='forward'&&$('forward'))$('forward').focus({preventScroll:true})
+ else look()
+})
+layout()
+}</script><script>boot(null)</script></body></html>

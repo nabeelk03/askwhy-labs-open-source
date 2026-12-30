@@ -1,0 +1,567 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'"><title>Table Marks · Board game accessibility planner</title><style id="style">*{box-sizing:border-box}
+:root{--paper:#f7f6ee;--ink:#162d29;--sub:#455c55;--forest:#103d35;--tint:#dff3e5;--edge:#c8d0c7;--flame:#d34b2c;--lemon:#e0f5ab;--mono:ui-monospace,Menlo,Consolas,monospace}
+body{margin:0;color:var(--ink);background:var(--paper);font:1rem/1.45 system-ui,-apple-system,"Segoe UI",sans-serif}
+#app{width:min(1100px,92%);margin:auto}
+button,select,input{font:inherit;color:inherit;accent-color:var(--forest)}
+input,button,select{border:1px solid #81968b;border-radius:10px;background:white;min-height:44px}
+button,select,input[type=checkbox],label:has(input[type=checkbox]){cursor:pointer}
+button{font-weight:680;padding:9px 16px;letter-spacing:-.015em}
+button:disabled{opacity:.48;cursor:default}
+button:hover:not(:disabled),select:hover{border-color:currentColor}
+button:active:not(:disabled){transform:translateY(1px)}
+button:focus-visible,select:focus-visible,input:focus-visible,[tabindex]:focus-visible{outline:3px solid #ed6c2b;outline-offset:3px}
+button.text{padding:3px 0;border:0;background:none;font-size:.9rem;text-decoration:underline;text-underline-offset:4px;text-decoration-color:currentColor}
+button.text:hover:not(:disabled){text-decoration-thickness:2px}
+button.solid{background:var(--forest);border:1px solid var(--forest);color:white;min-height:50px}
+button.solid:hover{background:#095747}
+button.wide{width:100%}
+header,.row,footer,.intro,.brand,.disclose,.links,.switch,.nav,.hint{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+header{padding:19px 0 16px;border-bottom:1px solid var(--edge)}
+.brand{font-size:1.28rem;font-weight:810;letter-spacing:-.055em}
+.logo{display:grid;grid-template-columns:repeat(2,15px);gap:1px;transform:rotate(-8deg);background:var(--forest);padding:4px;border-radius:10px}
+.logo svg{width:15px;height:15px;fill:#fffdf3}
+.logo svg:nth-child(2){fill:#f8a67b}
+.logo svg:first-child{fill:var(--lemon)}
+.intro{margin:30px 0 22px;align-items:center}
+h1,h2,h3,p,ul{margin:0}
+h1,.felt h2,.empty h2{font:normal clamp(2.35rem,5vw,4.35rem)/1.07 Georgia,"Times New Roman",serif;letter-spacing:-.055em;text-wrap:balance}
+h2{font-size:1.42rem;line-height:1.2;letter-spacing:-.035em}
+h3{font-size:1.12rem;line-height:1.3;letter-spacing:-.02em}
+.intro p{font-size:1.07rem;color:var(--sub);margin:10px 0 0}
+.switch{flex-direction:column;gap:0}
+#switch{background:var(--lemon);border:1.5px solid var(--forest);border-radius:30px;box-shadow:0 3px 0 var(--forest);padding:11px 21px}
+#undo{margin-top:4px}
+.hint{border-radius:10px;padding:11px 16px;margin-bottom:18px;background:#eee9d9;color:#39443a;font-size:.93rem;justify-content:flex-start;gap:6px 14px}
+.hint b,.kicker{font:700 .75rem/1.3 var(--mono);letter-spacing:.11em;text-transform:uppercase}
+.hint b{color:#953a1f}
+.workspace{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);gap:20px;align-items:start}
+.workspace>*{min-width:0}
+.card{border-radius:23px;background:#fff;border:1px solid var(--edge);box-shadow:0 3px 0 #162d290a}
+.controls,.actions,.empty{padding:clamp(18px,2.55vw,30px)}
+.output{scroll-margin:12px}
+.controls>.row:first-child{min-height:32px}
+#view{display:none}
+.settings{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:19px 0 10px}
+label{font-size:.9rem;font-weight:650;min-width:0}
+label,select,input:not([type=checkbox]){display:block;width:100%}
+input:not([type=checkbox]),select{min-width:0;margin:6px 0 0;padding:8px 10px;font-weight:500;font-size:1rem}
+select{font-weight:650;background:#fdfdf9}
+.disclose{border:0;font-size:.93rem;font-weight:650;background:none;text-align:left;padding:6px 0;gap:5px;width:100%;flex-wrap:nowrap}
+.disclose span:last-child{font-size:1.45rem;font-weight:400}
+.disclose:hover{text-decoration:underline}
+.pairsTitle{margin-top:11px;padding-top:13px;border-top:1px solid #dce0d8}
+.sub,.caution,.proof,.trial{font-size:.925rem;color:var(--sub);line-height:1.48}
+.caution{padding:15px 10px;font-size:.84rem}
+.pairs{margin:16px 0 10px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(127px,100%),1fr));gap:8px}
+.pair{padding:11px 10px;display:flex;justify-content:space-between;gap:4px;align-items:center;text-align:left;border:1.5px solid #a0afa6;min-height:74px;min-width:0}
+.pair b{font-weight:730;white-space:nowrap}
+.pair small{display:block;line-height:1.25;font-size:.78rem;font-weight:500;color:var(--sub);margin-top:4px;overflow-wrap:anywhere;letter-spacing:0}
+.pair i{flex:none;display:grid;place-items:center;font:700 16px/1 system-ui;width:23px;height:23px;border-radius:50%;border:1px solid #96a99e}
+.pair[aria-pressed=true]{background:var(--tint);border-color:var(--forest);box-shadow:inset 0 0 0 1px var(--forest)}
+.pair[aria-pressed=true] i{background:var(--forest);color:white;border-color:var(--forest)}
+.all,.flags label{display:flex;align-items:center;gap:9px;min-height:44px;width:auto}
+input[type=checkbox]{min-height:0;width:20px;height:20px;margin:0;border-radius:4px;flex:none}
+.indent{margin:-4px 0 2px 29px;font-size:.87rem}
+#editor{border-radius:15px;background:#f2f4ee;padding:14px;margin:4px 0 16px}
+.editrow{display:grid;grid-template-columns:27px minmax(0,1fr) minmax(62px,25%);gap:0 10px;align-items:center;margin-top:12px;border-top:1px solid var(--edge);padding-top:12px}
+.editrow strong{margin-top:24px;display:grid;place-items:center;width:27px;height:27px;border-radius:50%;background:var(--forest);color:white;font-size:.85rem}
+.flags{display:flex;gap:22px;grid-column:2/-1;flex-wrap:wrap}
+.flags label{font-weight:530}
+[aria-invalid=true]{border:2px solid #a72916;background:#fff0e9}
+.felt{background-color:var(--forest);background-image:radial-gradient(#ffffff0e 1px,transparent 1px);background-size:10px 10px;color:#fff;border-radius:22px 22px 0 0;padding:clamp(20px,2.6vw,32px) clamp(18px,2.6vw,32px) 12px}
+.kicker{color:var(--lemon);letter-spacing:.125em}
+.stamp{border:1px solid #ffffff63;color:#fffff1;border-radius:22px;font-size:.8rem;font-weight:650;padding:3px 11px}
+.felt h2,.empty h2{font-size:clamp(2rem,3.9vw,3.55rem);margin:13px 0 9px;color:#fffdf3}
+.felt p{color:#e2f0e9;font-size:.96rem;line-height:1.5;overflow-wrap:anywhere}
+.tokens{display:flex;justify-content:center;flex-wrap:wrap;gap:24px 10px;list-style:none;padding:26px 0 20px}
+.tokens li{display:flex;flex-direction:column;align-items:center;gap:3px;flex:1 1 21%;text-align:center;max-width:48%;min-width:70px;font-size:.91rem;line-height:1.3}
+.tokens b{max-width:100%;overflow-wrap:anywhere;color:white}
+.tokens li>span{color:#d8ede2;font-size:.88rem}
+.token{width:clamp(62px,6.5vw,82px);aspect-ratio:1;border-radius:50%;background:var(--color);margin:0 auto 15px;display:grid;place-items:center;position:relative;border:1px solid #ffffff3d;box-shadow:inset 0 3px 0 #ffffff52,0 5px 0 color-mix(in srgb,var(--color) 60%,black),0 9px 0 #0004,0 12px 14px #0003}
+.token:before{content:"";position:absolute;inset:7%;border-radius:50%;border:1px solid #0002;box-shadow:inset 0 2px 3px #0001,0 1px 1px #fff4}
+.token span{width:52%;aspect-ratio:1;border-radius:2px;background:white;padding:2px;box-shadow:0 2px 2px #0005;display:grid;place-items:center;transform:rotate(-5deg)}
+.token svg{width:100%;height:100%}
+.spares,.links{border-top:1px solid #ffffff42;padding-top:10px}
+.spares{margin:0 0 14px}
+.links{padding-top:5px;gap:0 12px}
+.links button.text{color:#f1faed;font-size:.86rem}
+.proof{border-top:1px solid #ffffff40;padding:14px 0 8px}
+.proof p{font-size:.88rem}
+.proof ul{padding:6px 0 10px}
+.proof li{list-style:none;display:flex;justify-content:space-between;font-size:.88rem;color:white;border-bottom:1px dashed #ffffff44;padding:5px 0}
+.proof p+p{margin-top:8px}
+.actions{padding-top:15px;padding-bottom:19px}
+.kitopts{margin:15px 0}
+.footnote{text-align:center;font-size:.81rem;margin:9px 0 0}
+.trial{margin-top:14px;background:#f4f6ed;padding:16px;border-radius:12px}
+.trial ol{padding-left:20px;margin:10px 0}
+.trial li+li{margin-top:7px}
+.trial [aria-pressed=true]{background:var(--lemon)}
+#pdf{margin-top:14px}
+.kitopts+#pdf{margin-top:0}
+.empty h2{color:var(--ink)}
+.empty p{margin:8px 0 18px}
+.empty .kicker{color:#91341c}
+footer{padding:18px 0 25px;border-top:1px solid var(--edge);margin-top:27px;font-size:.8rem;color:var(--sub)}
+.sr{position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+#note:not(:empty){background:var(--ink);color:white;position:fixed;bottom:14px;left:50%;transform:translateX(-50%);font-size:.9rem;line-height:1.5;padding:13px 18px;border-radius:12px;width:max-content;max-width:92%;box-shadow:0 8px 24px #0002;pointer-events:none}
+[hidden]{display:none!important}
+@media(max-width:820px){
+  #app{width:min(94%,610px)}
+  .workspace{grid-template-columns:1fr;gap:12px}
+  #view{display:inline}
+  .intro{margin:20px 0 16px;gap:16px}
+  .intro p{font-size:1rem}
+  .switch{flex-direction:row;gap:12px}
+  .token{width:clamp(56px,14vw,75px)}
+  .caution{padding:10px 4px 3px}
+  .hint{margin-bottom:12px}
+  .felt h2{font-size:clamp(2.05rem,8vw,3.25rem)}
+  header{padding:10px 0}
+  .many li{flex-basis:21%}
+}
+@media(max-width:520px){
+  #app{width:calc(100% - 26px)}
+  .controls{padding:16px}
+  .pairs{grid-template-columns:1fr}
+  .pair{min-height:50px;padding:10px 13px}
+  .pair span{display:flex;align-items:center;gap:13px;flex-wrap:wrap}
+  .pair small{font-size:.87rem;margin:0;flex:1 1 80px}
+  .settings{margin:12px 0 6px}
+  .kitopts{margin:12px 0}
+  .tokens{gap:20px 8px}
+  .tokens li{min-width:66px}
+  .tokens.many li{flex-basis:28%}
+  .flags{gap:0 13px;grid-column:1/-1;justify-content:center}
+  .brand{font-size:1.15rem}
+  .hint{display:block;font-size:.9rem;padding:10px 13px}
+  .hint b{margin-right:7px}
+  .links button.text{font-size:.82rem}
+  .felt{padding:18px 16px 8px}
+  .pairsTitle{padding-top:7px;margin-top:5px}
+  #editor{padding:10px}
+}
+@media(min-width:821px)and(min-height:825px){.output{position:sticky;top:15px}.output:has(.many,.trial,.proof:not([hidden])){position:static}}
+@media(forced-colors:active){.token span,.logo{forced-color-adjust:none}.pair[aria-pressed=true]{border:3px solid Highlight}.token{border:2px solid CanvasText}}
+@media print{body{background:white}header,.intro,.hint,.workspace>div,.links,.actions,footer,#note,.stamp{display:none!important}.workspace{display:block}.felt,.felt h2,.felt p,.tokens b,.tokens li>span,.kicker{color:black;background:white}.token,.token span{border:1px solid black;box-shadow:none}}
+.badcount{grid-column:2/-1;color:#9a2614;font-size:.85rem}
+#quick,#jump{display:none}
+.nav{gap:16px}
+input,select,.card,.editrow>label,.controls,.settings>label,.row>*,button,.hint{min-width:0;overflow-wrap:anywhere}
+@media(max-width:820px){
+ #jump{display:block;margin-top:10px}
+ #quick{display:flex;flex-wrap:wrap;width:100%;align-items:center;justify-content:space-between;gap:6px 14px;background:var(--forest);color:#fff;padding:13px 16px;margin:0 0 12px;text-align:left}
+ #quick>span:first-child::after{content:" ↓"}
+ .quickline{display:flex;align-items:center;flex-wrap:wrap;gap:6px 11px}
+ .quickline>span{display:flex;align-items:center;gap:4px;color:#dcece3;font-weight:400;font-size:.87rem}
+ .quickline b{color:white}
+ .quickline svg{background:#fff;width:20px;height:20px;border-radius:2px}
+}
+@media(max-width:380px){.nav{gap:10px}.brand{gap:6px}.nav button.text{font-size:.82rem}.logo{grid-template-columns:repeat(2,12px)}.logo svg{width:12px;height:12px}}
+@media print{#quick,#jump{display:none!important}}
+
+#offline{font-size:.85rem;color:var(--sub);padding:0 0 19px}
+#offline p{margin:9px 0}
+#offline summary{cursor:pointer;width:fit-content}
+#code{display:block;max-width:100%;width:100%;margin-top:10px;resize:vertical;background:white;color:var(--ink);border:1px solid var(--edge);border-radius:10px}
+#code[hidden]{display:none}
+@media print{#offline{display:none}}
+
+/*table-marks-end*/
+@media(max-width:790px){
+  main{container-type:inline-size}
+  @container(max-width:19rem){
+    header{height:auto;flex-wrap:wrap;padding-block:.4rem;gap:.25rem}
+    header :is(.stamp,.mast,.private){max-width:100%;text-align:left}
+    .open,.sides,.import{flex-wrap:wrap}
+    .import button{max-width:100%;padding-inline:.3rem}
+  }
+}
+</style></head><body><main><div id="app"><noscript><h1>Table Marks</h1><p>This tool needs JavaScript. Open the saved HTML file in a browser to choose sets and print labels.</p></noscript></div></main><div id="status" class="sr" role="status"></div><div id="note" role="status"></div><script id="head-start" type="application/json">"\u003c!doctype html>\u003chtml lang=\"en\">\u003chead>\u003cmeta charset=\"utf-8\">\u003cmeta name=\"viewport\" content=\"width=device-width,initial-scale=1\">\u003cmeta name=\"referrer\" content=\"no-referrer\">\u003cmeta http-equiv=\"Content-Security-Policy\" content=\"default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'\">\u003ctitle>Table Marks · Board game accessibility planner\u003c/title>\u003cstyle id=\"style\">"</script><script id="logic">function solve({n,k,costs,edges,required,protected:fixed,all}){
+  const members=m=>Array.from({length:n},(_,i)=>i).filter(i=>m>>i&1)
+  const mask=ids=>ids.reduce((m,i)=>m|(1<<i),0)
+  const must=mask(required), locked=mask(fixed), links=edges.map(mask)
+  let best=null, checked=0, ties=0, second=null
+  for(let team=1;team<1<<n;team++){
+    if((team&must)!==must)continue
+    const use=members(team)
+    if(use.length!==k)continue
+    checked++
+    const active=links.filter(pair=>(team&pair)===pair)
+    for(let m=team;;m=(m-1)&team){
+      if(!(m&locked)&&active.every(pair=>pair&m)){
+        const mark=members(m), cost=mark.reduce((s,i)=>s+costs[i],0)
+        const rank=cost*10+mark.length
+        const plan={use,mark,cost,rank}
+        if(!best||rank<best.rank){
+          second=best;best=plan;ties=1
+        }else if(rank===best.rank){
+          ties++
+          if(m<mask(best.mark)&&team===mask(best.use))best=plan
+        }else if(!second||rank<second.rank)second=plan
+      }
+      if(!m||all)break
+    }
+  }
+  return best&&{...best,checked,ties,second}
+}
+function marks(){
+  const rect=(x,y,w,h)=>[[x,y],[x+w,y],[x+w,y+h],[x,y+h]]
+  const polar=(n,r,inner=r)=>Array.from({length:n},(_,i)=>{
+    const theta=i*2*Math.PI/n,rad=i%2?inner:r
+    return [50+Math.round(Math.sin(theta)*rad),50-Math.round(Math.cos(theta)*rad)]
+  })
+  return [
+    ['Stripe',[rect(36,10,28,80)]],
+    ['Dot',[polar(24,35)]],
+    ['Triangle',[[[50,8],[93,86],[7,86]]]],
+    ['Plus',[[[37,9],[63,9],[63,37],[91,37],[91,63],[63,63],[63,91],[37,91],[37,63],[9,63],[9,37],[37,37]]]],
+    ['Frame',[rect(11,11,78,78),rect(28,28,44,44)]],
+    ['Twin bars',[rect(19,12,22,76),rect(59,12,22,76)]],
+    ['Star',[polar(10,46,22)]],
+    ['Steps',[rect(10,10,38,38),rect(52,52,38,38)]]
+  ]
+}
+function pdfKit(data,out,symbols,mm,paper){
+  // All coordinates are in points, measured from the top left of the sheet.
+  const W=paper==='A4'?595.28:612,H=paper==='A4'?841.89:792,unit=72/25.4,d=unit*mm, pad=42,
+    pitch=d+4,cols=Math.floor((W-2*pad+4)/pitch), ops=[],pages=[], alpha=i=>'ABCDEFGH'[i]
+  const f=x=>Math.round(x*1000)/1000
+  const str=v=>String(v).replace(/[^\x20-\x7e]/g,'').replace(/[()\\]/g,'\\$&')
+  const name=i=>/^[\x20-\x7e]*$/.test(data.names[i])?data.names[i].trim():'_______________'
+  const txt=(x,y,size,value,bold=0)=>ops.push(`BT /F${bold} ${size} Tf ${f(x)} ${f(H-y)} Td (${str(value)}) Tj ET`)
+  const line=(x,y,b,w=0.6)=>ops.push(`${w} w ${f(x)} ${f(H-y)} m ${f(b)} ${f(H-y)} l S`)
+  function square(x,y,i,sz=d){
+    ops.push(`0.35 w ${f(x)} ${f(H-y-sz)} ${f(sz)} ${f(sz)} re S`)
+    const shapes=symbols[i][1]
+    for(const path of shapes){
+      for(const [j,[u,v]] of path.entries())ops.push(`${f(x+sz*u/100)} ${f(H-y-sz*v/100)} ${j?'l':'m'}`)
+      ops.push('h')
+    }
+    ops.push('f*')
+  }
+  function header(label){
+    txt(pad,52,17,'Table Marks',1);txt(W-194,51,10,label,1)
+    line(pad,65,W-pad,1.5)
+  }
+  function finish(){
+    line(pad,H-51,W-pad)
+    txt(pad,H-34,9,`Print at 100% / actual size.   ${paper}   /   ${mm} mm squares   /   Check this line measures 30 mm.`)
+    line(W-pad-unit*30,H-37,W-pad,1.6)
+    txt(W-pad-10,H-16,8,pages.length+1)
+    pages.push(ops.splice(0).join('\n')+'\n')
+  }
+  header('01   /   TABLE KEY')
+  txt(pad,108,24,out.cost?`Mark ${out.cost} ${out.cost===1?'piece':'pieces'}`:'No labels needed',1)
+  txt(pad,133,11,'Match the letters to the original row of sets, left to right. Write in any missing names.')
+  txt(pad,151,11,'Try one piece from each set in your usual light. Take turns naming them from every seat.')
+  txt(pad,169,11,'Use only visible, interchangeable sets. Keep hidden pieces and their backs unchanged.')
+  txt(pad,207,10,'SET',1);txt(pad+235,207,10,'ACTION',1);txt(W-pad-72,207,10,'TEST CUT',1)
+  let y=219
+  for(let i of out.use){
+    line(pad,y,W-pad)
+    txt(pad,y+31,15,alpha(i),1);txt(pad+32,y+30,11,name(i))
+    txt(pad+235,y+30,12,symbols[i]?symbols[i][0]+'   x '+data.costs[i]:'Leave plain',1)
+    if(symbols[i])square(W-pad-53-d/2,y+(53-d)/2,i)
+    y+=53
+  }
+  line(pad,y,W-pad)
+  let spare=Array.from({length:data.n},(_,i)=>i).filter(i=>!out.use.includes(i))
+  if(spare.length)txt(pad,y+23,11,'Set aside:  '+spare.map(alpha).join(', '),1)
+  txt(pad,y+47,10,out.cost?'Test cuts are extras. Use a removable sleeve or substitute piece. Check before making the whole batch.':'If a pair still looks alike, add that pair and make a new plan.')
+  txt(pad,y+65,10,'Only the pairs you entered were considered. If in doubt, try a different symbol for every set.')
+  finish()
+  y=H
+  for(const i of out.mark){
+    let left=data.costs[i]
+    while(left>0){
+      if(y+35+d>H-68){
+        if(ops.length)finish()
+        header('02   /   CUT SHEET')
+        txt(pad,89,10,'Cut on the square outlines. Keep each group together. Use one label per visible piece.')
+        y=111
+      }
+      const rows=Math.floor((H-67-y-31+4)/pitch)
+      const count=Math.min(left,rows*cols)
+      if(count<1)throw new Error('Paper size is too small.')
+      txt(pad,y+15,13,`${alpha(i)}   /   ${name(i)||'Set '+alpha(i)}   /   ${symbols[i][0]}   /   ${count} here, ${data.costs[i]} total`,1)
+      y+=31
+      for(let j=0;j<count;j++)square(pad+j%cols*pitch,y+Math.floor(j/cols)*pitch,i)
+      y+=Math.ceil(count/cols)*pitch+16
+      left-=count
+    }
+  }
+  if(ops.length)finish()
+  const obj=[
+    '<< /Type /Catalog /Pages 2 0 R >>',
+    `<< /Type /Pages /Count ${pages.length} /Kids [${pages.map((_,i)=>`${5+2*i} 0 R`).join(' ')}] >>`,
+    '<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>',
+    '<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>'
+  ]
+  pages.forEach((code,i)=>{
+    obj.push(`<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${W} ${H}] /Resources << /Font << /F0 3 0 R /F1 4 0 R >> >> /Contents ${6+i*2} 0 R >>`)
+    obj.push(`<< /Length ${code.length} >>\nstream\n${code}endstream`)
+  })
+  let pdf='%PDF-1.4\n',xref='0000000000 65535 f \n'
+  obj.forEach((item,i)=>{
+    xref+=String(pdf.length).padStart(10,'0')+' 00000 n \n'
+    pdf+=`${i+1} 0 obj\n${item}\nendobj\n`
+  })
+  return pdf+`xref\n0 ${obj.length+1}\n${xref}trailer\n<< /Size ${obj.length+1} /Root 1 0 R >>\nstartxref\n${pdf.length}\n%%EOF\n`
+}
+function shell(front,scripts,seed){
+  const doc='<bo'+'dy><ma'+'in><div id="app"><noscript><h1>Table Marks</h1><p>This tool needs JavaScript. Open the saved HTML file in a browser to choose sets and print labels.</p></noscript></div></ma'+'in><div id="status" class="sr" role="status"></div><div id="note" role="status"></div>'
+  const end='<'+'/script>'
+  return doc+'<script id="head-start" type="application/json">'+JSON.stringify(front).replace(/</g,'\\u003c')+end+'<script id="logic">'+scripts+end+'<script>boot('+seed+')'+end+'</bo'+'dy></html>'
+}
+function boot(seed){
+'use strict'
+const $=id=>document.getElementById(id), root=$('app'), ABC='ABCDEFGH', icons=marks()
+const esc=x=>String(x).replace(/[&<>"']/g,v=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[v]))
+const list=n=>Array.from({length:n},(_,i)=>i)
+const sample=()=>({n:3,k:3,costs:list(8).map(()=>3),names:['Red','Green','Yellow','','','','',''],edges:[[0,1],[1,2]],required:[],protected:[],all:false,offset:0,mm:9,paper:'Letter',example:true})
+const blank=()=>({...sample(),names:list(8).map(()=>''),costs:list(8).map(()=>1),edges:[],example:false})
+let s=seed||sample(),other=null,previous=null,typing='',editing=false,details=false,trial=false,done=false,last=null,plan=null,symbols={},active=[]
+const on=(a,i)=>a.includes(i)
+const name=i=>esc(s.names[i].trim())||'Set '+ABC[i]
+const idName=i=>ABC[i]+(s.names[i].trim()?' · '+name(i):'')
+const plural=(n,w)=>n+' '+w+(n===1?'':'s')
+const validity=i=>/^(?:[1-9]|[1-9][0-9])$/.test(String(s.costs[i]))
+const data=()=>({...s,costs:s.costs.map(Number),edges:s.edges.filter(([i,j])=>i<s.n&&j<s.n),required:s.required.filter(i=>i<s.n),protected:s.protected.filter(i=>i<s.n)})
+const tick=v=>v?' checked':''
+const opt=(v,c,t=v)=>'<option value="'+v+'"'+(v===c?' selected':'')+'>'+t+'</option>'
+const oct=(n,k)=>list(n-1).map(i=>opt(i+2,k)).join('')
+function sign(item){
+  const d=item[1].map(path=>'M'+path.map(pt=>pt.join(' ')).join('L')+'Z').join('')
+  return '<svg aria-hidden="true" viewBox="0 0 100 100"><path fill-rule="evenodd" d="'+d+'"/></svg>'
+}
+function hue(i){
+  const colors={red:'#e5664e',green:'#318477',yellow:'#efbb47',blue:'#5079c3',orange:'#e27835',black:'#303637',white:'#fdfbf4',pink:'#e297ad',purple:'#976fb2',brown:'#925e41',gray:'#9da8ae',grey:'#9da8ae',teal:'#39958c',lime:'#a5bf54'}
+  return Object.hasOwn(colors,s.names[i].trim().toLowerCase())?colors[s.names[i].trim().toLowerCase()]:'#9fbab5'
+}
+function summary(){
+  const bad=list(s.n).filter(i=>!validity(i))
+  last=data()
+  plan=bad.length?null:solve(last)
+  active=plan?last.edges.filter(([a,b])=>on(plan.use,a)&&on(plan.use,b)):[]
+  symbols={}
+  if(plan)plan.mark.forEach((i,j)=>symbols[i]=icons[(j+s.offset)%8])
+  if(bad.length)return 'Check the piece count for '+bad.map(i=>ABC[i]).join(', ')+'. Enter a whole number from 1 to 99.'
+  if(plan)return plan.cost?'Mark '+plural(plan.cost,'piece'):'No marks needed'
+  if(last.required.length>s.k)return 'Too many sets pinned. Unpin a set or add a player.'
+  if(s.all)return 'The plain sets prevent a full set of symbols. Uncheck “Stay plain” or turn off “Mark every set”.'
+  const both=last.edges.find(e=>e.every(i=>on(last.protected,i)&&(s.k===s.n||on(last.required,i))))
+  if(both)return 'Sets '+ABC[both[0]]+' and '+ABC[both[1]]+' look alike and both must stay plain. Let one take a mark or use a substitute.'
+  return 'No lineup fits. Allow a mark on one of the plain sets, unpin a set or add a spare.'
+}
+function grid(){
+  let pairs=[]
+  for(let j=1;j<s.n;j++)for(let i=0;i<j;i++){
+    const picked=s.edges.some(e=>e[0]===i&&e[1]===j)
+    pairs.push(`<button id="pair${i}${j}" class="pair" data-pair="${i}${j}" aria-pressed="${picked}" aria-label="${idName(i)} and ${idName(j)} look alike"><span><b>${ABC[i]} + ${ABC[j]}</b><small>${name(i)} / ${name(j)}</small></span><i aria-hidden="true">${picked?'✓':'+'}</i></button>`)
+  }
+  return pairs.join('')
+}
+function form(){
+  return `<section class="card controls" aria-labelledby="setTitle">
+    <div class="row"><h2 id="setTitle">At the table</h2><button id="view" class="text">See plan ↓</button></div>
+    <div class="settings"><label>Sets in the box<select id="sets">${oct(8,s.n)}</select></label><label>Players<select id="players">${oct(s.n,s.k)}</select></label></div>
+    <button id="edit" aria-expanded="${editing}" aria-controls="editor" class="disclose"><span>${editing?'Close set details':'Names, piece counts & rules'}</span><span aria-hidden="true">${editing?'−':'+'}</span></button>
+    <div id="editor" ${editing?'':'hidden'}>
+      <p class="sub">One set per player. Count pieces that need the same mark. Pin a set to keep it in play. “Stay plain” rules out a mark. Use the letters even if the colors on screen differ.</p>
+      ${list(s.n).map(i=>`<div class="editrow"><strong>${ABC[i]}</strong><label>Name (optional)<input aria-label="Set ${ABC[i]} name" id="name${i}" maxlength="16" value="${esc(s.names[i])}" placeholder="Set ${ABC[i]}" autocomplete="off" spellcheck="false"></label><label>Pieces<input aria-label="Set ${ABC[i]} pieces" id="cost${i}" type="text" inputmode="numeric" value="${esc(s.costs[i])}" aria-invalid="${!validity(i)}" autocomplete="off" aria-describedby="bad${i}"></label><span class="badcount" id="bad${i}" ${validity(i)?'hidden':''}>Enter 1 to 99 pieces.</span>
+      <div class="flags"><label><input id="pin${i}" type="checkbox" aria-label="Pin set ${ABC[i]}"${tick(on(s.required,i))}>Pin</label>
+      <label><input id="plain${i}" type="checkbox" aria-label="Set ${ABC[i]} must stay plain"${tick(on(s.protected,i))}>Stay plain</label></div></div>`).join('')}
+      <button class="text" id="closeEdit">Done with sets ↑</button>
+    </div>
+    <div class="row pairsTitle"><h3>Which pairs look alike?</h3><button id="clear" class="text">Clear</button></div>
+    <p class="sub">Line up one piece per set, A to ${ABC[s.n-1]}. Select every pair anyone mixes up under your lighting.</p>
+    <div class="pairs" id="pairs" aria-label="Look-alike pairs" role="group">${grid()}</div>
+    <label class="all"><input id="all" type="checkbox"${tick(s.all)}>Mark every set in play</label>
+    <p class="sub indent">Use this if color alone is unreliable.</p><button id="jump" class="text">See my plan ↓</button>
+  </section>`
+}
+function reason(){
+  const skipped=last.edges.length-active.length
+  if(s.all)return 'Every set in play gets a different symbol, even when no pair is selected.'
+  if(!last.edges.length)return 'No pairs selected. Select any two pieces people mix up.'
+  if(!active.length)return 'You can leave out a set from each selected pair.'
+  if(active.length>1&&plan.mark.length===1)return 'Mark '+idName(plan.mark[0])+' with the '+symbols[plan.mark[0]][0].toLowerCase()+' to cover '+(active.length===2?'both':active.length)+' look-alike pairs in play.'
+  return plural(active.length,'pair')+' in play '+(active.length===1?'gets':'get')+' a visual cue.'+(skipped?' The lineup avoids '+skipped+' more.':'')
+}
+function alternative(){
+  if(s.all||!last.edges.length)return ''
+  const i=plan.mark[0]
+  const what=plan.cost?'If '+idName(i)+' cannot be marked':'If you use all '+s.n+' sets'
+  const alt=solve(plan.cost?{...last,protected:[...last.protected,i]}:{...last,k:s.n})
+  if(!alt)return '<p>'+what+', no lineup fits the remaining rules.</p>'
+  if(alt.cost===plan.cost&&!plan.cost)return ''
+  return '<p><b>'+what+'</b>, use sets '+alt.use.map(j=>ABC[j]).join(', ')+(alt.cost?' and mark '+plural(alt.cost,'piece')+' ('+alt.mark.map(j=>ABC[j]+' × '+s.costs[j]).join(', ')+')':' without marking any pieces')+'.</p>'
+}
+function proof(){
+  const item=([a,b])=>{
+    const note=i=>!on(plan.use,i)?'aside':symbols[i]?symbols[i][0]:'plain'
+    return `<li><b>${ABC[a]} + ${ABC[b]}</b> <span>${note(a)} / ${note(b)}</span></li>`
+  }
+  return `<div class="proof" id="proof" ${details?'':'hidden'}>
+    <p>${plural(plan.checked,'lineup')} checked. This plan marks ${plan.cost} of ${plan.use.reduce((n,i)=>n+last.costs[i],0)} pieces in play. Ties favor fewer marked sets.</p>
+    ${last.edges.length?'<ul>'+last.edges.map(item).join('')+'</ul>':''}
+    ${alternative()}
+    <p>${plan.ties>1?'There are '+plan.ties+' equally good choices of sets and marks. Use Pin or Stay plain to narrow the options.':'No other setup ties this plan.'} Only the pairs you enter are checked.</p>
+    </div>`
+}
+function result(title){
+  if(!plan)return `<div class="empty"><div class="kicker">Plan on hold</div><h2>Check the setup</h2><p>${title}</p><button class="solid" id="resolve">Review sets</button></div>`
+  const rest=list(s.n).filter(i=>!on(plan.use,i))
+  const disc=i=>`<li><div class="token" style="--color:${hue(i)}">${symbols[i]?'<span>'+sign(symbols[i])+'</span>':''}</div>
+    <b>${idName(i)}</b><span>${symbols[i]?symbols[i][0]+' × '+s.costs[i]:'Plain'}</span></li>`
+  const key=plan.use.map(disc).join('')
+  const c=plan.cost
+  return `<div class="felt"><div class="row"><span class="kicker">${s.all?'Full set':'Minimum change'}</span><span class="stamp">${plural(s.k,'player')}</span></div>
+    <h2>${title}</h2><p>${reason()}</p>
+    <ul class="tokens ${plan.use.length>4?'many':''}">${key}</ul>
+    ${rest.length?'<p class="spares"><b>Set aside</b> &nbsp;'+rest.map(idName).join(' &nbsp; / &nbsp; ')+'</p>':''}
+    <div class="row links"><button class="text" aria-expanded="${details}" aria-controls="proof" id="why">${details?'Hide details −':'Why this plan? +'}</button>${c?'<button id="swap" class="text">Change symbols ↻</button>':''}</div>
+    ${proof()}</div>
+    <div class="actions">
+    <div class="row"><h3>Try one of each</h3><button id="try" class="text" aria-expanded="${trial}">${trial?'Close check −':'Table check +'}</button></div>
+    <p class="sub">${c?'Try a paper label on a sleeve or swap in a distinct piece. Check it from every seat before marking the rest.':'Shuffle one piece per set. Can everyone match each one to its set from their seat?'}</p>
+    ${trial?trialBox():''}
+    ${c?`<div class="settings kitopts"><label>Label width<select id="size">${[6,9,12].map(x=>opt(x,s.mm,x+' mm')).join('')}</select></label><label>Paper<select id="paper">${opt('Letter',s.paper,'US Letter')}${opt('A4',s.paper)}</select></label></div>`:''}
+    <button class="solid wide" id="pdf"><span aria-hidden="true">↓ &nbsp;</span>${c?'Download label kit':'Download table key'} · PDF</button>
+    <p class="sub footnote">${c?'Page 1 has test labels. Print at actual size.':'Includes your lineup and spare sets.'}${plan.use.some(i=>/[^\x20-\x7e]/.test(s.names[i]))?' Fill in names with special characters by hand.':''}</p>
+    </div>`
+}
+function trialBox(){
+  return `<div class="trial"><b>Check the real pieces</b><ol><li>Keep a sample row in order. Have someone mix a second row out of sight. With one piece each, mix the first row instead.</li><li>Ask each player to match the mixed pieces to the key. Move and rotate them.</li><li>If two still look alike, add the pair or use distinct substitutes. If symbols are hard to read, change them or use larger labels.</li></ol>
+    <button id="ok" aria-pressed="${done}">${done?'✓ Everyone matched the set':'Everyone matched the set'}</button></div>`
+}
+let toast
+function notice(t){$('note').textContent=t;clearTimeout(toast);if(t)toast=setTimeout(()=>$('note').textContent='',5100)}
+function update(){
+  let title=summary()
+  $('output').innerHTML=result(title)
+  $('view').textContent=plan?(plan.cost?'View '+plural(plan.cost,'mark'):'View plan')+' ↓':'Review ↓'
+  $('clear').disabled=!last.edges.length
+  $('save').disabled=!plan
+  $('source').disabled=!plan
+  $('undo').disabled=!previous
+  $('quick').innerHTML=plan?'<span>'+esc(title)+'</span><span class="quickline">'+plan.use.map(i=>'<span><b>'+ABC[i]+'</b> '+(symbols[i]?sign(symbols[i]):'plain')+'</span>').join('')+'</span>':'Review setup ↓'
+  $('status').textContent=title
+}
+function lastPairExample(){
+  return !s.all&&!s.protected.length&&!s.required.length&&s.edges.length===2&&s.edges.every(e=>e.includes(1))
+}
+function paint(focus,scroll=false){
+  root.innerHTML=`<header><div class="brand"><span class="logo" aria-hidden="true">${[0,1,2,3].map(i=>sign(icons[i])).join('')}</span> Table Marks</div><div class="nav"><button id="undo" class="text">Undo</button><button class="text" id="save">Save my table</button></div></header>
+    <div class="intro"><div><h1>Table Marks</h1>
+    <p>Choose player sets and mark as few pieces as possible.</p></div>
+    <div class="switch"><button id="switch">${s.example?(other?'Back to my table →':'Start my table →'):'Show example'}</button></div></div>
+    <div class="hint"><b>${s.example?'Example':'Your table'}</b> ${s.example?(s.n===3&&s.names.join('|')===sample().names.join('|')&&lastPairExample()?(s.k===3?'Green looks like both red and yellow. Try changing Players to 2.':'Two players can skip green. Try changing Players back to 3.'):'Explore the example or start a table with your own pieces.'):'Give each visible set a letter, left to right. Use a spare only if the rules let you swap sets.'}</div><button id="quick" aria-label="Jump to the plan"></button>
+    <div class="workspace"><div>${form()}<p class="caution">Keep hidden pieces, card backs and random draws unmarked. This planner only covers visible player sets.</p></div>
+    <section class="card output" id="output" tabindex="-1" aria-label="Your plan"></section></div>
+    <footer><span>Experimental &nbsp; / &nbsp; No uploads or tracking</span><span>Save my table to reopen this setup. Unsaved changes stay in this tab.</span></footer>
+    <details id="offline"><summary>Downloads blocked in your browser?</summary><p>To keep this tool, copy the full text below into a plain text file named Table-Marks.html. Open it in your browser for offline use and PDF downloads.</p>
+    <button id="source">Select offline copy</button><textarea id="code" aria-label="Offline HTML" rows="4" readonly hidden></textarea></details>`
+  update()
+  if(focus&&$(focus))$(focus).focus({preventScroll:!scroll})
+}
+function saveFile(content,type,file){
+  const link=document.createElement('a')
+  const url=URL.createObjectURL(new Blob([content],{type}))
+  link.href=url;link.download=file
+  document.body.append(link);link.click();link.remove()
+  setTimeout(()=>URL.revokeObjectURL(url),60000)
+  notice('Requested '+file+'. If downloads are blocked, open the HTML in a browser.')
+}
+function copyHTML(){
+  const seed=JSON.stringify({...s,example:false}).replace(/</g,'\\u003c').replace(/>/g,'\\u003e').replace(/&/g,'\\u0026')
+  const front=JSON.parse($('head-start').textContent)
+  const scripts=$('logic').textContent
+  const copy=front+$('style').textContent.split('/*table-marks-end*/')[0]+'/*table-marks-end*/</sty'+'le></he'+'ad>'+shell(front,scripts,seed)
+  return copy
+}
+function saveCopy(){
+  saveFile(copyHTML(),'text/html;charset=utf-8','Table-Marks-My-Table.html')
+}
+function remember(field=''){
+  if(!field||field!==typing)previous=JSON.stringify({s,other,editing})
+  typing=field
+}
+function resetTrial(){done=false;trial=false;notice('')}
+root.addEventListener('click',e=>{
+  const b=e.target.closest('button')
+  if(!b||b.disabled)return
+  const id=b.id
+  if(id==='pdf'&&plan){saveFile(pdfKit(last,plan,symbols,s.mm,s.paper),'application/pdf','Table-Marks-'+(plan.cost?'Labels':'Key')+'.pdf');return}
+  if(id==='save'&&plan){saveCopy();return}
+  if(id==='source'){
+    $('code').hidden=false;$('code').value=copyHTML();$('code').focus();$('code').select?.();return
+  }
+  if(['view','quick','jump'].includes(id)){$('output').focus();$('output').scrollIntoView({block:'start'});return}
+  if(id==='why'){details=!details;paint('why');return}
+  if(id==='try'){trial=!trial;paint('try');return}
+  if(id==='ok'){done=!done;paint('ok');return}
+  if(id==='edit'||id==='closeEdit'||id==='resolve'){
+    editing=id==='resolve'||!editing
+    paint('edit',id!=='edit')
+    if(id==='resolve')$('editor').scrollIntoView({block:'nearest'})
+    return
+  }
+  resetTrial()
+  if(id==='undo'&&previous){
+    ;({s,other,editing}=JSON.parse(previous))
+    previous=null;typing='';details=false;paint('switch');notice('Last change undone.');return
+  }
+  remember()
+  if(id==='switch'){
+    const next=other||(s.example?blank():sample())
+    other=s;s=next;editing=!s.example;details=false
+    paint('switch');return
+  }
+  if(id==='swap')s.offset=(s.offset+1)%icons.length
+  if(id==='clear')s.edges=s.edges.filter(([i,j])=>i>=s.n||j>=s.n)
+  if(b.dataset.pair){
+    const [i,j]=b.dataset.pair.split('').map(Number)
+    const where=s.edges.findIndex(t=>t[0]===i&&t[1]===j)
+    if(where>=0)s.edges.splice(where,1);else s.edges.push([i,j])
+  }
+  paint(id==='clear'?'pair01':id)
+})
+root.addEventListener('input',e=>{
+  const el=e.target,found=/^(name|cost)([0-7])$/.exec(el.id)
+  if(!found)return
+  resetTrial()
+  remember(el.id)
+  const i=Number(found[2])
+  if(found[1]==='name')s.names[i]=el.value
+  else {s.costs[i]=el.value;el.setAttribute('aria-invalid',String(!validity(i)));$('bad'+i).hidden=validity(i)}
+  if(s.example)document.querySelector('.hint').innerHTML='<b>Example</b> Explore the example or start a table with your own pieces.'
+  $('code').hidden=true
+  $('pairs').innerHTML=grid()
+  update()
+})
+root.addEventListener('change',e=>{
+  const el=e.target,id=el.id,num=Number(el.value)
+  if(/^(name|cost)/.test(id)){typing='';return}
+  remember()
+  if(id==='paper'){s.paper=el.value;$('code').hidden=true;$('undo').disabled=false;notice('');return}
+  resetTrial()
+  if(id==='size')s.mm=num
+  if(id==='sets'){
+    s.n=num;s.k=Math.min(s.k,s.n)
+    for(let i=num;i<8;i++){s.names[i]='';s.costs[i]=1}
+    s.edges=s.edges.filter(([i,j])=>i<num&&j<num)
+    s.required=s.required.filter(i=>i<num);s.protected=s.protected.filter(i=>i<num)
+  }
+  if(id==='players')s.k=num
+  if(id==='all')s.all=el.checked
+  const flag=/^(pin|plain)([0-7])$/.exec(id)
+  if(flag){
+    const key=flag[1]==='pin'?'required':'protected',i=Number(flag[2])
+    s[key]=s[key].filter(v=>v!==i);if(el.checked)s[key].push(i)
+  }
+  paint(id)
+})
+paint()
+}</script><script>boot(null)</script></body></html>

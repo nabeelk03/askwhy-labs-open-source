@@ -1,0 +1,535 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; media-src blob:; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>The Second Knock · Ask Why Labs</title>
+<style>:root{--ink:#123732;--paper:#f8f6ee;--mint:#bcebd0;--burnt:#a13e20;--line:#cdd3c7;--sub:#42625b;--panel:#0c302d;--gold:#ffad77;font:16px/1.45 system-ui,sans-serif;background:var(--paper);color:var(--ink)}
+*{box-sizing:border-box}
+body,h1,h2,p{margin:0}
+main{max-width:1070px;margin:auto;padding:0 36px 32px}
+button,input,textarea,select{font:inherit;color:inherit}
+button,summary,select,input[type=checkbox]{cursor:pointer;touch-action:manipulation}
+button,select{min-height:45px;font-weight:620;font-size:.9rem;background:none;border:1px solid var(--line);border-radius:10px;padding:0 15px;display:inline-flex;justify-content:center;align-items:center;gap:7px}
+button:hover,select:hover,summary:hover{box-shadow:inset 0 0 0 1px currentColor}
+button[disabled]{opacity:.6;cursor:wait}
+[hidden]{display:none!important}
+:focus-visible,#scope:focus-within{outline:3px solid #c56534;outline-offset:3px}
+button svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+header,.row,.brand,.lead,.transport,.bundle,.fineTime,footer,.match,.inc{display:flex;align-items:center}
+header,footer,.lead{justify-content:space-between;gap:16px}
+header{height:70px;border-bottom:1px solid var(--line)}
+.brand{gap:12px;font-weight:780;font-size:.84rem;letter-spacing:.08em}
+.stamp,.small,.dot,footer>span{font:650 .72rem/1.4 ui-monospace,monospace;text-transform:uppercase;letter-spacing:.095em}
+.stamp{color:var(--sub)}
+i{display:inline-block;height:6px;width:6px;border-radius:50%;background:var(--burnt);margin:2px 4px}
+.lead{padding:32px 0 27px}
+.lead p{max-width:555px;font-size:1.05rem}
+h1,h2{font-family:Georgia,'Times New Roman',serif;font-weight:500;letter-spacing:-.044em;line-height:1.05}
+h1{font-size:clamp(2.6rem,6vw,4.65rem);margin:0 0 12px}
+em,.small{color:var(--burnt)}
+p,.fine{color:var(--sub)}
+.import{display:grid;gap:8px;text-align:center;flex-shrink:0}
+.action{background:var(--ink);color:white;border-color:var(--ink)}
+.import .action{padding:0 24px;min-height:52px;font-size:1rem}
+.fine{font-size:.815rem}
+#status:not(:empty){margin:0 0 16px;color:var(--burnt);font-weight:600}
+#deck{padding:14px 26px 18px;border-radius:19px;background:var(--panel);color:var(--paper);box-shadow:0 10px 24px #122f2910}
+.title{gap:14px;flex-wrap:wrap;font-size:.95rem}
+.title strong{font-weight:590}
+.dot{color:var(--mint);display:flex;align-items:center;gap:8px}
+.dot:before{content:'';width:8px;height:8px;background:currentColor;border-radius:50%}
+#deck button{border-color:#73938b}
+#deck button:focus-visible{outline-color:var(--gold)}
+#deck .text{border:none;color:var(--mint);margin-left:auto;text-decoration:underline;text-underline-offset:4px;font-weight:520;font-size:.86rem;padding:0 5px}
+#scope{position:relative;height:154px;margin:4px 0 13px;border-radius:5px}
+canvas,#seek{position:absolute;width:100%;height:100%;inset:0;display:block}
+#seek{opacity:0;cursor:crosshair;padding:0;margin:0;appearance:none;touch-action:pan-y}
+#seek::-webkit-slider-thumb{appearance:none;width:1px;height:100px}
+#seek::-moz-range-thumb{width:1px;height:100px;border:0}
+.transport,.bundle{gap:10px;flex-wrap:wrap}
+.paper{background:var(--mint);color:var(--panel)}
+.fineTime{gap:12px;margin-left:auto}
+.fineTime button{font-size:1.15rem;padding:0;min-width:44px}
+#time{font:600 1rem ui-monospace,monospace;color:var(--gold)}
+#navigate{color:#c0d6cd;font-size:.85rem;margin-top:12px}
+.toolgrid{display:grid;grid-template-columns:1fr 1fr;gap:5%;margin:32px 0 28px}
+h2{font-size:2.06rem;margin:7px 0 9px}
+.toolgrid p{font-size:.945rem;max-width:46ch}
+.toolgrid .fine{font-size:.83rem;margin-top:13px}
+.service{border-left:1px solid var(--line);padding-left:9%}
+#matches{margin-top:14px}
+.match{border-top:1px solid var(--line);gap:10px;padding:5px 0;flex-wrap:wrap}
+.match button{border:none;padding:0 5px 0 0;gap:10px;font:600 .95rem ui-monospace,monospace}
+.match svg{background:#dfebdf;border-radius:50%;padding:7px;width:33px;height:33px}
+.match .gap{font-size:.85rem;color:var(--sub)}
+.inc{margin-left:auto;min-height:44px;gap:7px;font-size:.9rem;cursor:pointer}
+.inc input{margin:0;width:20px;height:20px;accent-color:var(--ink)}
+.sub,select{background:#fffef8}
+.bundle{margin:14px 0 0}
+.bundle>*{flex:1;white-space:nowrap;padding:0 8px}
+#compare{margin-top:10px}
+button.playing,#deck button.playing{background:#ffb584;color:#132e2b;border-color:transparent}
+details{font-size:.92rem}
+summary{font-weight:620;padding:12px 0}
+#note{margin-top:12px;border-block:1px solid var(--line)}
+#note label{display:block;margin:2px 0 10px;font-weight:550}
+#note input,textarea{display:block;font-size:1rem;margin:5px 0;width:100%;padding:9px;border-radius:8px;background:#fffef8;border:1px solid #84998f;resize:vertical;font-weight:400}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.45;font-size:.84rem}
+footer{border-top:1px solid var(--line);padding-top:10px;color:var(--sub);align-items:flex-start}
+footer>span{padding:14px 0;flex-shrink:0}
+#help p{max-width:65ch;margin-bottom:10px}
+@media(max-width:760px){
+main{padding:0 18px 20px}
+header{height:58px}
+.brand{gap:7px;font-size:.74rem}
+.stamp{font-size:.64rem;max-width:125px;text-align:right}
+.lead{display:block;padding:20px 0 17px}
+.lead p{font-size:.96rem}
+.import{display:flex;align-items:center;text-align:left;margin-top:16px;gap:12px}
+.import .action{min-height:46px;font-size:.9rem;padding:0 12px;flex-shrink:0}
+.import span{max-width:15ch;font-size:.78rem}
+#deck{padding:10px 14px 15px;border-radius:14px}
+.title{gap:8px}
+.title strong{display:none}
+.dot{font-size:.68rem}
+#scope{height:116px}
+.transport{gap:8px}
+.transport>button{flex:1;padding:0 6px;font-size:.85rem;white-space:nowrap}
+.fineTime{width:100%;justify-content:space-between;gap:4px}
+#navigate{font-size:.8rem;margin-top:9px}
+.toolgrid{display:block;margin:24px 0}
+.service{border:none;border-top:1px solid var(--line);margin-top:23px;padding:21px 0 0}
+footer{display:block}
+.match{gap:6px}
+h2{font-size:1.9rem}
+}
+@media(max-width:370px){main{padding-inline:12px}h1{font-size:2.17rem}.stamp{max-width:83px}.import{flex-wrap:wrap}.import .fine{max-width:none}.match .gap{font-size:.75rem}.match button{font-size:.84rem;gap:6px}.inc{font-size:.8rem}}
+
+@media(max-width:790px){
+  main{container-type:inline-size}
+  @container(max-width:19rem){
+    header{height:auto;flex-wrap:wrap;padding-block:.4rem;gap:.25rem}
+    header :is(.stamp,.mast,.private){max-width:100%;text-align:left}
+    .open,.sides,.import{flex-wrap:wrap}
+    .import button{max-width:100%;padding-inline:.3rem}
+  }
+}
+</style>
+</head>
+<body>
+<svg aria-hidden="true" width="0" height="0" style="position:absolute" xmlns="http://www.w3.org/2000/svg">
+<symbol id="listen" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M6 3 21 12 6 21Z"/></symbol>
+<symbol id="halt" viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14" rx="1" fill="currentColor"/></symbol>
+<symbol id="down" viewBox="0 0 24 24"><path d="M12 3v13m-5-5 5 5 5-5M4 15v5h16v-5"/></symbol>
+</svg>
+<main>
+<header><div class="brand"><svg viewBox="0 0 34 30" width="34" height="30" aria-hidden="true"><path d="M2 14v4m6-9v14m6-20v24M20 11v9m6-14v18m6-11v5" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" fill="none"/></svg> ASK WHY LABS</div>
+<span class="stamp">Invent <i></i> Experimental</span></header>
+<section class="lead">
+<div><h1>The Second <em>Knock</em></h1>
+<p>Does the noise disappear when the technician arrives? Mark one sound, listen for repeats and save a short clip for the visit.</p></div>
+<div class="import"><input hidden type="file" id="file" accept="audio/*,video/mp4,video/webm,video/quicktime,.m4a,.wav,.mp3,.mov">
+<button id="choose" class="action"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 16V3m-5 5 5-5 5 5M4 15v5h16v-5"/></svg>Open a recording</button>
+<span class="fine">On this device only · No uploads</span></div>
+</section>
+<div id="status" role="status"></div>
+<section id="deck" aria-label="Search a recording">
+<div class="row title"><span class="dot" id="kind">Synthetic demo</span><strong id="name">Washer on spin</strong><button class="text" id="reset">Restart demo</button></div>
+<div id="scope"><canvas id="wave" aria-hidden="true"></canvas>
+<input id="seek" aria-label="Choose a reference sound in seconds" type="range" min="0" max="21" step=".01" value="2.2" aria-describedby="navigate"></div>
+<div class="transport">
+<button id="full" class="paper"><svg aria-hidden="true"><use href="#listen"/></svg><span>Play all</span></button>
+<button id="anchor"><svg aria-hidden="true"><use href="#listen"/></svg><span>Hear knock</span></button>
+<div class="fineTime"><button id="minus" aria-label="Move 0.1 second earlier">−</button><output id="time" for="seek">00:02.20</output><button id="plus" aria-label="Move 0.1 second later">+</button></div>
+<button class="text" id="mark" hidden>Mark now</button>
+</div>
+<div id="navigate">Tap the waveform to move the orange marker. Moving it clears your selections.</div>
+</section>
+<div class="toolgrid">
+<section class="review"><div class="small">01 &nbsp; / &nbsp; Listen</div>
+<h2 id="matchtitle" aria-live="polite">Possible repeats</h2>
+<p id="matchhelp">Check only the ones that sound right. The marked sound is always included.</p>
+<div id="matches"></div>
+<button id="compare" class="sub"><svg aria-hidden="true"><use href="#listen"/></svg><span>Hear all suggestions</span></button>
+</section>
+<section class="service"><div class="small">02 &nbsp; / &nbsp; Save</div>
+<h2>For the repair visit</h2>
+<p id="summary" aria-live="polite"></p>
+<div class="bundle"><button id="preview" class="sub"><svg aria-hidden="true"><use href="#listen"/></svg><span>Preview</span></button>
+<select id="length" aria-label="Excerpt length per sound"><option value="2.4">2.4 s per sound</option><option value="5">5 s per sound</option></select></div>
+<details id="note"><summary>Add details &amp; see note</summary>
+<label>Appliance and model<input id="model" placeholder="e.g. Washer, model…" maxlength="90" autocomplete="off"></label>
+<label>What was happening?<textarea id="cycle" rows="2" maxlength="400" placeholder="e.g. Spin cycle with a small load, noise near the back"></textarea></label>
+<pre id="receipt"></pre></details>
+<div class="bundle"><button id="save" class="action"><svg aria-hidden="true"><use href="#down"/></svg>Save WAV</button><button id="txt" class="sub"><svg aria-hidden="true"><use href="#down"/></svg>Save note</button></div>
+<p id="fileStatus" class="fine" role="status" aria-atomic="true"></p>
+<p class="fine">Check for voices before sharing. The clip joins excerpts with short silences. It cannot identify a fault or tell you if a machine is safe.</p>
+</section>
+</div>
+<footer>
+<details id="help"><summary>Using a phone recording · Up to 3 minutes</summary>
+<p>Use an existing recording. Don’t run a suspect machine to get a sample. Open a WAV, MP3 or another format your browser can read, including some phone videos. Files must be 1 second to 3 minutes long and at most 24 MB. If a video fails, try a short audio export.</p>
+<p>Tap near a knock, click or chirp. Use + or − to fine-tune, or focus the waveform and use the arrow keys. During full playback use Mark now as you hear a sound. The search compares about a third of a second and suggests up to six similar moments. Steady sounds, rapid repeats and other noises can fool it.</p>
+<p>The clip is 24 kHz mono audio with no video or original filename. The note lists source times and gaps between your selections. Nearby excerpts can overlap and replay the same sound. Pick only what you need. No microphone access, analytics or online processing. To clear a recording, switch to the demo or close the page. Saved files stay on your device.</p>
+</details><span>Ask Why Labs &nbsp; / &nbsp; Invent 01</span>
+</footer>
+</main>
+<script>'use strict';
+// The Second Knock. All times are offsets from the start of the decoded samples.
+const Sound = (()=>{
+  const hz=24000, hop=240, N=512;
+  const edges=[1,3,5,7,10,14,19,26,35,47,63,84,111,145,190,256];
+  const bands=edges.length-1, width=36, lead=4;
+  const hann=Float64Array.from({length:N},(_,i)=>.5-.5*Math.cos(2*Math.PI*i/N));
+  const rev=Array.from({length:N},(_,i)=>parseInt(i.toString(2).padStart(9,'0').split('').reverse().join(''),2));
+  const cos=hann.map((_,i)=>Math.cos(-2*Math.PI*i/N)),sin=hann.map((_,i)=>Math.sin(-2*Math.PI*i/N));
+  function analyse(y){
+    const frames=Math.ceil(y.length/hop),data=new Float32Array(frames*bands);
+    const re=new Float64Array(N),im=new Float64Array(N);
+    const audible=[];
+    for(let k=0;k<frames;k++){
+      const start=k*hop-N/2;
+      im.fill(0);
+      for(let i=0;i<N;i++)re[rev[i]]=(y[start+i]||0)*hann[i];
+      for(let size=2;size<=N;size*=2){
+        const half=size/2, step=N/size;
+        for(let i=0;i<N;i+=size)for(let j=0;j<half;j++){
+          const l=i+j,r=l+half,c=cos[j*step],s=sin[j*step];
+          const u=re[r]*c-im[r]*s,v=re[r]*s+im[r]*c;
+          re[r]=re[l]-u; im[r]=im[l]-v;re[l]+=u;im[l]+=v;
+        }
+      }
+      let total=0;
+      for(let b=0;b<bands;b++){
+        let sum=0;
+        for(let j=edges[b];j<edges[b+1];j++)sum+=re[j]*re[j]+im[j]*im[j];
+        data[k*bands+b]=Math.sqrt(sum)/128;
+        total+=sum;
+      }
+      // Ignore digital silence when estimating the sound of the room.
+      if(total>1e-5)audible.push(k);
+    }
+    // Discount a persistent motor or fan hum separately in each band.
+    const floor=new Float32Array(bands);
+    for(let b=0;b<bands;b++){
+      const a=Float32Array.from(audible,k=>data[k*bands+b]).sort();
+      floor[b]=Math.max(.00018,a[Math.floor(a.length*.5)]||0);
+    }
+    const power=new Float64Array(frames),energy=new Float64Array(frames+1),attack=new Float32Array(frames);
+    for(let k=0;k<frames;k++){
+      for(let b=0;b<bands;b++){
+        const i=k*bands+b;
+        const d=Math.max(0,(data[i]-floor[b]*1.6)/Math.sqrt(floor[b]+.001));
+        data[i]=Math.sqrt(d);
+        power[k]+=d;
+        const change=Math.max(0,data[i]-(data[i-bands]||0));
+        attack[k]+=change*change;
+      }
+      energy[k+1]=energy[k]+power[k];
+    }
+    function nearest(t,radius){
+      let best=0,place=t;
+      for(let k=Math.max(0,Math.floor((t-radius)*100));k<Math.min(frames,(t+radius)*100);k++){
+        const a=attack[k]/(1+2*Math.abs(k/100-t)/radius);
+        if(a>best){best=a;place=k/100;}
+      }
+      return best>.015?place:t;
+    }
+    function matches(t){
+      const q=Math.round(t*100),left=Math.max(-q,-lead),right=Math.min(frames-q,width-lead);
+      const amount=k=>energy[k+right]-energy[k+left];
+      const norm=amount(q);
+      if(norm<.04||right-left<8)return [];
+      const candidates=[];
+      for(let k=-left;k<=frames-right;k++){
+        if(Math.abs(k-q)<55)continue;
+        const e=amount(k);
+        if(e<Math.max(.04,norm*.035))continue;
+        let cross=0;
+        for(let i=(q+left)*bands,j=(k+left)*bands,end=(q+right)*bands;i<end;i++,j++)cross+=data[i]*data[j];
+        const score=cross/Math.sqrt(e*norm);
+        if(score>=.77)candidates.push({t:k/100,score});
+      }
+      candidates.sort((a,b)=>b.score-a.score);
+      const chosen=[];
+      for(const hit of candidates){
+        if(chosen.every(x=>Math.abs(x.t-hit.t)>=.55))chosen.push(hit);
+        if(chosen.length===6)break;
+      }
+      return chosen.sort((a,b)=>a.t-b.t);
+    }
+    return {matches,nearest};
+  }
+  // A repeatable, entirely synthetic washer. Four loose double knocks, plus
+  // unrelated broad hiss, a low bump and a switch. Only the first cue is given.
+  function demo(){
+    let seed=4823,lp=0,slow=0;
+    const y=new Float32Array(hz*21),random=()=>((seed=Math.imul(1664525,seed)+1013904223|0)>>>0)/2147483648-1;
+    const tone=(f,t)=>Math.sin(Math.PI*2*f*t);
+    for(let i=0;i<y.length;i++){
+      const t=i/hz,rand=random(),phase=t+.0007*tone(1.46,t);
+      slow+=.009*(rand-slow);lp+=.18*(rand-lp);
+      const hum=.052*tone(103,phase)+.012*tone(206,phase)+.012*tone(375,phase);
+      y[i]=(.83+.17*tone(1.46,t))*(hum+.18*slow+.042*lp)+.004*rand;
+      if(t>5.9&&t<7.1)y[i]+=.19*lp*Math.sin((t-5.9)*Math.PI/1.2);
+    }
+    function hit(t,f,gain,tau){
+      for(let i=0;i<hz*tau*8;i++){
+        const u=i/hz;
+        y[Math.round(t*hz)+i]+=gain*Math.exp(-u/tau)*(
+          tone(f,u)+.52*tone(f*2.73,u)+.27*tone(f*4.5,u)+random()*Math.exp(-u/.008));
+      }
+    }
+    for(const [t,g,f] of [[2.2,.26,236],[7.4,.19,233],[12.6,.27,239],[17.8,.15,238]]){
+      hit(t,f,g,.046);hit(t+.134,f*1.38,g*.59,.026);
+    }
+    hit(4.56,87,.33,.09);hit(15.21,1305,.26,.018);
+    return y;
+  }
+  // A sequence of distinct excerpts. Fades only at the cut edges, no automatic gain.
+  function pieces(y,points,seconds){
+    const size=Math.min(y.length,Math.round(hz*seconds)),gap=Math.round(hz*.4);
+    return points.slice().sort((a,b)=>a-b).map((t,i)=>{
+      const start=Math.max(0,Math.min(y.length-size,Math.round(hz*(t-.4*seconds))));
+      return {t,start,size,out:i*(size+gap)};
+    });
+  }
+  function join(y,parts){
+    const last=parts.at(-1),a=new Float32Array(last.out+last.size);
+    for(const {start,size,out} of parts)
+      for(let j=0;j<size;j++)a[out+j]=y[start+j]*Math.min(1,j/120,(size-1-j)/120);
+    return a;
+  }
+  function wav(a){
+    const data=new ArrayBuffer(44+a.length*2),v=new DataView(data);
+    const str=(i,s)=>[...s].forEach((c,j)=>v.setUint8(i+j,c.charCodeAt(0)));
+    const word=(i,x)=>v.setUint16(i,x,true),long=(i,x)=>v.setUint32(i,x,true);
+    str(0,'RIFF');long(4,data.byteLength-8);str(8,'WAVEfmt ');long(16,16);
+    word(20,1);word(22,1);long(24,hz);long(28,hz*2);word(32,2);
+    word(34,16);str(36,'data');long(40,a.length*2);
+    a.forEach((x,i)=>v.setInt16(44+2*i,Math.round(Math.min(1,Math.max(-1,x))*32767),true));
+    return data;
+  }
+  return {hz,analyse,demo,pieces,join,wav};
+})();
+if(typeof module!=='undefined')module.exports=Sound;
+</script>
+<script>'use strict';
+const $=id=>document.getElementById(id),hz=Sound.hz;
+let y,engine,duration,mark,hits=[],picked=new Set(),demo=true,ctx,active,serial=0;
+const seconds=()=>Number($('length').value);
+const fmt=t=>{
+  const n=Math.round(t*100);
+  return String(Math.floor(n/6000)).padStart(2,'0')+':'+(n%6000/100).toFixed(2).padStart(5,'0');
+};
+function say(msg){$('status').textContent=msg;}
+function paint(cursor){
+  const canvas=$('wave'),w=canvas.clientWidth,h=canvas.clientHeight,dpr=Math.min(2,devicePixelRatio);
+  if(!w||!h)return;
+  canvas.width=w*dpr;canvas.height=h*dpr;
+  const g=canvas.getContext('2d');g.scale(dpr,dpr);
+  const X=t=>t*w/duration,mid=(h-5)/2;
+  g.font='11px monospace';
+  const n=w>550?6:3;
+  for(let i=0;i<=n;i++){
+    const x=i*w/n;
+    g.fillStyle='#2f514a';g.fillRect(x,16,1,h-38);
+    g.textAlign=i===0?'left':i===n?'right':'center';g.fillStyle='#b2cec1';
+    g.fillText(fmt(duration*i/n).replace(/\.00$/,'').replace(/(\.\d)0$/,'$1'),x,h-3);
+  }
+  const x=X(mark);
+  g.fillStyle='#f79d6028';g.fillRect(X(mark-.04),13,Math.max(5,X(.36)),h-36);
+  const stride=w<500?2:3;
+  g.fillStyle='#9fd8be';
+  for(let px=0;px<w;px+=stride){
+    let max=0;
+    const end=Math.min(y.length,Math.ceil((px+stride)*y.length/w));
+    const start=Math.floor(px*y.length/w);
+    for(let j=start;j<end;j+=Math.max(1,Math.floor((end-start)/520)))max=Math.max(max,Math.abs(y[j]));
+    const a=Math.max(.75,Math.sqrt(max)*(.5*h-21));
+    g.fillRect(px,mid-a,stride-1,a*2);
+  }
+  hits.forEach(o=>{
+    const xp=X(o.t);
+    g.fillStyle=picked.has(o.t)?'#f9e8b8':'#9bdab9';
+    g.fillRect(xp,12,1,h-34);
+    g.beginPath();g.arc(xp,9,4,0,Math.PI*2);g.fill();
+    if(!picked.has(o.t)){g.fillStyle='#0c302d';g.beginPath();g.arc(xp,9,2.6,0,Math.PI*2);g.fill();}
+  });
+  g.fillStyle='#ffa566';g.fillRect(Math.min(x,w-2),11,2,h-31);
+  g.beginPath();g.moveTo(x-6,3);g.lineTo(x+7,3);g.lineTo(x+1,14);g.fill();
+  if(cursor!=null){g.fillStyle='white';g.fillRect(X(cursor),15,2,h-36);}
+}
+const parts=(points)=>Sound.pieces(y,points,seconds());
+const selected=()=>parts([mark,...picked]);
+function report(){
+  $('fileStatus').textContent='';
+  const a=selected(),tail=a.at(-1),total=(tail.out+tail.size)/hz;
+  const gaps=a.slice(1).map((v,i)=>(v.t-a[i].t).toFixed(2)+' s');
+  const overlap=a.some((v,i)=>i>0&&v.start<a[i-1].start+a[i-1].size);
+  const extras=overlap?' Nearby excerpts overlap.':'';
+  $('summary').textContent=a.length+' '+(a.length===1?'excerpt':'excerpts')+' · '+total.toFixed(1)+' s of audio. '+
+    (gaps.length?'Original gaps — '+gaps.join(', ')+'.':'Include a repeat to measure the gap.')+extras;
+  $('receipt').textContent=[
+    demo?'SYNTHETIC DEMO • no real appliance':'Repair visit • sound sample',
+    'Appliance — '+($('model').value.trim()||'Unspecified'),
+    'Observation — '+($('cycle').value.trim()||'Unspecified'),
+    '', 'Original recording · '+fmt(duration),
+    ...a.map((p,i)=>'• Original '+fmt(p.t)+' → in clip '+fmt(p.out/hz+p.t-p.start/hz)+(i?' · '+gaps[i-1]+' after prior mark':'')),
+    '', 'Times are approximate. These are selected sounds from one recording. '+(a.length>1?'Excerpts are in time order with 0.40 s of silence between them.':'')+extras,
+    'Listen to the original for context. No diagnosis or safety assessment.'
+  ].join('\n');
+}
+function title(btn,on){
+  btn.classList.toggle('playing',on);
+  btn.querySelector('use').setAttribute('href',on?'#halt':'#listen');
+  const span=btn.querySelector('span');
+  if(!btn.dataset.normal)btn.dataset.normal=span.textContent;
+  span.textContent=on?'Stop':btn.dataset.normal;
+  if(btn.dataset.time)btn.setAttribute('aria-label',(on?'Stop':'Play')+' suggestion at '+btn.dataset.time);
+}
+function stop(){
+  if(!active)return;
+  let a=active;active=null;
+  if(a.frame)cancelAnimationFrame(a.frame);
+  title(a.btn,false);$('mark').hidden=true;
+  if(a.src){a.src.onended=null;a.src.stop();a.src.disconnect();}
+  paint();
+}
+function now(){return Math.max(0,ctx.currentTime-active.start);}
+async function play(btn,ps=null){
+  const toggle=active?.btn===btn;
+  stop();if(toggle)return;
+  const a=active={btn};title(btn,true);
+  try{
+    if(!ctx)ctx=new AudioContext();
+    await ctx.resume();if(active!==a)return;
+    const samples=ps?Sound.join(y,ps):y;
+    const buf=ctx.createBuffer(1,samples.length,hz);buf.copyToChannel(samples,0);
+    const src=a.src=ctx.createBufferSource();src.buffer=buf;src.connect(ctx.destination);
+    src.onended=()=>{if(active===a)stop();};a.start=ctx.currentTime;src.start();
+    $('mark').hidden=!!ps;
+    let last=-100;
+    function tick(stamp=0){
+      if(active!==a)return;
+      if(stamp-last<40){a.frame=requestAnimationFrame(tick);return;}
+      last=stamp;
+      const t=now(),p=ps?.find(v=>v.out<=t*hz&&v.out+v.size>t*hz);
+      paint(!ps?t:p?(p.start+t*hz-p.out)/hz:null);
+      a.frame=requestAnimationFrame(tick);
+    }
+    tick();
+  }catch{
+    if(a===active){stop();say('This browser could not play audio. Check sound access or try a different browser.');}
+  }
+}
+function choose(t){
+  stop();
+  mark=Math.min(Math.floor((duration-.01)*100)/100,Math.max(0,Math.round(t*100)/100));
+  $('time').textContent=fmt(mark);$('seek').value=mark;
+  $('seek').setAttribute('aria-valuetext',mark.toFixed(2)+' seconds');
+  picked.clear();hits=engine.matches(mark);
+  $('matchtitle').textContent=hits.length?hits.length+' possible repeat'+(hits.length===1?'':'s'):'No clear repeats';
+  $('matchhelp').textContent=hits.length?'Check only the ones that sound right. The marked sound is always included.':'Try another sound or save this one alone. Quiet or rapid repeats can be missed.';
+  $('compare').hidden=!hits.length;
+  const box=$('matches');box.replaceChildren();
+  for(const o of hits){
+    const row=document.createElement('div');row.className='match';
+    const button=document.createElement('button');button.dataset.time=fmt(o.t);
+    button.innerHTML='<svg aria-hidden="true"><use href="#listen"/></svg><span></span>';
+    button.querySelector('span').textContent=fmt(o.t);
+    button.setAttribute('aria-label','Play suggestion at '+fmt(o.t));
+    button.onclick=()=>play(button,parts([o.t]));
+    const gap=document.createElement('span');gap.className='gap';
+    gap.textContent=(o.t<mark?'−':'+')+Math.abs(o.t-mark).toFixed(2)+' s';
+    const label=document.createElement('label');label.className='inc';
+    const check=document.createElement('input');check.type='checkbox';
+    check.setAttribute('aria-label','Include suggestion at '+fmt(o.t));
+    check.onchange=()=>{stop();if(check.checked)picked.add(o.t);else picked.delete(o.t);paint();report();};
+    label.append(check,' Include');row.append(button,gap,label);box.append(row);
+  }
+  paint();report();
+}
+function install(samples,isDemo){
+  const analysis=Sound.analyse(samples);
+  stop();y=samples;engine=analysis;demo=isDemo;
+  duration=y.length/hz;$('seek').max=Math.floor((duration-.01)*100)/100;
+  $('kind').textContent=demo?'Synthetic demo':'Your recording';$('name').textContent=demo?'Washer on spin':fmt(duration)+' · Local audio';
+  $('reset').textContent=demo?'Restart demo':'Clear & use demo';
+  $('model').value=demo?'Simulated washing machine':'';
+  $('cycle').value=demo?'A double knock during the spin cycle.':'';
+  $('note').open=false;$('length').value='2.4';
+  $('anchor').querySelector('span').textContent=demo?'Hear knock':'Hear mark';
+  $('anchor').dataset.normal=demo?'Hear knock':'Hear mark';
+  choose(demo?2.2:analysis.nearest(duration/2,duration));
+}
+function inspect(file){
+  return new Promise((resolve,reject)=>{
+    const el=document.createElement('audio'),url=URL.createObjectURL(file);
+    const done=d=>{clearTimeout(timer);el.onloadedmetadata=el.onerror=null;el.removeAttribute('src');el.load();URL.revokeObjectURL(url);
+      if(!Number.isFinite(d))reject(Error('Try a WAV or MP3 with a known duration.'));
+      else if(d<1||d>180)reject(Error('Choose a recording between 1 second and 3 minutes.'));
+      else resolve();};
+    const timer=setTimeout(()=>done(NaN),9000);
+    el.onloadedmetadata=()=>done(el.duration);el.onerror=()=>done(NaN);el.preload='metadata';el.src=url;
+  });
+}
+async function loadFile(file){
+  stop();const job=++serial;$('choose').disabled=true;
+  say('Reading the recording on this device…');
+  try{
+    if(!file.size||file.size>24000000)throw Error('Choose a nonempty file up to 24 MB.');
+    await inspect(file);if(job!==serial)return;
+    const decoder=new OfflineAudioContext(1,1,hz);
+    const b=await decoder.decodeAudioData(await file.arrayBuffer());if(job!==serial)return;
+    if(b.duration<1||b.duration>180||b.numberOfChannels>2)throw Error('Choose mono or stereo audio between 1 second and 3 minutes.');
+    const a=new Float32Array(b.length);
+    for(let c=0;c<b.numberOfChannels;c++){
+      const d=b.getChannelData(c);
+      for(let i=0;i<b.length;i++)a[i]+=d[i]/b.numberOfChannels;
+    }
+    let peak=0;
+    for(let i=0;i<a.length;i++)peak=Math.max(peak,Math.abs(a[i]));
+    if(peak>1&&Number.isFinite(peak)){for(let i=0;i<a.length;i++)a[i]=Math.max(-1,Math.min(1,a[i]));}
+    if(!Number.isFinite(peak)||peak<.0003)throw Error('No usable audio after mixing to mono. Try another recording.');
+    install(a,false);
+    say('The marker starts near a strong change. Listen first, then adjust it to your sound.');
+  }catch(e){
+    if(job===serial)say('Couldn’t open that file. '+(e.constructor===Error?e.message:'Try WAV or MP3 audio instead.')+' The previous recording is still open.');
+  }finally{if(job===serial)$('choose').disabled=false;}
+}
+function save(blob,suffix){
+  const link=document.createElement('a');link.href=URL.createObjectURL(blob);
+  link.download=(demo?'synthetic-demo':'repair-sample')+suffix;
+  document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(link.href),20000);
+  const notice=$('fileStatus');
+  notice.replaceChildren('Download requested for '+link.download+'. Check your browser’s downloads.');
+  notice.scrollIntoView({block:'nearest'});
+}
+$('choose').onclick=()=>{stop();$('file').click();};
+$('file').onchange=()=>{const f=$('file').files[0];$('file').value='';if(f)loadFile(f);};
+$('reset').onclick=()=>{serial++;$('choose').disabled=false;say('');install(Sound.demo(),true);};
+$('seek').oninput=e=>choose(e.target.valueAsNumber);
+$('seek').addEventListener('pointerup',e=>{
+  const r=$('seek').getBoundingClientRect(),t=Math.max(0,Math.min(1,(e.clientX-r.left)/r.width))*duration;
+  choose(engine.nearest(t,Math.min(.6,Math.max(.12,duration*5/r.width))));
+});
+$('minus').onclick=()=>choose(mark-.1);$('plus').onclick=()=>choose(mark+.1);
+$('mark').onclick=()=>choose(engine.nearest(now()-.18,.38));
+$('full').onclick=()=>play($('full'));
+$('anchor').onclick=()=>play($('anchor'),parts([mark]));
+$('preview').onclick=()=>play($('preview'),selected());
+$('compare').onclick=()=>play($('compare'),parts([mark,...hits.map(h=>h.t)]));
+$('length').onchange=()=>{stop();report();};
+$('model').oninput=$('cycle').oninput=report;
+$('save').onclick=()=>save(new Blob([Sound.wav(Sound.join(y,selected()))],{type:'audio/wav'}),'.wav');
+$('txt').onclick=()=>save(new Blob([$('receipt').textContent+'\n'],{type:'text/plain'}),'.txt');
+window.addEventListener('resize',()=>paint());
+window.addEventListener('pagehide',stop);
+document.addEventListener('visibilitychange',()=>{if(document.hidden)stop();});
+install(Sound.demo(),true);
+</script>
+</body>
+</html>

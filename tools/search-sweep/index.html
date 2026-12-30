@@ -1,0 +1,460 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src blob: data:; base-uri 'none'; form-action 'none'">
+<title>Search Sweep · Ask Why Labs</title>
+<style>
+:root{--ink:#123732;--paper:#f8f6ee;--line:#cdd3c7;--soft:#41605c;--sea:#006c72;--mint:#d6efdf;--sun:#ffdc63;--panel:#0c302d;background:var(--paper);color:var(--ink);font:16px/1.45 system-ui,sans-serif}
+*{box-sizing:border-box}body,h1,h2,p{margin:0}
+main{max-width:1150px;margin:auto;padding:0 36px 24px}
+button,summary{color:inherit;cursor:pointer;touch-action:manipulation}
+button{display:inline-flex;justify-content:center;align-items:center;gap:8px;font:620 .92rem/1.25 system-ui,sans-serif;min-height:45px;padding:0 15px;border:1px solid var(--line);background:transparent;border-radius:10px}
+button:disabled{opacity:.58;cursor:default}
+button:not(:disabled):hover{box-shadow:inset 0 0 0 1px currentColor}
+[hidden]{display:none!important}
+:focus-visible{outline:3px solid #b34d25;outline-offset:3px}
+svg{fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.9;width:20px;height:20px}
+header,.brand,.lead,.row,.transport,.pinhead,.foot,.pin-inner,.links,.info{display:flex;align-items:center;gap:12px}
+header,.lead,.row,.transport,.pinhead,.foot{justify-content:space-between}
+header{border-bottom:1px solid var(--line);height:70px}
+.brand{font-weight:780;font-size:.84rem;letter-spacing:.08em}
+.brand svg{width:31px;height:31px;stroke-width:1.7;color:var(--sea)}
+.mono,.stamp,footer>span{font:650 .73rem/1.4 ui-monospace,monospace;letter-spacing:.095em;text-transform:uppercase}
+.stamp{color:var(--soft)}.stamp b{color:var(--sea);padding:0 4px}
+.lead{padding:28px 0 24px}
+h1,h2{font-family:Georgia,'Times New Roman',serif;font-weight:500;letter-spacing:-.044em;line-height:1.04}
+h1{font-size:clamp(2.6rem,6.1vw,4.65rem);margin-bottom:10px}
+em,.sea{color:var(--sea)}p,.fine,footer{color:var(--soft)}
+.lead p{max-width:56ch;font-size:1.03rem}.fine{font-size:.84rem}
+.import{display:grid;gap:7px;text-align:center;flex-shrink:0}
+.solid{background:var(--ink);color:white;border-color:var(--ink)}
+#open{padding:0 24px;min-height:52px;font-size:1rem}
+#alert:not(:empty){color:#983910;font-weight:600;padding:2px 0 16px}
+.layout{display:grid;grid-template-columns:minmax(0,1.83fr) minmax(290px,1fr);gap:clamp(24px,4vw,54px);align-items:start}
+.stage{padding:0 17px 17px;background:var(--panel);color:white;border-radius:19px;box-shadow:0 10px 24px #122f2910}
+.stage .row{min-height:54px;flex-wrap:wrap;gap:0 8px}.stage .mono{color:#c3eadf}
+.stage .mono:before{content:'';background:currentColor;border-radius:50%;display:inline-block;width:8px;height:8px;margin-right:8px}
+.stage :focus-visible{outline-color:var(--sun)}
+.link{border:0;text-decoration:underline;text-underline-offset:4px;padding:0 4px;font-weight:540;font-size:.865rem}
+.surface{position:relative;margin:auto}
+#detail{display:block;width:100%;height:auto;cursor:crosshair;border-radius:9px;touch-action:manipulation}
+#keyboard{font-size:.85rem;margin-top:8px}
+#caption{font-size:.89rem;color:#e8f4ef;min-height:44px;padding:11px 0}
+.transport{gap:8px}
+.transport button{border-color:#789890;flex:1;padding:0 9px}
+.transport button:first-child{flex:none;min-width:49px}
+.transport #check{background:var(--mint);color:var(--panel);border-color:var(--mint);flex:2}
+.pinbox{padding:16px 0 0}.pin-inner{border-radius:14px;background:#e5eee6;border:1px solid var(--line);padding:13px;align-items:flex-start}
+#loupe{border-radius:9px;width:122px;flex:none;height:122px}
+.pinhead{gap:8px}.pinhead .link{min-height:36px}
+.pinbody{flex:1}.links{flex-wrap:wrap;gap:6px;margin-top:9px}.links button{font-size:.87rem}
+#downloadStatus:not(:empty){margin-top:9px;font-size:.87rem;font-weight:620;overflow-wrap:anywhere;scroll-margin-block:12px}
+aside{padding-top:8px}
+h2{font-size:2.12rem;margin:5px 0 10px}
+#map{position:relative;width:100%;margin:18px auto 12px;display:grid;isolation:isolate;border-radius:11px;background:#1a3936}
+#overview{position:absolute;width:100%;height:100%;inset:0;border-radius:inherit;z-index:-1}
+#map button{position:relative;min-width:0;min-height:0;padding:0;border-radius:0;border:1px solid #f7f4e7ab;color:white;background:#05252120}
+#map button:first-of-type{border-top-left-radius:10px}
+#map button.seen{background:#063a34bf}
+#map button[aria-current=true]{box-shadow:inset 0 0 0 4px var(--sun);border-color:#243930}
+#map button:focus-visible{z-index:2}
+#map button:hover{background:#08232380}
+#map .seen:before{content:'✓';line-height:1;color:#cbffda;font-size:1.3rem;font-weight:700;text-shadow:0 1px 4px black}
+#map .label{position:absolute;bottom:4px;left:4px;background:#062a25de;font:600 .75rem/1.4 ui-monospace,monospace;padding:0 4px;border-radius:4px}
+#map [aria-current=true] .label{color:#132c27;background:var(--sun)}
+#spot{position:absolute;width:18px;height:18px;border-radius:100%;background:#ff673e;border:3px solid white;box-shadow:0 0 0 2px #123732b8;transform:translate(-50%,-50%);pointer-events:none;z-index:1}
+.info{justify-content:space-between;gap:8px;font-size:.89rem;font-weight:610}
+#progress{display:block;height:6px;border-radius:4px;background:#dbe2d6;overflow:hidden;margin-top:8px}
+#bar{display:block;width:0;height:100%;background:var(--sea)}
+#hint{font-size:.9rem;margin-top:12px}
+#pinjump{margin-top:10px;width:100%}
+.foot{margin-top:25px;border-top:1px solid var(--line);font-size:.9rem;align-items:flex-start}
+.foot>span{padding-top:16px;flex-shrink:0}
+summary{padding:12px 0;font-weight:650}details p{margin-bottom:10px;max-width:68ch}
+@media(max-width:850px){
+main{padding:0 18px 20px;max-width:660px}.layout{display:block}
+header{height:58px}.brand{gap:7px;font-size:.74rem}
+.stamp{font-size:.65rem;text-align:right;max-width:148px}
+.lead{display:block;padding:12px 0}.lead p{font-size:.955rem}
+.import{display:flex;align-items:center;text-align:left;margin-top:10px;gap:12px}
+#open{min-height:46px;padding:0 12px;font-size:.94rem}.import .fine{max-width:15ch;font-size:.78rem}
+.stage{padding:0 12px 12px;border-radius:14px}.stage .row{min-height:48px}
+.transport button{font-size:.86rem;padding:0 6px;gap:4px}
+.transport button:first-child{min-width:44px}.stage .mono{font-size:.67rem}
+#caption{font-size:.82rem;min-height:40px}
+aside{padding:22px 3px 0;max-width:460px;margin:auto}
+#map{margin:12px auto 9px}h2{font-size:1.86rem}
+#loupe{width:84px;height:84px}.pin-inner{gap:10px;padding:10px}.pinbody .fine{font-size:.8rem}
+.foot{display:block}.links button{padding:0 9px}
+}
+@media(max-width:430px){.pin-inner{display:block;position:relative}.pinbody{min-height:94px}.pinhead,.pinbody p{margin-left:90px}.pinhead{gap:4px}.pinhead .mono{font-size:.66rem}.pinhead .link{font-size:.8rem}#loupe{position:absolute;left:9px;top:10px;width:78px;height:78px}.links{min-height:45px}.links button{flex:1}}
+@media(max-width:360px){
+main{padding-inline:12px}.brand svg{width:25px}
+.stamp{max-width:82px}.import{gap:9px}#open{padding:0 9px}
+.stage .mono{letter-spacing:.04em}.transport button{font-size:.8rem;padding:0 4px}.transport button svg{width:17px}
+.stage .link{font-size:.79rem}
+}
+
+@media(max-width:790px){
+  main{container-type:inline-size}
+  @container(max-width:19rem){
+    header{height:auto;flex-wrap:wrap;padding-block:.4rem;gap:.25rem}
+    header :is(.stamp,.mast,.private){max-width:100%;text-align:left}
+    .open,.sides,.import{flex-wrap:wrap}
+    .import button{max-width:100%;padding-inline:.3rem}
+  }
+}
+</style>
+</head>
+<body>
+<main>
+<header><div class="brand"><svg viewBox="0 0 26 26" aria-hidden="true"><path d="M2 9V3h6m10 0h6v6M2 17v6h6m10 0h6v-6"/><circle cx="12" cy="12" r="5.5"/><path d="m16 16 4 4"/></svg>ASK WHY LABS</div><span class="stamp">Invent 03 <b>•</b> Experimental</span></header>
+<section class="lead">
+<div><h1>Search <em>Sweep</em></h1>
+<p>Search a photo in close-ups. Mark the spot and save a picture to share.</p></div>
+<div class="import"><input type="file" hidden id="file" accept="image/jpeg,image/png,image/webp">
+<button id="open" class="solid"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="15" rx="2"/><circle cx="9" cy="10" r="1.5"/><path d="m4 18 5-5 4 3 4-5 4 5"/></svg>Open a photo</button>
+<span class="fine">On this device only · No uploads</span></div>
+</section>
+<div id="alert" role="alert"></div>
+<div class="layout">
+<div>
+<section class="stage" aria-label="Close-up">
+<div class="row"><span class="mono" id="place">Area A1</span><button class="link" id="reveal">Reveal ring</button></div>
+<div class="surface" id="surface">
+<canvas role="button" tabindex="0" id="detail" aria-label="Mark a spot in this close-up" aria-describedby="keyboard caption"></canvas>
+</div>
+<p id="caption" role="status"></p>
+<div class="transport">
+<button id="back" aria-label="Previous area" title="Previous area"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button>
+<button id="check"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 12 5 5L20 6"/></svg><span>Check &amp; next</span></button>
+<button id="skip">Skip <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></button>
+</div>
+</section>
+<section class="pinbox" id="pinbox" aria-label="Your marker" hidden>
+<div class="pin-inner">
+<canvas width="330" height="330" id="loupe" aria-label="Detail around the marked point"></canvas>
+<div class="pinbody"><div class="pinhead"><span class="mono sea" id="pinlabel">Pinned</span><button id="clear" class="link">Remove</button></div>
+<p class="fine">The locator includes your whole photo. Check for private details before sharing.</p>
+<div class="links"><button class="solid" id="save">Save locator</button><button id="crop">Save detail only</button></div>
+<div id="downloadStatus" role="status" aria-atomic="true"></div></div>
+</div>
+</section>
+</div>
+<aside>
+<div class="mono sea" id="mode">Synthetic demo</div>
+<h2 id="title">Find the silver ring</h2>
+<p id="intro">Look closely, then check each area. Tap the map to jump back anywhere.</p>
+<div id="map" role="group" aria-label="Photo area map">
+<canvas id="overview" aria-hidden="true"></canvas>
+<span id="spot" hidden></span>
+</div>
+<div class="info"><span id="count" aria-live="polite"></span><span id="position"></span></div>
+<div id="progress"><span id="bar"></span></div>
+<p id="hint"></p>
+<button id="pinjump" hidden>Return to marker</button>
+<button id="restart" class="link">Restart demo</button>
+</aside>
+</div>
+<footer class="foot">
+<details><summary>Photo tips &amp; privacy</summary>
+<p>Use a clear photo taken from above in good light. Choose a JPEG, PNG or WebP up to 18 MB and 25 megapixels. Keep each side at least 100 pixels and the aspect ratio within 3 to 1. Larger photos are reduced to 3,600 pixels on the longer side.</p>
+<p>Neighboring views overlap so you can inspect the edges twice. You are doing the looking. Checked areas record your progress only. If the object is hidden, blurry or outside the photo, try a closer shot or different lighting.</p>
+<p id="keyboard">Use the arrow keys on the close-up to move the target. Hold Shift for finer steps. Enter pins the spot. Escape cancels.</p>
+<p>Tap a spot to place or move a single marker. Save the full locator or just the detail as a new JPEG. Both may show personal information. Nothing is sent automatically. Opening a different photo, restarting the demo or closing the page clears your progress.</p>
+</details>
+<span>Ask Why Labs &nbsp; / &nbsp; Invent 03</span>
+</footer>
+</main>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const clamp=(n,min,max)=>Math.min(max,Math.max(min,n));
+const target={x:1431,y:857};
+function makeCanvas(w,h){
+  const c=document.createElement('canvas');c.width=w;c.height=h;return c;
+}
+// Synthetic search fixture. Irregular water-worn stones, shallow relief and a known target.
+function beach(){
+  const canvas=makeCanvas(2160,1440),g=canvas.getContext('2d');
+  let seed=361552;
+  const rand=()=>((seed=Math.imul(1664525,seed)+1013904223)>>>0)/4294967296;
+  const palette=[[64,87,85],[176,124,93],[189,179,150],[132,139,129],[75,95,104],[166,96,65],[118,142,132],[229,205,167],[142,119,103],[91,98,89],[124,157,155],[86,81,76],[190,151,110],[87,127,130]];
+  function stone(x,y,w,h){
+    g.save();g.translate(x,y);g.rotate((rand()-.5)*2);
+    const rgb=palette[Math.floor(rand()*palette.length)];
+    const tone=f=>'rgb('+rgb.map(n=>Math.round(n*f)).join(',')+')';
+    const p=Array.from({length:9},(_,i)=>{
+      const a=i*2*Math.PI/9;
+      return [Math.cos(a)*w*(.82+rand()*.34),Math.sin(a)*h*(.84+rand()*.30)];
+    });
+    g.beginPath();g.moveTo((p[0][0]+p[8][0])/2,(p[0][1]+p[8][1])/2);
+    p.forEach(([x,y],i)=>g.quadraticCurveTo(x,y,(x+p[(i+1)%9][0])/2,(y+p[(i+1)%9][1])/2));g.closePath();
+    const shade=g.createRadialGradient(-.32*w,-.31*h,0,0,0,Math.max(w,h));
+    shade.addColorStop(0,tone(1.18));shade.addColorStop(.58,tone(1));shade.addColorStop(1,tone(.48));g.fillStyle=shade;
+    g.shadowColor='#160d05a8';g.shadowOffsetX=w*.087;g.shadowOffsetY=w*.13;g.shadowBlur=w*.15;g.fill();
+    g.shadowColor='transparent';g.clip();
+    if(rand()<.25){
+      const d=rand()*.9-.45;g.strokeStyle='#fff7dc82';g.lineWidth=.018*w+rand()*.055*w;
+      g.beginPath();g.moveTo(-w,h*d);g.bezierCurveTo(-w*.5,-.3*h,h*.1,d*h,w,h*(d+.33));g.stroke();
+      g.translate(0,.09*h);g.lineWidth*=.37;g.stroke();
+    }
+    for(let i=0;i<Math.round(w*1.7);i++){
+      g.fillStyle=rand()<.55?'#ffffea49':'#2e181332';const sz=rand()*rand()*.05*w+.4;
+      g.fillRect((rand()*2-1)*w,(rand()*2-1)*h,sz,sz*.7);
+    }
+    g.restore();
+  }
+  g.fillStyle='#6e5e4a';g.fillRect(0,0,canvas.width,canvas.height);
+  for(let i=0;i<4200;i++){
+    const r=4+rand()*13;stone(rand()*canvas.width,rand()*canvas.height,r,r*(.58+rand()*.4));
+  }
+  for(let row=0;row<23;row++)for(let col=0;col<28;col++){
+    const w=34+rand()*24,h=w*(.61+rand()*.3);
+    stone((col+row%2*.5)*82+(rand()-.5)*27,row*68+(rand()-.5)*26,w,h);
+  }
+  const grain=g.getImageData(0,0,canvas.width,canvas.height);
+  for(let i=0;i<grain.data.length;i+=4){
+    const n=(rand()+rand()-1)*17;
+    grain.data[i]+=n;grain.data[i+1]+=n;grain.data[i+2]+=n;
+  }
+  g.putImageData(grain,0,0);
+  g.save();g.translate(target.x,target.y);g.rotate(-.44);
+  const metal=g.createLinearGradient(-22,-9,20,12);
+  ['#313d49','#f4ffff','#899293','#535e6d','#f9fcff','#bac2c7','#394852'].forEach((c,i)=>metal.addColorStop(i/6,c));
+  function hoop(y,width,color){g.strokeStyle=color;g.lineWidth=width;g.beginPath();g.ellipse(0,y,22,14,0,0,2*Math.PI);g.stroke();}
+  g.shadowBlur=4;g.shadowColor='#201709c7';g.shadowOffsetY=5;hoop(2,6,'#2a3030');
+  g.shadowColor='transparent';hoop(2,5,metal);hoop(-.8,4,'#404851');hoop(-1.6,3.5,metal);hoop(-2.8,.95,'#f1ffff');
+  g.restore();return canvas;
+}
+let photo,demo,cols,rows,order,current,pin,cursor;
+const checked=new Set();
+const nameOf=i=>String.fromCharCode(65+Math.floor(i/cols))+(1+i%cols);
+function tile(i){
+  const w=photo.width/cols,h=photo.height/rows,c=i%cols,r=Math.floor(i/cols);
+  const x=Math.max(0,w*(c-.1)),y=Math.max(0,h*(r-.1));
+  return {x,y,w:Math.min(photo.width,w*(c+1.1))-x,h:Math.min(photo.height,h*(r+1.1))-y};
+}
+function owner(p){
+  return Math.min(rows-1,Math.floor(p.y*rows/photo.height))*cols+Math.min(cols-1,Math.floor(p.x*cols/photo.width));
+}
+function marker(g,x,y,r){
+  g.save();
+  for(const [color,m] of [['#0e2a27',.28],['#ffdc63',.16]]){
+    g.strokeStyle=color;g.lineWidth=Math.max(1,r*m);g.beginPath();g.arc(x,y,r,0,2*Math.PI);g.stroke();
+    for(let a=0;a<4;a++){
+      g.beginPath();g.moveTo(x+r*.78,y);g.lineTo(x+r*1.39,y);g.stroke();
+      g.translate(x,y);g.rotate(Math.PI/2);g.translate(-x,-y);
+    }
+  }
+  g.restore();
+}
+function showDetail(){
+  const a=tile(current),c=$('detail'),s=1280/Math.max(a.w,a.h);
+  c.width=Math.round(a.w*s);c.height=Math.round(a.h*s);
+  $('surface').style.maxWidth=Math.round(495*a.w/a.h)+'px';
+  const g=c.getContext('2d');g.drawImage(photo,a.x,a.y,a.w,a.h,0,0,c.width,c.height);
+  const p=cursor||pin;
+  if(p&&p.x>=a.x&&p.x<=a.x+a.w&&p.y>=a.y&&p.y<=a.y+a.h){
+    marker(g,(p.x-a.x)*c.width/a.w,(p.y-a.y)*c.height/a.h,c.width*.067);
+  }
+}
+function detailCrop(g,x,y,size){
+  const side=Math.min(photo.width,photo.height)*.14;
+  const u=clamp(pin.x-side/2,0,photo.width-side),v=clamp(pin.y-side/2,0,photo.height-side);
+  g.drawImage(photo,u,v,side,side,x,y,size,size);
+  marker(g,x+(pin.x-u)*size/side,y+(pin.y-v)*size/side,size*.17);
+}
+function render(message=''){
+  $('downloadStatus').textContent='';
+  showDetail();
+  const n=checked.size,total=order.length,pos=order.indexOf(current);
+  $('mode').textContent=demo?'Synthetic demo':'Your photo';
+  $('title').textContent=demo?'Find the silver ring':'Your search map';
+  $('place').textContent=(demo?'Demo':'Photo')+' · Area '+nameOf(current)+(checked.has(current)?' · Checked':'');
+  $('restart').hidden=!demo;
+  $('reveal').textContent=demo?'Reveal ring':'Clear & use demo';
+  $('caption').textContent=message||(demo?'Find the silver ring. Tap the close-up to mark it.':'Tap the close-up to mark a spot.');
+  $('count').textContent=n+' of '+total+' checked';
+  $('bar').style.width=100*n/total+'%';
+  $('position').textContent='View '+(pos+1)+' of '+total;
+  $('hint').textContent=n===total?'You checked every area. If the object is still missing, try a closer photo or different lighting.':'The yellow frame is your current area. Overlapping views help you check the edges.';
+  $('check').querySelector('span').textContent=checked.has(current)?'Uncheck':n===total-1?'Check last':'Check & next';
+  for(const b of $('map').querySelectorAll('button')){
+    const i=Number(b.dataset.cell);
+    b.setAttribute('aria-current',String(current===i));b.classList.toggle('seen',checked.has(i));
+    b.setAttribute('aria-label','Area '+nameOf(i)+(checked.has(i)?', checked':', unchecked'));
+  }
+  $('spot').hidden=$('pinbox').hidden=$('pinjump').hidden=!pin;
+  if(pin){
+    $('spot').style.left=100*pin.x/photo.width+'%';$('spot').style.top=100*pin.y/photo.height+'%';
+    $('pinlabel').textContent='Pin · '+nameOf(owner(pin));
+    $('pinjump').textContent='Return to pin · '+nameOf(owner(pin));
+    detailCrop($('loupe').getContext('2d'),0,0,330);
+  }else $('loupe').getContext('2d').clearRect(0,0,330,330);
+}
+function move(i,reason='',scroll=false){
+  current=i;cursor=null;render(reason);
+  if(scroll&&$('surface').getBoundingClientRect().top<0){
+    $('place').scrollIntoView({block:'start'});
+  }
+}
+function install(c,isDemo){
+  photo=c;demo=isDemo;pin=null;checked.clear();order=[];
+  const ratio=c.width/c.height;
+  cols=clamp(Math.round(Math.sqrt(12*ratio/1.18)),2,6);
+  rows=clamp(Math.round(12/cols),2,6);
+  const map=$('map'),overview=$('overview');
+  map.querySelectorAll('button').forEach(b=>b.remove());
+  overview.width=900;overview.height=Math.round(900/ratio);
+  overview.getContext('2d').drawImage(c,0,0,overview.width,overview.height);
+  map.style.aspectRatio=c.width+' / '+c.height;
+  map.style.gridTemplateColumns='repeat('+cols+',1fr)';
+  map.style.gridTemplateRows='repeat('+rows+',1fr)';
+  map.style.maxWidth=Math.round(380*ratio)+'px';
+  for(let i=0;i<cols*rows;i++){
+    const row=Math.floor(i/cols),col=i%cols;
+    order.push(row*cols+(row%2?cols-1-col:col));
+    const b=document.createElement('button'),label=document.createElement('span');
+    b.dataset.cell=i;label.className='label';label.textContent=nameOf(i);b.append(label);
+    b.onclick=()=>move(i,'',true);map.append(b);
+  }
+  $('alert').textContent='';move(0);
+}
+function next(offset){return order[(order.indexOf(current)+offset+order.length)%order.length];}
+$('back').onclick=()=>move(next(-1));
+$('skip').onclick=()=>move(next(1));
+$('check').onclick=()=>{
+  if(checked.delete(current)){render('Area '+nameOf(current)+' is open again.');return;}
+  checked.add(current);
+  for(let i=1;i<order.length;i++){
+    if(!checked.has(next(i))){move(next(i));return;}
+  }
+  render('All areas checked. A small or hidden item can still be missed.');
+};
+function putPin(p){
+  pin={x:clamp(p.x,0,photo.width-1),y:clamp(p.y,0,photo.height-1)};
+  cursor=null;render('Marked in '+nameOf(owner(pin))+'. Tap again to move the pin.');
+}
+$('detail').onclick=e=>{
+  const a=tile(current),r=$('detail').getBoundingClientRect();
+  if(e.detail===0&&!e.clientX&&!e.clientY){putPin(cursor||{x:a.x+a.w/2,y:a.y+a.h/2});return;}
+  putPin({x:a.x+(e.clientX-r.left)/r.width*a.w,y:a.y+(e.clientY-r.top)/r.height*a.h});
+};
+$('detail').onkeydown=e=>{
+  const keys=['ArrowLeft','ArrowRight','ArrowUp','ArrowDown','Enter',' ','Escape'];
+  if(!keys.includes(e.key))return;
+  e.preventDefault();
+  if(e.key==='Escape'){cursor=null;showDetail();return;}
+  const a=tile(current);
+  if(!cursor)cursor={x:a.x+a.w/2,y:a.y+a.h/2};
+  if(e.key==='Enter'||e.key===' '){putPin(cursor);return;}
+  const step=e.shiftKey?1:Math.min(a.w,a.h)/30;
+  const i=keys.indexOf(e.key);
+  cursor.x=clamp(cursor.x+[ -1,1,0,0 ][i]*step,a.x,a.x+a.w-1);
+  cursor.y=clamp(cursor.y+[ 0,0,-1,1 ][i]*step,a.y,a.y+a.h-1);
+  showDetail();
+};
+$('detail').onblur=()=>{cursor=null;showDetail();};
+$('clear').onclick=()=>{pin=null;render('Pin removed. Tap a spot to mark it.');$('detail').focus();};
+$('pinjump').onclick=()=>move(owner(pin),'Your marker is inside the yellow circle.',true);
+$('restart').onclick=()=>{checked.clear();pin=null;move(0,'Find the silver ring. Tap the close-up to mark it.',true);};
+$('reveal').onclick=()=>{
+  if(!demo){install(beach(),true);return;}
+  pin={...target};move(owner(pin),'There it is. The silver ring is inside the yellow circle.');
+};
+function exportLocator(cropOnly){
+  const ratio=photo.width/photo.height;
+  const c=makeCanvas(1440,cropOnly?1580:ratio<1.25?1130:Math.ceil(710+1320/ratio)),g=c.getContext('2d');
+  g.fillStyle='#f8f6ee';g.fillRect(0,0,c.width,c.height);
+  g.fillStyle='#123732';g.font='bold 26px sans-serif';
+  g.fillText('ASK WHY LABS     /     SEARCH SWEEP'+(demo?'     /     SYNTHETIC DEMO':''),60,75);
+  g.font='54px Georgia,serif';g.fillText('Look inside the circle',60,150);
+  if(cropOnly)detailCrop(g,60,200,1320);
+  else{
+    if(ratio<1.25){
+      const ww=Math.min(830*ratio,748),hh=ww/ratio,x=60+(748-ww)/2,y=210+(830-hh)/2;
+      g.drawImage(photo,x,y,ww,hh);marker(g,x+pin.x/photo.width*ww,y+pin.y/photo.height*hh,26);
+      detailCrop(g,860,320,520);g.font='28px sans-serif';g.fillText('Close-up',860,892);
+    }else{
+      // Keep the entire scene and the inset separate so neither obscures the spot.
+      const hh=1320/ratio;
+      g.drawImage(photo,60,200,1320,hh);marker(g,60+pin.x/photo.width*1320,200+pin.y/photo.height*hh,34);
+      detailCrop(g,60,240+hh,410);
+      g.font='34px sans-serif';g.fillText('Close-up',520,430+hh);
+      g.font='28px sans-serif';g.fillText('Check this spot in the full photo above.',520,483+hh);
+    }
+  }
+  const filename=(demo?'demo-':'')+(cropOnly?'search-detail':'search-locator')+'.jpg';
+  // The output is at most 2.55 MP. Keep the download in the original tap.
+  const status=$('downloadStatus');
+  try{
+    const encoded=c.toDataURL('image/jpeg',.94);
+    if(!encoded.startsWith('data:image/jpeg;'))throw Error();
+    const a=document.createElement('a');a.href=encoded;a.download=filename;
+    document.body.append(a);a.click();a.remove();
+    status.textContent='Download requested for '+filename+'.';
+  }catch{status.textContent='Could not prepare '+filename+'. Try again.';}
+  status.scrollIntoView({block:'nearest'});
+}
+$('save').onclick=()=>exportLocator(false);
+$('crop').onclick=()=>exportLocator(true);
+// Bound encoded dimensions before asking the browser to decode a camera file.
+function sizeOf(buf){
+  const a=new Uint8Array(buf),v=new DataView(buf);
+  const tag=(at,length=4)=>String.fromCharCode(...a.subarray(at,at+length));
+  if(a.length<30)return null;
+  if(v.getUint32(0)===0x89504e47&&v.getUint32(4)===0x0d0a1a0a&&tag(12)==='IHDR')return [v.getUint32(16),v.getUint32(20),'image/png'];
+  if(tag(0)==='RIFF'&&tag(8)==='WEBP'){
+    if(tag(12)==='VP8X')return [(v.getUint32(24,true)&0xffffff)+1,v.getUint16(27,true)+65536*a[29]+1,'image/webp'];
+    if(tag(12)==='VP8L'&&a[20]===47){const p=v.getUint32(21,true);return [(p&16383)+1,((p>>>14)&16383)+1,'image/webp'];}
+    if(tag(12)==='VP8 ')return [v.getUint16(26,true)&16383,v.getUint16(28,true)&16383,'image/webp'];
+  }
+  if(v.getUint16(0)===0xffd8){
+    let i=2;
+    while(i+9<a.length&&a[i]===255){
+      while(a[i]===255)i++;
+      const marker=a[i++];
+      if(i+7>=a.length)break;
+      const n=v.getUint16(i);
+      if(n<2||n+i>a.length)break;
+      if([0xc0,0xc1,0xc2].includes(marker))return [v.getUint16(i+5),v.getUint16(i+3),'image/jpeg'];
+      i+=n;
+    }
+  }
+  return null;
+}
+function permitted(w,h){return Math.min(w,h)>=100&&w*h<=25000000&&Math.max(w/h,h/w)<=3;}
+async function openPhoto(f){
+  $('open').disabled=$('reveal').disabled=true;
+  $('alert').textContent='Opening on this device…';
+  let url;
+  try{
+    if(!f.size||f.size>18000000)throw Error('Choose a nonempty photo up to 18 MB.');
+    const buf=await f.arrayBuffer(),size=sizeOf(buf);
+    if(!size)throw Error('Choose a JPEG, PNG or WebP photo.');
+    if(!permitted(size[0],size[1]))throw Error('Use up to 25 MP, at least 100 pixels per side and a shape within 3 to 1.');
+    const img=new Image();
+    url=URL.createObjectURL(new Blob([buf],{type:size[2]}));img.src=url;
+    await img.decode();
+    const w=img.naturalWidth,h=img.naturalHeight;
+    if(!permitted(w,h))throw Error('Choose a smaller or less narrow photo.');
+    const s=Math.min(1,3600/Math.max(w,h));
+    const c=makeCanvas(Math.round(w*s),Math.round(h*s)),g=c.getContext('2d');
+    g.fillStyle='white';g.fillRect(0,0,c.width,c.height);g.drawImage(img,0,0,c.width,c.height);
+    install(c,false);
+  }catch(e){
+    $('alert').textContent=(e.constructor===Error?e.message:'Could not read that image. Try a different photo.')+' Your previous search is still open.';
+  }finally{
+    if(url)URL.revokeObjectURL(url);
+    $('open').disabled=$('reveal').disabled=false;
+  }
+}
+$('open').onclick=()=>$('file').click();
+$('file').onchange=()=>{const f=$('file').files[0];$('file').value='';if(f)openPhoto(f);};
+install(beach(),true);
+</script>
+</body>
+</html>

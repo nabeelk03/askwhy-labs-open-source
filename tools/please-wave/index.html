@@ -1,0 +1,325 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; base-uri 'none'; form-action 'none'">
+<title>Please Wave · Ask Why Labs</title>
+<style>
+:root{--ink:#123732;--plum:#34203e;--accent:#793368;--paper:#f8f6ee;--line:#d1d3ca;--muted:#425f59;--lav:#e6ddff;--yellow:#ffdf89;--mint:#c3f3d8;font:16px/1.45 system-ui,sans-serif;color:var(--ink);background:var(--paper)}
+*{box-sizing:border-box}
+body,p,h1,h2{margin:0}
+[hidden]{display:none!important}
+button,input{font:inherit;color:inherit}
+button{display:inline-flex;align-items:center;justify-content:center;gap:8px;cursor:pointer;padding:0 16px;min-height:46px;font-size:.93rem;font-weight:670;background:none;border:1px solid #adb9b0;border-radius:11px;touch-action:manipulation}
+button:hover{box-shadow:inset 0 0 0 2px currentColor}
+button:focus-visible,input:focus-visible{outline:3px solid #913568;outline-offset:4px}
+#card button:focus-visible{outline:3px solid white;outline-offset:4px}
+main{max-width:1070px;margin:auto;padding:0 36px 26px}
+header,.line,.brand,.right,.manage,.controls,.languages{display:flex;align-items:center}
+header,.line,.controls{justify-content:space-between;gap:12px}
+header{min-height:69px;flex-wrap:wrap;row-gap:2px;padding-block:4px;border-bottom:1px solid var(--line)}
+.brand{gap:11px;font-weight:790;font-size:.84rem;letter-spacing:.08em;white-space:nowrap}
+.stamp,.tag{font:650 .73rem/1.4 ui-monospace,monospace;letter-spacing:.095em;text-transform:uppercase}
+.stamp{color:var(--muted);text-align:right;margin-left:auto}
+.stamp b{color:var(--accent);padding:0 4px}
+.line{padding:24px 0 8px}
+h1{font:500 clamp(2.8rem,5.45vw,4.45rem)/1 Georgia,'Times New Roman',serif;letter-spacing:-.05em}
+em{color:var(--accent)}
+.languages{border:1px solid #a7b4a9;border-radius:13px;padding:3px;gap:3px}
+.languages button{border:none;min-height:44px;padding:0 15px}
+.languages button[aria-pressed=true],.primary{background:var(--ink);color:white;border-color:var(--ink)}
+abbr{text-decoration:none;display:none}
+#guide{color:var(--muted);font-size:1.03rem;margin-bottom:21px}
+#card{background:var(--plum);color:#fffdf7;border-radius:24px;padding:clamp(22px,3.2vw,42px);text-align:center;position:relative}
+#card.flip{transform:rotate(180deg)}
+#question,#request{max-width:840px;margin-inline:auto;font-weight:770;font-size:clamp(2rem,4vw,3.3rem);line-height:1.09;letter-spacing:-.038em;text-wrap:balance}
+#point{color:#ffe7a0;font-size:clamp(1.2rem,2vw,1.6rem);font-weight:630;margin:14px auto 28px}
+#choices{display:grid;grid-template-columns:repeat(3,1fr);gap:17px}
+#choices button{display:flex;flex-direction:column;border:0;border-radius:17px;gap:13px;padding:24px 12px;color:var(--plum);font-size:clamp(1.2rem,2.2vw,1.65rem);font-weight:750;letter-spacing:-.02em;line-height:1.2;text-wrap:balance}
+#choices span{display:flex;min-height:2.4em;align-items:center;justify-content:center}
+.art{width:clamp(80px,9vw,114px);height:auto;flex-shrink:0;display:block}
+#wave{background:var(--yellow)}
+#number{background:var(--mint)}
+#time{background:var(--lav)}
+.controls{margin-top:17px;flex-wrap:wrap}
+.manage,.right{gap:8px;flex-wrap:wrap}
+.controls svg{width:20px;height:20px;stroke:currentColor;stroke-width:1.8;fill:none;stroke-linecap:round;stroke-linejoin:round}
+#turn[aria-pressed=true]{background:var(--lav);border-color:var(--plum)}
+#turn[aria-pressed=true] svg{transform:rotate(180deg)}
+@media(prefers-reduced-motion:no-preference){#turn svg{transition:transform .15s ease-out}}
+#change{border-color:transparent;text-decoration:underline;text-underline-offset:4px}
+#notice{color:var(--muted);font-size:.88rem;border-top:1px solid var(--line);padding-top:15px;margin-top:19px}
+#single,#message{display:grid;grid-template-columns:minmax(0,1fr);justify-items:center;gap:18px}
+#message{width:100%;gap:inherit}
+#selected{width:132px;height:132px;display:grid;place-items:center;border-radius:50%}
+#selected svg{width:90px}
+#single[data-kind=wave] #selected{background:var(--yellow)}
+#single[data-kind=number] #selected{background:var(--mint)}
+#single[data-kind=time] #selected{background:var(--lav)}
+.tag{color:#ffe7a0;font-size:1rem}
+#details{display:flex;align-items:center;gap:20px;padding:18px 0 4px;flex-wrap:wrap}
+label{font-weight:650}
+input{border:1px solid #83988b;border-radius:9px;padding:10px 14px;max-width:100%;min-width:0;min-height:46px;background:white;flex:1}
+#detail{font-size:clamp(1.75rem,4.8vw,4rem);font-weight:770;line-height:1.15;letter-spacing:-.03em;overflow-wrap:anywhere;color:#ffe7a0;max-width:100%;white-space:pre-wrap}
+#paper{display:none}
+#request:focus,#question:focus{outline:none}
+@media(max-width:790px){
+main{padding-inline:18px}
+header{min-height:58px}
+.brand{font-size:.74rem;gap:7px}
+.stamp{font-size:.64rem;max-width:8rem}
+#choices{gap:12px}
+#choices button{font-size:1.18rem;padding-inline:4px}
+}
+@media(max-width:620px){
+.line{padding-top:16px}
+.languages button{padding:0 4px;min-width:44px}
+.languages span{display:none}
+abbr{display:inline}
+h1{font-size:clamp(2.1rem,10vw,3rem)}
+#guide{font-size:.93rem;line-height:1.4;margin-bottom:14px}
+#card{border-radius:18px;padding:23px 15px 15px}
+#question,#request{font-size:clamp(1.53rem,6.9vw,2.3rem);line-height:1.13}
+#point{font-size:1.08rem;margin:10px 0 18px}
+#choices{grid-template-columns:100%;gap:10px}
+#choices button{padding:9px 13px;min-height:77px;flex-direction:row;justify-content:start;font-size:clamp(1.12rem,5.3vw,1.5rem);text-align:left;gap:16px;border-radius:12px}
+#choices span{display:block;min-height:0}
+.art{width:54px}
+.controls button{padding:0 12px}
+.controls{gap:8px;margin-top:13px}
+.right{width:100%}
+.right button{flex:1}
+.manage{width:100%}
+.manage button{flex:1}
+#details{gap:6px;padding:14px 0 0}
+label{width:100%;font-size:.93rem}
+#single{gap:14px;padding-bottom:11px}
+#selected{width:102px;height:102px}
+#selected svg{width:76px}
+#notice{margin-top:14px;padding-top:10px;font-size:.825rem}
+.stamp b{display:none}
+.stamp span{display:block}
+}
+@media(max-width:360px),(max-height:730px) and (max-width:620px){
+main{padding-inline:11px}
+header{min-height:47px}
+.stamp{font-size:.59rem}
+.line{padding:8px 0}
+#guide{font-size:.86rem;margin-bottom:9px}
+#point{margin:8px 0 15px;font-size:1rem}
+#choices button{padding:7px 10px;min-height:65px;gap:12px}
+.art{width:48px}
+#card{padding:16px 13px 13px}
+.controls button{font-size:.85rem;padding-inline:8px}
+}
+@media(forced-colors:active){button,#choices button{border:2px solid ButtonText}button[aria-pressed=true]{outline:2px solid Highlight}}
+@media print{
+@page{margin:12mm}
+html,body{background:white}
+main{padding:0}
+header,.line,#guide,.controls,#details,#notice{display:none!important}
+#card,#card.flip{transform:none;break-inside:avoid;background:white;color:black;border:1.5pt dashed black;border-radius:0;max-width:112mm;margin:auto;padding:6mm}
+#question,#request{font-size:20pt}
+#point,.tag,#detail{font-size:14pt;color:black}
+#choices{display:grid;grid-template-columns:1fr;gap:3mm}
+#choices button{display:flex;flex-direction:row;border:1pt solid black;color:black!important;justify-content:start;font-size:14pt;border-radius:3mm;text-align:left;padding:2mm 4mm;background:white!important;min-height:0}
+#choices span{min-height:0}
+.art{width:14mm}
+#paper{display:block;color:black;text-align:left;margin:8mm auto 3mm;border-bottom:1pt solid black;padding-bottom:2mm;font-weight:600}
+#selected{background:white!important;width:auto;height:auto}
+#selected svg{width:21mm}
+}
+
+@media(max-width:790px){
+  main{container-type:inline-size}
+  @container(max-width:19rem){
+    header{height:auto;flex-wrap:wrap;padding-block:.4rem;gap:.25rem}
+    header :is(.stamp,.mast,.private){max-width:100%;text-align:left}
+    .open,.sides,.import{flex-wrap:wrap}
+    .import button{max-width:100%;padding-inline:.3rem}
+  }
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" aria-hidden="true" style="position:absolute" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<symbol id="sign-wave" viewBox="0 0 100 100">
+<g stroke="#34203e" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.6">
+<g fill="none"><path d="M20 19Q7 27 6 43M23 29Q15 34 15 45M82 10Q96 20 95 37M79 19Q87 24 87 35"/></g>
+<g transform="rotate(-18 51 53)">
+<path d="M35 59V26a5.6 5.6 0 0 1 11.2 0v21-32a5.6 5.6 0 0 1 11.2 0v32-27a5.6 5.6 0 0 1 11.2 0v30-18a5.6 5.6 0 0 1 11.2 0v30C80 101 39 101 26 76L15 53Q13 44 21 45Q25 45 35 59Z" fill="#fffaf0"/>
+<path d="M35 59Q50 60 49 74" fill="none"/>
+</g></g></symbol>
+<symbol id="sign-number" viewBox="0 0 100 100">
+<g stroke="#34203e" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.6">
+<rect x="40" y="42" width="20" height="50" rx="9" fill="#fffaf0"/>
+<rect x="9" y="10" width="82" height="58" rx="12" fill="#fffaf0"/>
+<g stroke-width="6"><path d="M45 24 38 54M61 24 54 54M33 32h35M30 46h35"/></g>
+</g></symbol>
+<symbol id="sign-time" viewBox="0 0 100 100">
+<g stroke="#34203e" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.6">
+<path d="M43 15V7M34 6h18" fill="none"/>
+<circle cx="43" cy="52" r="36" fill="#fffaf0"/>
+<path d="M43 23v3M43 78v3M14 52h3M69 52h3M43 34v18l-15 8" fill="none"/>
+<circle cx="43" cy="52" r="2.8" fill="#34203e"/>
+<path d="M51 92 54 76 84 32Q87 28 91 31L96 35Q99 37 96 41L66 84Z" fill="#ffdf89"/>
+<path d="M51 92 54 76 66 84ZM80 38l12 8" fill="#fffaf0"/>
+</g></symbol>
+</defs>
+</svg>
+<main>
+<header>
+<div class="brand"><svg width="32" height="30" viewBox="0 0 32 30" aria-hidden="true"><path d="M2 15c7-10 10 10 17 1S28 6 30 7M6 22c7-10 10 10 18-2" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="3.5"/></svg>ASK WHY LABS</div>
+<div class="stamp">Invent 02 <b>·</b> <span data-key="prototype"></span></div>
+</header>
+<div class="line">
+<h1>Please <em>Wave</em></h1>
+<div role="group" class="languages" id="languages">
+<button id="en" lang="en" aria-label="English" aria-pressed="true"><span>English</span><abbr aria-hidden="true">EN</abbr></button>
+<button id="es" lang="es" aria-label="Español" aria-pressed="false"><span>Español</span><abbr aria-hidden="true">ES</abbr></button>
+</div>
+</div>
+<p id="guide"></p>
+<section id="card" aria-labelledby="question">
+<div id="ask">
+<h2 id="question" tabindex="-1" data-key="question"></h2>
+<p id="point" data-key="point"></p>
+<div id="choices">
+<button id="wave"><svg viewBox="0 0 100 100" class="art" aria-hidden="true"><use href="#sign-wave"/></svg><span data-key="wave"></span></button>
+<button id="number"><svg viewBox="0 0 100 100" class="art" aria-hidden="true"><use href="#sign-number"/></svg><span data-key="number"></span></button>
+<button id="time"><svg viewBox="0 0 100 100" class="art" aria-hidden="true"><use href="#sign-time"/></svg><span data-key="time"></span></button>
+</div>
+</div>
+<div id="single" hidden>
+<div id="selected"><svg viewBox="0 0 100 100" class="art" aria-hidden="true"><use href="#sign-wave"/></svg></div>
+<div class="tag" id="tag"></div>
+<div id="message">
+<h2 id="request" tabindex="-1"></h2>
+<div id="detail" dir="auto" hidden></div>
+</div>
+</div>
+<div id="paper" data-key="paper"></div>
+</section>
+<div id="details" hidden>
+<label id="label" for="field"></label>
+<input id="field" type="text" maxlength="32" autocomplete="off" spellcheck="false" dir="auto">
+</div>
+<div class="controls">
+<div class="right">
+<button id="turn" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11a9 9 0 1 1 2 7M3 4v7h7"/></svg><span data-key="turn"></span></button>
+<button id="print"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9V3h12v6m0 9h3V9H3v9h3m0-4h12v7H6zM17 12h1"/></svg><span data-key="print"></span></button>
+</div>
+<div class="manage" hidden id="manage">
+<button id="change" data-key="change"></button>
+<button id="next" class="primary"></button>
+</div>
+</div>
+<p id="notice" data-key="notice"></p>
+</main>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const labels={
+ en:{
+  language:'Language',prototype:'Experimental',
+  guide:'Show this card to staff. When they point, tap their choice yourself.',
+  question:'How will I know my order is ready?',
+  point:'Please point to a visual signal.',
+  wave:'Wave to me',number:'Show my order number',time:'Write down a pickup time',
+  turn:'Flip card 180°',print:'Print card',paper:'Order or time',
+  review:'Add a detail if useful. Check the plan with staff, then confirm below.',
+  saved:'Keep this reminder handy. You can show it to staff again.',
+  select:'Please confirm',agreed:'Agreed signal',
+  waveRequest:'Please wave to me when my order is ready.',
+  numberRequest:'Please show my order number when it’s ready.',
+  timeRequest:'Please write down when I should come back.',
+  timeAgreed:'I’ll come back at the agreed time.',
+  waveLabel:'Where I’ll wait (optional)',waveExample:'By the window',
+  numberLabel:'Order number (optional)',numberExample:'A42',
+  timeLabel:'Pickup time (optional)',timeExample:'2:15 PM',
+  change:'Change signal',confirm:'Confirm plan',reset:'Start over',
+  notice:'This card doesn’t send alerts. Keep staff in sight or check back at the agreed time. Details stay on this page and appear on printouts.'
+ },
+ es:{
+  language:'Idioma',prototype:'Experimental',
+  guide:'Muestra la tarjeta al personal. Toca la opción que te señalen.',
+  question:'¿Cómo sabré que mi pedido está listo?',
+  point:'Por favor, señale una opción visual.',
+  wave:'Salúdeme con la mano',number:'Muestre mi número de pedido',time:'Anote la hora de recogida',
+  turn:'Girar 180°',print:'Imprimir',paper:'Pedido u hora',
+  review:'Añade un dato si te sirve. Revisa el acuerdo con el personal y confirma abajo.',
+  saved:'Conserva este recordatorio. Puedes volver a mostrarlo al personal.',
+  select:'Por favor, confirme',agreed:'Señal acordada',
+  waveRequest:'Avíseme con la mano cuando mi pedido esté listo.',
+  numberRequest:'Muestre mi número cuando mi pedido esté listo.',
+  timeRequest:'Por favor, anote a qué hora debo volver.',
+  timeAgreed:'Volveré a la hora acordada.',
+  waveLabel:'Dónde esperaré (opcional)',waveExample:'Junto a la ventana',
+  numberLabel:'Número de pedido (opcional)',numberExample:'A42',
+  timeLabel:'Hora de recogida (opcional)',timeExample:'2:15 p. m.',
+  change:'Cambiar señal',confirm:'Confirmar',reset:'Empezar de nuevo',
+  notice:'La tarjeta no envía alertas. Mantén al personal a la vista o vuelve a la hora acordada. Tus datos solo aparecen aquí y en las copias impresas.'
+ }
+};
+let lang='en',kind='',agreed=false;
+function detail(){
+  $('detail').textContent=$('field').value.trim();
+  $('detail').hidden=!$('detail').textContent;
+}
+function turn(flipped){
+  $('turn').setAttribute('aria-pressed',String(flipped));
+  $('card').classList.toggle('flip',flipped);
+}
+function showCard(){
+  // Keep the request and its detail together when the whole card won't fit.
+  if(kind && $('card').offsetHeight>innerHeight){
+    const target=$('message').offsetHeight<=innerHeight?$('message'):$('request');
+    target.scrollIntoView({block:'center'});
+  }else{
+    $('card').scrollIntoView({block:'nearest'});
+  }
+}
+function render(focus=false){
+  const m=labels[lang];
+  document.documentElement.lang=lang;
+  $('languages').setAttribute('aria-label',m.language);
+  for(const l of ['en','es'])$(l).setAttribute('aria-pressed',String(l===lang));
+  for(const el of document.querySelectorAll('[data-key]'))el.textContent=m[el.dataset.key];
+  $('ask').hidden=!!kind;
+  $('card').setAttribute('aria-labelledby',kind?'request':'question');
+  $('single').hidden=$('manage').hidden=!kind;
+  $('details').hidden=!kind||agreed;
+  $('guide').textContent=!kind?m.guide:agreed?m.saved:m.review;
+  if(kind){
+    $('single').dataset.kind=kind;
+    $('selected').querySelector('use').setAttribute('href','#sign-'+kind);
+    $('tag').textContent=agreed?m.agreed:m.select;
+    $('request').textContent=kind==='time'&&agreed?m.timeAgreed:m[kind+'Request'];
+    $('label').textContent=m[kind+'Label'];
+    $('field').placeholder=m[kind+'Example'];
+    $('next').textContent=agreed?m.reset:m.confirm;
+  }
+  detail();
+  if(focus){
+    (kind?$('request'):$('question')).focus({preventScroll:true});
+    showCard();
+  }
+}
+function select(value){
+  kind=value;agreed=false;
+  $('field').value='';
+  turn(false);render(true);
+}
+for(const l of ['en','es'])$(l).onclick=()=>{lang=l;render();};
+for(const k of ['wave','number','time'])$(k).onclick=()=>select(k);
+$('turn').onclick=()=>{turn(!$('card').classList.contains('flip'));showCard();};
+$('change').onclick=()=>select('');
+$('next').onclick=()=>{if(agreed)select('');else{agreed=true;turn(false);render(true);}};
+$('print').onclick=()=>window.print();
+$('field').oninput=detail;
+render();
+</script>
+</body>
+</html>

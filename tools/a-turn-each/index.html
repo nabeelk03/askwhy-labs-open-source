@@ -1,0 +1,456 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'"><title>A Turn Each · Share the evening</title><style id="style">*{box-sizing:border-box}
+:root{color-scheme:light;--ink:#202946;--soft:#505e79;--teal:#23645c;--sea:#a7edda;--rose:#ffd2ab;--edge:#d5dcee;--sky:#f2f5fc;--blush:#ffeedf;--purple:#514798}
+body{font:1rem/1.5 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--ink);background:#f6f6f9;margin:0}
+#app{margin:0 auto;width:min(1100px,93%)}
+button,select,input,textarea{font:inherit;color:inherit;max-width:100%;min-width:0;font-size:1rem}
+button,select,input{border-radius:11px;min-height:44px;padding:8px 11px;border:1px solid #99a6c0;background:#fff}
+button,select,.toggle,summary,input[type=checkbox]{cursor:pointer}
+select,input,textarea{display:block;width:100%;margin-top:5px;font-weight:500}
+button{font-weight:660;line-height:1.25;letter-spacing:-.01em;overflow-wrap:anywhere}
+button:hover:not([disabled]),select:hover,input:hover{border-color:var(--ink)}
+button:disabled{opacity:.46;cursor:default}
+button:active:not([disabled]){transform:translateY(1px)}
+:focus-visible{outline:3px solid #af4510;outline-offset:3px}
+label,.tiny,small,.ends,footer{color:var(--soft);font-size:.875rem}
+label{font-weight:650;min-width:0;display:block}
+textarea{padding:9px 12px;border:1px solid #99a6c0;resize:vertical;background:#fff;border-radius:10px;color:var(--ink)}
+.plain,.remove{padding:3px 0;color:#344476;background:none;border:0;font-size:.90rem;text-decoration:underline;text-underline-offset:4px}
+.remove{font-size:.83rem}
+.dark{background:var(--ink);border:1px solid var(--ink);color:white;padding:13px 21px;box-shadow:0 3px 0 #20294616}
+.dark:hover:not(:disabled){background:#32416a}
+.small{background:#f3f5fc;font-size:.87rem;border:1px solid #c4cce3;padding:8px 13px}
+.wide{width:100%;margin:16px 0 8px}
+.mobile{display:none}
+h1,h2,h3,p,ol{margin:0}
+h1,h2,h3{letter-spacing:-.04em;line-height:1.17}
+h1{font-family:Georgia,"Times New Roman",serif;font-size:clamp(2.4rem,5vw,4.3rem);font-weight:400;letter-spacing:-.055em;text-wrap:balance}
+h2{font-size:1.44rem}
+h3{font-size:1.09rem;letter-spacing:-.025em}
+header,nav,.lead,.spread,.line,.wordmark,.banner,.ends,.revised{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+header{padding:14px 0;border-bottom:1px solid var(--edge)}
+.wordmark{font-weight:790;font-size:1.2rem;letter-spacing:-.055em}
+.wordmark>span{display:flex;width:43px;height:34px;align-items:center;isolation:isolate}
+.wordmark i{width:27px;flex:none;height:33px;border-radius:60% 40% 60% 40%;background:#f79048;transform:rotate(20deg)}
+.wordmark i+i{background:#339c8b;transform:rotate(20deg);margin-left:-11px;mix-blend-mode:multiply}
+nav{gap:18px}
+.lead{margin:27px 0 21px;gap:18px}
+.lead p{margin-top:6px;font-size:1.07rem;color:var(--soft)}
+.lead button{border-radius:28px;min-height:49px}
+.banner,.revised{justify-content:flex-start;gap:5px 13px;background:#e8e8f6;color:#383569;padding:11px 16px;font-size:.93rem;border-radius:12px;margin-bottom:18px}
+.banner b,.eyebrow,legend{font:700 .76rem/1.4 ui-monospace,Menlo,monospace;text-transform:uppercase;letter-spacing:.1em}
+.revised{background:#e0f4ee;justify-content:space-between;color:var(--ink)}
+.cols{display:grid;grid-template-columns:minmax(0, .92fr) minmax(0,1.08fr);gap:20px;align-items:start}
+.box{border:1px solid var(--edge);border-radius:22px;min-width:0;background:#fff;box-shadow:0 3px 1px #27346006;overflow-wrap:anywhere}
+.controls,.planbody,.topout,.error{padding:clamp(18px,2.5vw,30px)}
+.controls>h2{margin-bottom:20px}
+.fieldrow{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:14px 0}
+.fieldrow>label{min-width:0}
+input[type=time]{-webkit-appearance:none;text-align:left;min-height:46px}
+.badge{display:inline-grid;place-items:center;border-radius:50%;width:24px;height:24px;background:var(--rose);font-size:.78rem;color:var(--ink);font-weight:780;vertical-align:middle;margin-right:4px;flex:none}
+.b1{background:var(--sea)}
+summary{font-size:.92rem;font-weight:650;padding:11px 0}
+details{margin:9px 0}
+hr{border:none;border-top:1px solid var(--edge);margin:6px 0 14px}
+.spread{margin:0 0 6px}
+.event{border:1px solid #d9dfec;border-radius:15px;background:var(--sky);min-width:0;margin:15px 0 4px;padding:8px 15px 6px}
+legend{color:#424c68;letter-spacing:.05em;padding:0 6px}
+.line{flex-wrap:nowrap;gap:14px}
+.line select{margin:0;flex:1}
+.toggle{display:flex;align-items:center;min-height:44px;gap:9px;color:#313f67;font-weight:570}
+input[type=checkbox]{min-height:0;width:20px;height:20px;flex:none;accent-color:var(--ink);margin:0}
+.event .fieldrow{margin-bottom:3px}
+.warn{font-weight:650;color:#8d3615;font-size:.91rem;margin-bottom:10px}
+.output{scroll-margin-top:10px}
+.topout{border-radius:21px 21px 0 0;background:#212e51;color:#fff;position:relative;overflow:hidden;padding-bottom:17px}
+.topout:before,.topout:after{content:"";position:absolute;width:230px;aspect-ratio:1;top:-164px;right:-60px;border-radius:50%;border:22px solid #d3d2ff13;pointer-events:none}
+.topout:after{top:-131px;right:-93px}
+.eyebrow{color:#d3d4fa}
+.topout h2,.error h2{font:400 clamp(2rem,3.5vw,3rem)/1.11 Georgia,serif;letter-spacing:-.04em;margin:9px 0 18px}
+.turns{display:grid;gap:10px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.turns>div{padding:14px;background:#ffffff10;border-radius:14px;border:1px solid #ffffff28}
+.turns b{display:block;font-size:.95rem}
+.turns strong{display:block;font-weight:700;margin:9px 0 0;font-size:1.65rem;letter-spacing:-.04em}
+.turns small{display:block;line-height:1.35;margin-top:4px;font-size:.83rem;color:#eef1fc;font-variant-numeric:tabular-nums}
+.bar{display:flex;height:17px;border-radius:5px;overflow:hidden;margin-top:22px;gap:2px}
+.t0{background:#d5d9e6}
+.t8{background:var(--rose)}
+.t9{background:var(--sea)}
+.t1,.t2,.t4{background:repeating-linear-gradient(125deg,#b5b3e9 0 5px,#928acb 5px 8px)}
+.ends{color:#edf0ff;margin-top:5px;font-size:.79rem}
+.planbody{padding-top:18px}
+.expl{margin-bottom:13px}
+.proposal,.restart{background:#e2f6ed;padding:17px;border-radius:16px;margin-bottom:18px}
+.proposal .eyebrow{color:#266550;margin-bottom:8px;letter-spacing:.065em}
+.proposal h3{font-size:1.14rem}
+.proposal p,.restart p,.error p{margin:6px 0 13px;font-size:.93rem;line-height:1.45}
+.proposal small{margin:8px 0 0;display:block;font-size:.79rem}
+.restart{background:#f2f2ff}
+.restart .dark{width:100%}
+ol{list-style:none;padding:0 0 9px}
+li{display:grid;grid-template-columns:11px minmax(0,1fr) auto;align-items:center;gap:13px;padding:11px 0;border-top:1px solid #e2e5f1}
+li>i{align-self:stretch;border-radius:6px;box-shadow:inset 0 0 0 1px #2222}
+li b{display:block;font-size:.95rem;font-weight:680}
+li>span,time{font-variant-numeric:tabular-nums;font-size:.86rem;color:var(--soft)}
+li>span{font-weight:650}
+.error{background:#fff4e8;border-radius:21px}
+.error>.eyebrow{color:#773c1c}
+.error .proposal{margin:20px 0 0}
+.bottom{margin-top:21px}
+.bottom details{padding:3px 5px 4px;margin:0;border-top:1px solid var(--edge)}
+.bottom p{color:var(--soft);font-size:.92rem;margin:0 0 12px;max-width:78ch}
+footer{border-top:1px solid var(--edge);padding:18px 0 30px;font-size:.81rem}
+#note:not(:empty){background:#202946;color:white;position:sticky;bottom:15px;margin:0 auto;padding:12px 16px;border-radius:12px;width:fit-content;max-width:90%;font-size:.91rem}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+[hidden]{display:none!important}
+@media(max-width:800px){
+  .cols{grid-template-columns:1fr;gap:14px}
+  #app{width:min(94%,590px)}
+  header{padding:8px 0}
+  .lead{margin:18px 0;gap:15px}
+  .lead p{font-size:1rem}
+  .mobile{display:block;width:100%;margin-top:16px}
+  .banner{margin-bottom:13px;font-size:.89rem}
+  .controls,.planbody{padding:18px}
+  .topout h2{font-size:clamp(2rem,7vw,3rem)}
+}
+@media(max-width:410px){
+  .wordmark{font-size:1.07rem;gap:7px}
+  nav{gap:11px}
+  .plain{font-size:.83rem}
+  .fieldrow{gap:8px}
+  .event{padding:8px 10px}
+  select,input{padding:8px 6px}
+  .turns>div{padding:11px}
+  .turns strong{font-size:1.38rem}
+  .controls,.planbody,.topout,.error{padding:15px}
+  .event select{font-size:.95rem}
+  .badge{height:21px;width:21px}
+}
+@media(max-width:340px){.turns,.fieldrow{grid-template-columns:1fr}}
+@media print{
+ header,.controls,.lead,.proposal,.banner,.restart,button,details,textarea,footer,nav,.bottom,#note{display:none!important}
+ .cols{display:block}.topout,.topout *,.box{color:black!important;background:white!important;box-shadow:none}.planbody,.topout{padding:12px}li{break-inside:avoid}body{background:white}
+}
+.glance{background:#25365a;color:white;text-align:left;margin:0 0 14px;padding:13px 18px}
+#jump{overflow-wrap:anywhere}
+@media print{.glance{display:none}}
+/*evening-end*/
+@media(max-width:790px){
+  main{container-type:inline-size}
+  @container(max-width:19rem){
+    header{height:auto;flex-wrap:wrap;padding-block:.4rem;gap:.25rem}
+    header :is(.stamp,.mast,.private){max-width:100%;text-align:left}
+    .open,.sides,.import{flex-wrap:wrap}
+    .import button{max-width:100%;padding-inline:.3rem}
+  }
+}
+</style></head><body><main><div id="app"><noscript><h1>A Turn Each</h1><p>This tool needs JavaScript. Open the saved HTML file in a browser to make a handoff plan.</p></noscript></div></main><div id="status" class="sr" role="status"></div><div id="note" role="status"></div><script id="head-start" type="application/json">"\u003c!doctype html>\u003chtml lang=\"en\">\u003chead>\u003cmeta charset=\"utf-8\">\u003cmeta name=\"viewport\" content=\"width=device-width,initial-scale=1\">\u003cmeta name=\"referrer\" content=\"no-referrer\">\u003cmeta http-equiv=\"Content-Security-Policy\" content=\"default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'\">\u003ctitle>A Turn Each · Share the evening\u003c/title>\u003cstyle id=\"style\">"</script><script id="logic">function plan({slots,goals,busy,from,gap,first}){
+ const blocked=[],run=Array(slots+1).fill(0)
+ for(let t=slots-1;t>=from;t--){
+  const v=busy[t]
+  if((v&3)===3||((v&4)&&(v&3)))blocked.unshift(t)
+  if(!v)run[t]=1+run[t+1]
+ }
+ if(blocked.length)return {blocked}
+ function earliest(t,len){
+  if(!len)return -1
+  while(t<slots&&run[t]<len)t+=run[t]+1
+  return t<slots?t:-2
+ }
+ let best,score
+ function better(row){
+  if(!score)return true
+  for(let i=0;i<row.length;i++)if(row[i]!==score[i])return row[i]>score[i]
+  return false
+ }
+ const [a,b]=goals
+ for(let x=a;x>=0;x--)for(let y=b;y>=0;y--){
+  const L=[x,y]
+  const fair=Math.min(a?x*(b||1):Infinity,b?y*(a||1):Infinity)
+  if(score&&fair<score[0])continue
+  for(const i of [first,1-first]){
+   const j=1-i
+   if(!L[i]&&L[j])continue
+   const s=earliest(from,L[i])
+   if(s===-2)continue
+   const u=earliest(s+L[i]+gap,L[j])
+   if(u===-2)continue
+   const row=[fair,x+y,Number(i===first&&L[i]>0),-(L[j]?u+L[j]:s+L[i]),-s]
+   if(better(row)){
+    score=row;best={blocked,starts:i===0?[s,u]:[u,s],lengths:L}
+   }
+  }
+ }
+ return best
+}
+function evening(s){
+ const {slots,events,from}=s
+ const invalid=events.findIndex(e=>e.end>slots||e.start>=e.end||e.start<0)
+ if(invalid>=0||from>=slots)return {invalid:invalid>=0?invalid:-1}
+ const busy=Array(slots).fill(0)
+ events.forEach(({start,end,who})=>{for(let i=start;i<end;i++)busy[i]|=who})
+ const solution=plan({...s,busy})
+ if(solution.blocked.length)return {blocked:solution.blocked}
+ const {starts,lengths}=solution,lines=[]
+ for(let t=from;t<slots;t++){
+  let code=busy[t]
+  for(let j=0;j<2;j++)if(t>=starts[j]&&t<starts[j]+lengths[j])code=8+j
+  if(!lines.length||lines[lines.length-1].code!==code)lines.push({start:t,end:t+1,code})
+  else lines[lines.length-1].end=t+1
+ }
+ return {...solution,lines,full:lengths.every((v,i)=>v===s.goals[i]),available:busy.slice(from).filter(v=>!v).length}
+}
+function rescue(s,out){
+ if(out.full||out.invalid!==undefined)return null
+ for(let delta=1;delta<=6;delta++){
+  for(const [id,e] of s.events.entries()){
+   if(!e.flex||e.start<s.from)continue
+   for(const distance of [delta,-delta]){
+    if(e.start+distance<s.from||e.end+distance>s.slots)continue
+    const moved={...e,start:e.start+distance,end:e.end+distance}
+    if(s.events.some((x,i)=>i!==id&&x.start<moved.end&&x.end>moved.start))continue
+    const next={...s,events:s.events.map((v,i)=>i===id?moved:v)}
+    if(evening(next).full)return {id,distance,next}
+   }
+  }
+ }
+ if(out.blocked.length)return null
+ for(let slots=s.slots+1;slots<=Math.min(48,s.slots+18);slots++){
+   const next={...s,slots}
+   if(evening(next).full)return {id:-1,distance:slots-s.slots,next}
+ }
+ return null
+}
+function shell(front,scripts,seed){
+  const doc='<bo'+'dy><ma'+'in><div id="app"><noscript><h1>A Turn Each</h1><p>This tool needs JavaScript. Open the saved HTML file in a browser to make a handoff plan.</p></noscript></div></ma'+'in><div id="status" class="sr" role="status"></div><div id="note" role="status"></div>'
+  const end='<'+'/script>'
+  return doc+'<script id="head-start" type="application/json">'+JSON.stringify(front).replace(/</g,'\\u003c')+end+'<script id="logic">'+scripts+end+'<script>boot('+seed+')'+end+'</bo'+'dy></html>'
+}
+function boot(seed){
+ 'use strict'
+ const $=id=>document.getElementById(id), app=$('app'), E=x=>String(x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))
+ const seq=(a,b)=>Array.from({length:Math.max(0,b-a+1)},(_,i)=>i+a)
+ const pad=n=>String(n).padStart(2,'0')
+ const hhmm=n=>pad(Math.floor(n/60)%24)+':'+pad(n%60)
+ const stamp=n=>((Math.floor(n/60)%12)||12)+':'+pad(n%60)+(Math.floor(n/60)%24>=12?' PM':' AM')+(n>=1440?' +1':'')
+ const at=i=>stamp(s.start+5*i),range=(a,b)=>at(a)+' – '+at(b)
+ const raw=i=>s.names[i].trim()||['A','B'][i]
+ const person=i=>E(raw(i))
+ const pref=i=>['A','B'][i]+' · '+person(i)
+ const kind=k=>k===4?'Both needed':raw(k-1)+' busy'
+ const opts=(lo,hi,v,fn)=>seq(lo,hi).map(i=>`<option value="${i}"${v===i?' selected':''}>${E(fn(i))}</option>`).join('')
+ const sel=(label,id,options)=>`<label>${label}<select id="${id}">${options}</select></label>`
+ const minutes=v=>v===0?'Already done':v*5+' min'
+ const sample=()=>({names:['Alex','Sam'],start:1080,slots:21,goals:[9,9],events:[{who:4,start:7,end:10,flex:true}],from:0,first:0,gap:1,demo:true})
+ const fresh=()=>{const d=new Date();return {...sample(),names:['',''],start:(Math.ceil((60*d.getHours()+d.getMinutes())/5)*5)%1440,slots:24,goals:[6,6],events:[],demo:false}}
+ let s=seed||sample(),other=null,undo=null,tab='',beforeEdit='',out,fix,timer
+ function notify(t){
+   clearTimeout(timer);$('note').textContent=t
+   if(t)timer=setTimeout(()=>$('note').textContent='',4200)
+ }
+ function begin(){
+   undo=JSON.stringify({s,other});tab='';notify('')
+ }
+ function refresh(id){
+   paint()
+   if(id&&$(id))$(id).focus({preventScroll:true})
+ }
+ function mainTools(){
+   return `<div class="fieldrow">${[0,1].map(i=>`<label><span class="badge b${i}">${'AB'[i]}</span> Name ${'AB'[i]}<input id="name${i}" value="${E(s.names[i])}" placeholder="${i?'Person B':'Person A'}" maxlength="16" autocomplete="off"></label>`).join('')}</div>
+   <div class="fieldrow">${[0,1].map(i=>sel('Break '+ 'AB'[i],'goal'+i,opts(0,18,s.goals[i],minutes))).join('')}</div>
+   <div class="fieldrow"><label>Start<input type="time" step="60" required id="start" value="${hhmm(s.start)}"></label>${sel('Finish','slots',opts(6,48,s.slots,i=>at(i)))}</div>
+   <p class="tiny">Changing Start shifts all times. Changing a block’s start keeps its length. +1 means tomorrow.</p>
+   <details id="prefs"><summary>Break order & spacing</summary>
+   <div class="fieldrow">${sel('First if tied','first',opts(0,1,s.first,i=>'Person '+'AB'[i]))}${sel('Time between','gap',opts(0,3,s.gap,i=>i*5+' min'))}</div>
+   <p class="tiny">A commitment can count toward the time between breaks. Confirm each handoff together.</p></details>`
+ }
+ function commitments(){
+  return `<div class="spread"><h3>What’s in the way?</h3><button id="add" class="small"${s.events.length>=8||s.from>=s.slots?' disabled':''}>＋ Add time</button></div>
+    <p class="tiny">${s.events.length?'Busy means one person has plans and the other covers. No one gets a break then.':'Add any time when one of you is busy or you both need to help.'}</p>
+    ${s.events.map((e,i)=>`<fieldset class="event"><legend>Block ${i+1}${e.end<=s.from?' · past':''}</legend>
+      <div class="line"><select id="who${i}" aria-label="Block ${i+1} commitment">${[1,2,4].map(v=>`<option value="${v}"${e.who===v?' selected':''}>${E(kind(v))}</option>`).join('')}</select><button class="remove" id="remove${i}" aria-label="Remove block ${i+1}">Remove</button></div>
+      <div class="fieldrow">${sel('From','a'+i,opts(0,Math.max(e.start,s.slots-1),e.start,at))}${sel('Until','z'+i,opts(e.start+1,Math.max(e.end,e.start+1,s.slots),e.end,at))}</div>
+      <label class="toggle"><input type="checkbox" id="flex${i}"${e.flex?' checked':''}>Can move up to 30 min</label>
+      ${e.end>s.slots?'<p class="warn">Outside your window. Shorten, remove or extend Finish.</p>':''}
+    </fieldset>`).join('')}
+    ${s.events.length===8?'<p class="tiny">Eight blocks added. Merge adjacent blocks to add more.</p>':''}
+    <button class="mobile" id="find">See the handoff ↓</button>`
+ }
+ function copyLine(k){
+   if(k===0)return 'Shared coverage'
+   if(k===4)return 'Both needed'
+   if(k<4)return kind(k)+' · '+raw(2-k)+' covers'
+   return raw(k-8)+' off · '+raw(9-k)+' covers'
+ }
+ function strip(){
+   return `<div class="bar" aria-hidden="true">${out.lines.map(l=>`<i class="t${l.code}" style="flex:${l.end-l.start}"></i>`).join('')}</div><div class="ends"><span>${at(s.from)}</span><span>${at(s.slots)}</span></div>`
+ }
+ function list(){
+   return `<ol>${out.lines.map(({start,end,code})=>`<li><i aria-hidden="true" class="t${code}"></i><div><b>${E(copyLine(code))}</b><time>${range(start,end)}</time></div><span>${(end-start)*5} min</span></li>`).join('')}</ol>`
+ }
+ function problem(){
+  if(out.invalid!==undefined)return out.invalid===-1?'The restart time is past the end. Choose a later finish or reset the restart time.':`Block ${out.invalid+1} extends past the end. Change its times or extend Finish.`
+  if(out.blocked.length){
+   const all=[]
+   for(let t of out.blocked){
+     const p=all[all.length-1]
+     if(p&&p[1]===t)p[1]++
+     else all.push([t,t+1])
+   }
+   return 'Conflicting responsibilities from '+all.map(t=>range(...t)).join(', ')+'. Resolve these conflicts before using a plan.'
+  }
+  return ''
+ }
+ function suggestion(){
+   if(!fix)return ''
+   const i=fix.id,d=fix.distance,e=fix.next.events[i]
+   return `<div class="proposal"><div class="eyebrow">One change that works</div>
+   <h3>${i<0?'Add '+d*5+' minutes':'Shift block '+(i+1)+' · '+Math.abs(d*5)+' minutes '+(d>0?'later':'earlier')}</h3>
+   <p>${i<0?'If you’re both available until '+at(fix.next.slots)+', the requested breaks fit.':E(kind(e.who))+' from '+range(e.start,e.end)+' would let you fit the full request.'}</p><button id="adopt" class="dark">Try this change</button><small>Preview only. No calendars change.</small></div>`
+ }
+ function intro(){
+  const requested=s.goals.reduce((a,b)=>a+b)*5,total=out.lengths.reduce((a,b)=>a+b)*5
+  if(!requested)return 'Both breaks are marked done.'
+  if(out.full)return requested+' minutes protected.'
+  if(!total)return 'No break fits yet.'
+  return total+' of '+requested+' minutes fit.'
+ }
+ function readout(){
+   if(problem())return `<div class="error"><div class="eyebrow">Needs a decision</div><h2>Check these times</h2><p>${E(problem())}</p>${suggestion()}</div>`
+   return `<div class="topout"><div class="eyebrow">${s.from?'From '+at(s.from):'Your handoff'}</div><h2>${intro()}</h2>
+    <div class="turns">${[0,1].map(i=>`<div><b><span class="badge b${i}">${'AB'[i]}</span>${person(i)}</b><strong>${s.goals[i]?out.lengths[i]*5+' min':'Done'}</strong><small>${!s.goals[i]?'No time requested':out.lengths[i]?range(out.starts[i],out.starts[i]+out.lengths[i]):'No block fits'}</small></div>`).join('')}</div>
+    ${strip()}</div>
+    <div class="planbody">
+     ${out.full?'':`<p class="tiny expl">${out.available*5} minutes are free of commitments. Each person needs one continuous block while the other covers. A gap or a commitment can split usable time.</p>`}
+     ${suggestion()}
+     <div class="spread"><h3>Who covers when</h3><button class="small" id="replan">${tab==='replan'?'Close':'Interrupted?'}</button></div>
+     ${tab==='replan'?restartForm():''}
+     ${list()}
+     <p class="tiny">During shared time, decide together who’s covering. Confirm the handoff before stepping away.</p>
+     <button class="wide" id="message">${tab==='message'?'Hide handoff':'Get a text version'}</button>
+     ${tab==='message'?`<label class="tiny">Select and copy to share it yourself<textarea rows="7" readonly id="excerpt">${E(plain())}</textarea></label>`:''}
+    </div>`
+ }
+ function restartForm(){
+   const ids=[0,1].filter(i=>out.lengths[i]).sort((a,b)=>out.starts[a]-out.starts[b])
+   const i=ids[0]
+   const proposed=i===undefined?s.from:Math.min(s.slots-1,out.starts[i]+Math.max(1,Math.floor(out.lengths[i]/2)))
+   return `<div class="restart"><h3>Start from here</h3><p class="tiny">Set the first time you can trade again and how much continuous time you each still want. Earlier minutes are left alone. Set a break to Already done only if that person agrees.</p>
+    ${sel('Ready again at','point',opts(s.from,s.slots-1,proposed,at))}
+    <div class="fieldrow">${[0,1].map(i=>sel(pref(i),'left'+i,opts(0,18,s.goals[i],minutes))).join('')}</div>
+    <button class="dark" id="go">Replan remaining time</button></div>`
+ }
+ function plain(){
+    return 'Our plan · '+range(s.from,s.slots)+'\n'+out.lines.map(t=>range(t.start,t.end)+'   '+copyLine(t.code)).join('\n')+'\nPlease confirm each handoff together.'
+ }
+ function glance(message){
+    return (message?'Review times':intro()+(fix?' See one fix':' View handoff'))+' ↓'
+ }
+ function paint(){
+   const prefOpen=$('prefs')?.open||false
+   const same=raw(0).toLocaleLowerCase()===raw(1).toLocaleLowerCase()
+   out=evening(s);fix=rescue(s,out)
+   const message=same?'Use two different names so the handoff is clear.':problem()
+   app.innerHTML=`<header><div class="wordmark"><span aria-hidden="true"><i></i><i></i></span>A Turn Each</div>
+     <nav><button class="plain" id="undo" ${undo?'':'disabled'}>Undo</button><button id="save" class="plain" ${message?'disabled':''}>Save my plan</button></nav></header>
+     <div class="lead"><div><h1>A Turn Each</h1><p>Find one uninterrupted turn each while the other person covers.</p></div><button class="dark" id="switch">${s.demo?(other?'Back to our plan':'Make our plan'):'See example'} →</button></div>
+     <section class="banner"><b>${s.demo?'Example':'Your plan'}</b> ${s.demo?(fix?'Try the suggested change to fit both breaks.':out.full?'Both requests fit. Try adding a commitment or starting again after an interruption.':'Try another time window or adjust a request.'):'Use this for two adults sharing ordinary responsibilities. All times are on your clock.'}</section>
+     ${s.from?`<div class="revised">Replanned from ${at(s.from)}. Earlier times are excluded. <button class="plain" id="reset">Use whole window</button></div>`:''}
+     <button class="mobile glance" id="jump">${glance(message)}</button>
+     <div class="cols"><section class="box controls" aria-label="Break settings"><h2>Set the window</h2>${mainTools()}<hr>${commitments()}</section>
+     <section class="box output" aria-label="Handoff plan" id="answer" tabindex="-1">${same?'<div class="error"><h2>Names match</h2><p>'+message+'</p></div>':readout()}</section></div>
+     <div class="bottom"><details><summary>How the plan works</summary><p>Each break needs both adults free, one to rest and one to cover. The planner checks both orders in five-minute steps. It prioritizes the person who would get the smaller share of their request, then the total break time. Equal solutions favor your preferred order, then earlier finishes.</p><p>If the full request won’t fit, the planner tries moving one future flexible block by up to 30 minutes without introducing overlaps. It suggests the smallest move it finds. Otherwise it tries up to 90 extra minutes, within a four-hour window. You decide what works.</p><p>Overlapping commitments for the same person count once. Mark a block as “Both needed” if neither can step away. No alerts, sync or automatic handoffs.</p></details>
+     <details><summary>Keep an offline copy</summary><p>Save my plan creates a file with your current names and plan. Changes stay in this tab until you save. If your browser blocks downloads, select the full text below and save it as A-Turn-Each.html in a plain text editor.</p><button id="source" ${message?'disabled':''}>Select file text</button><textarea id="filetext" aria-label="Offline file text" hidden readonly rows="4"></textarea></details>
+     </div><footer>Experimental · Runs on this device · No accounts or calendar access</footer>`
+   $('prefs').open=prefOpen
+   $('status').textContent=message||intro()+' '+[0,1].map(i=>raw(i)+' '+out.lengths[i]*5+' minutes.').join(' ')
+ }
+ function exportHTML(){
+  const seed=JSON.stringify({...s,demo:false}).replace(/</g,'\\u003c').replace(/>/g,'\\u003e').replace(/&/g,'\\u0026')
+  const head=JSON.parse($('head-start').textContent)
+  return head+$('style').textContent.split('/*evening-end*/')[0]+'/*evening-end*/</sty'+'le></he'+'ad>'+shell(head,$('logic').textContent,seed)
+ }
+ function file(){
+    const url=URL.createObjectURL(new Blob([exportHTML()],{type:'text/html;charset=utf-8'}))
+    const a=document.createElement('a');a.href=url;a.download='A-Turn-Each.html';document.body.append(a);a.click();a.remove()
+    setTimeout(()=>URL.revokeObjectURL(url),30000)
+    notify('If your download is blocked, use “Keep an offline copy” below.')
+ }
+ app.addEventListener('click',ev=>{
+  const b=ev.target.closest('button')
+  if(!b||b.disabled)return
+  beforeEdit=''
+  const id=b.id
+  if(id==='save'){file();return}
+  if(id==='source'){$('filetext').value=exportHTML();$('filetext').hidden=false;$('filetext').select();return}
+  if(id==='find'||id==='jump'){$('answer').focus();$('answer').scrollIntoView({block:'start'});return}
+  if(id==='undo'&&undo){
+   ;({s,other}=JSON.parse(undo));undo=null;tab='';refresh('switch');notify('Last change undone.');return
+  }
+  if(id==='message'||id==='replan'){
+   tab=tab===id?'':id;refresh(id)
+   if(tab==='message')$('excerpt').select()
+   return
+  }
+  begin()
+  let focus=id
+  if(id==='switch'){
+    const next=other||(s.demo?fresh():sample())
+    other=s;s=next
+  }
+  if(id==='add'){
+    const i=s.events.length
+    const last=s.events.length?Math.max(...s.events.map(v=>v.end)):Math.floor(s.slots/2)
+    const open=seq(s.from,s.slots-1).filter(t=>s.events.every(e=>t<e.start||t>=e.end))
+    const start=open.find(t=>t>=last)??open[0]??s.from
+    s.events.push({who:4,start,end:Math.min(start+3,s.slots),flex:false})
+    focus='who'+i
+  }
+  if(id.startsWith('remove')){s.events.splice(+id.slice(6),1);focus='add'}
+  if(id==='reset'){s.from=0;focus='start'}
+  if(id==='adopt'&&fix){s=fix.next;focus='answer'}
+  if(id==='go'){s.from=+$('point').value;s.goals=[+$('left0').value,+$('left1').value];focus='answer'}
+  refresh(focus)
+  if(focus==='answer')$('answer').scrollIntoView({block:'start'})
+  if(id==='add')$(focus).scrollIntoView({block:'nearest'})
+ })
+ app.addEventListener('input',ev=>{
+   const el=ev.target
+   if(!el.id.startsWith('name'))return
+   if(beforeEdit!==el.id){begin();beforeEdit=el.id}
+   s.names[+el.id.at(-1)]=el.value
+   const duplicate=raw(0).toLocaleLowerCase()===raw(1).toLocaleLowerCase()
+   $('answer').innerHTML=duplicate?'<div class="error"><h2>Names match</h2><p>Use different names to keep the handoff clear.</p></div>':readout()
+   const issue=duplicate?'Names match':problem()
+   $('save').disabled=$('source').disabled=Boolean(issue)
+   $('undo').disabled=false
+   $('filetext').hidden=true
+   $('jump').textContent=glance(issue)
+   $('status').textContent=issue||intro()
+   s.events.forEach((e,i)=>[1,2].forEach(k=>$('who'+i).querySelector('[value="'+k+'"]').textContent=kind(k)))
+ })
+ app.addEventListener('change',ev=>{
+  const el=ev.target,id=el.id,v=+el.value
+  if(!id||['left0','left1','point'].includes(id))return
+  beforeEdit=''
+  if(id.startsWith('name'))return
+  begin()
+  if(id.startsWith('goal'))s.goals[+id.at(-1)]=v
+  if(['slots','first','gap'].includes(id))s[id]=v
+  if(id==='start'){
+   if(!/^\d\d:\d\d$/.test(el.value)){refresh('start');notify('Enter a start time. Previous time kept.');return}
+   const [h,m]=el.value.split(':').map(Number)
+   s.start=h*60+m
+  }
+  const match=id.match(/^(who|a|z|flex)([0-7])$/)
+  if(match){
+   const e=s.events[+match[2]]
+   if(match[1]==='a'){const len=e.end-e.start;e.start=v;e.end=v+len}
+   if(match[1]==='z')e.end=v
+   if(match[1]==='who')e.who=v
+   if(match[1]==='flex')e.flex=el.checked
+  }
+  refresh(id)
+ })
+ paint()
+}</script><script>boot(null)</script></body></html>

@@ -1,0 +1,636 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Just These Buttons</title>
+<style>
+:root{color-scheme:light dark}
+#jtb{
+ --paper:var(--background,light-dark(#fdfdf9,#161d21));
+ --ink:var(--foreground,light-dark(#162c30,#edf6f4));
+ --mut:color-mix(in srgb,var(--ink) 77%,var(--paper));
+ --hair:color-mix(in srgb,var(--ink) 21%,var(--paper));
+ --shade:color-mix(in srgb,var(--ink) 5%,var(--paper));
+ --moss:light-dark(#075f56,#80e3c6);
+ --mint:color-mix(in srgb,var(--moss) 11%,var(--paper));
+ --error:light-dark(#a33520,#ffb595);
+ --warm:color-mix(in srgb,var(--error) 7%,var(--paper));
+ --focusmark:light-dark(#f4d376,#f7bd67);
+ margin:auto;max-width:920px;min-width:0;
+ color:var(--ink);background:var(--paper);font:400 15px/1.45 ui-sans-serif,system-ui,-apple-system,'Segoe UI',sans-serif;
+ font-variant-numeric:tabular-nums;
+}
+#jtb *,#jtb *:before,#jtb *:after{box-sizing:border-box;min-width:0}
+#jtb [hidden]{display:none!important}
+#jtb :is(p,h2,h3,h1,figure){margin:0}
+#jtb header{padding:12px 6px 15px}
+#jtb h1{font:500 clamp(28px,5.7vw,42px)/1.12 Georgia,serif;letter-spacing:-.035em;margin:6px 0 8px;max-width:85%}
+#jtb h2{font:700 17px/1.3 ui-sans-serif,system-ui,sans-serif;letter-spacing:-.015em}
+#jtb small,#jtb .help{display:block;color:var(--mut);font-size:13px;line-height:1.5;overflow-wrap:anywhere}
+#jtb .slug{font:600 11px/1.4 ui-monospace,monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--moss)}
+#jtb header .slug{display:flex;align-items:center;gap:8px}
+#jtb .row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+#jtb .spread{justify-content:space-between}
+#jtb .tools{padding:8px 6px 15px}
+#jtb .flow{display:grid;gap:11px;align-content:start}
+#jtb .pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+#jtb .stage{display:grid;grid-template-columns:minmax(210px, .84fr) minmax(270px,1fr);gap:clamp(14px,3.5vw,30px);align-items:start;padding:0 4px}
+#jtb .panel{border-top:1px solid var(--hair);padding:15px 0 16px;overflow-wrap:anywhere}
+#jtb .panel h2 span{font:600 13px ui-monospace,monospace;color:var(--moss);margin-right:7px}
+#jtb .preview{border-radius:16px;padding:13px 12px 15px;background-color:var(--shade);background-image:radial-gradient(var(--hair) .7px,transparent 1px);background-size:15px 15px}
+#jtb .preview .hint{max-width:44ch;font-size:13px;line-height:1.5;padding:6px;border-radius:8px;background:var(--paper)}
+#jtb #art{display:block;margin:auto;max-width:100%;height:auto;width:100%;user-select:none;touch-action:manipulation}
+#jtb #art.draw{cursor:crosshair}
+#jtb #art [data-pick]{cursor:pointer}
+#jtb .board{display:flex;align-items:center;justify-content:center;padding:8px 0}
+#jtb .screen{display:grid;gap:14px;align-items:start}
+#jtb .caption{font-size:13px;display:flex;gap:8px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+#jtb .measure{font:500 13px/1.4 ui-monospace,monospace;color:var(--mut)}
+#jtb .pill{font-size:12px;line-height:1.2;font-weight:650;padding:6px 9px;border-radius:20px;color:var(--moss);background:var(--mint)}
+#jtb :is(input,button,select,textarea){font:inherit;color:inherit;max-width:100%;border-radius:9px;border:1px solid var(--hair);background:var(--paper)}
+#jtb :is(input,select,textarea){padding:9px;width:100%;font-size:16px}
+#jtb :is(input,select,button,summary){min-height:43px}
+#jtb label{display:grid;gap:4px;font-weight:550;font-size:13px}
+#jtb label :is(input,select){font-weight:450}
+#jtb button{font-size:14px;font-weight:600;line-height:1.24;padding:10px 13px;cursor:pointer;transition:background .12s}
+#jtb button:not(:disabled):hover{border-color:var(--moss);background:var(--mint);color:var(--moss)}
+#jtb button[aria-pressed=true]{border-color:var(--moss);background:var(--mint);color:var(--moss);box-shadow:inset 0 -2px var(--moss)}
+#jtb .action{background:var(--moss);color:var(--paper);border-color:var(--moss)}
+#jtb button:disabled{opacity:.5;cursor:default}
+#jtb button.rem{color:var(--error)}
+#jtb .notice{font-size:14px;line-height:1.4;border-radius:10px;background:var(--mint);color:var(--moss);padding:12px;overflow-wrap:anywhere}
+#jtb .notice.fail{background:var(--warm);color:var(--error)}
+#jtb .guide{background:var(--shade);border-radius:10px;padding:12px}
+#jtb summary{cursor:pointer;display:list-item;padding:10px 0;font-size:14px;font-weight:650;color:var(--moss)}
+#jtb details{border-top:1px solid var(--hair)}
+#jtb .guide details{border:0}
+#jtb table{border-collapse:collapse;font-size:13px;width:100%}
+#jtb th,#jtb td{text-align:right;overflow-wrap:anywhere;padding:6px 3px;border-bottom:1px solid var(--hair)}
+#jtb :is(th,td):first-child{text-align:left;max-width:14ch}
+#jtb textarea{font:13px/1.5 ui-monospace,monospace;resize:vertical}
+#jtb #cal,#jtb #calphoto{display:block;margin:auto;width:100%;user-select:none;touch-action:manipulation}
+#jtb #calphoto{cursor:crosshair}
+#jtb .ending{padding:14px 5px 10px;border-top:1px solid var(--hair)}
+#jtb .get button{flex-grow:1}
+#jtb .get label{min-width:85px}
+#jtb .get{align-items:end}
+#jtb #notifier:empty{display:none}
+#jtb #printView{display:none}
+@media(max-width:550px){
+ #jtb .stage{grid-template-columns:minmax(0,1fr);gap:16px}
+ #jtb .tools button{flex:1 1 auto}
+ #jtb .preview{padding:10px}
+ #jtb .preview .hint{max-width:none}
+ #jtb .screen{gap:10px}
+ #jtb .panel{padding:13px 0}
+ #jtb .tools{padding-bottom:12px}
+}
+@media(pointer:coarse){#jtb :is(button,input,select){min-height:44px}}
+@media(prefers-reduced-motion:reduce){#jtb button{transition:none}}
+@media print{
+ html,body{background:white!important;width:auto!important;height:auto!important;margin:0!important;padding:0!important}
+ #jtb{margin:0!important;max-width:none;color:black;background:white}
+ #jtb #ui{display:none!important}
+ #jtb #printView{display:block!important;margin:0;padding:0}
+ #jtb #printView svg{display:block!important;max-width:none!important;max-height:none!important}
+}
+@media(max-width:790px){
+  main{container-type:inline-size}
+  @container(max-width:19rem){
+    header{height:auto;flex-wrap:wrap;padding-block:.4rem;gap:.25rem}
+    header :is(.stamp,.mast,.private){max-width:100%;text-align:left}
+    .open,.sides,.import{flex-wrap:wrap}
+    .import button{max-width:100%;padding-inline:.3rem}
+  }
+}
+</style></head>
+<body><main id="jtb">
+<script>(()=>{const s=document.createElement('style');s.id='paperCss';document.getElementById('jtb').append(s)})()</script>
+<div id="ui">
+<header>
+  <div class="slug"><svg width="25" height="21" viewBox="0 0 25 21" aria-hidden="true"><rect x="1" y="2" width="23" height="17" rx="3" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="7" cy="8" r="2.1" fill="currentColor"/><rect x="12" y="6" width="8" height="4" rx="1" fill="currentColor"/><path d="M5 14h15" stroke="currentColor" stroke-width="1.7"/></svg> TV remote &nbsp;/&nbsp; Paper template</div>
+  <h1>Just These Buttons</h1>
+  <p>Choose the keys you want to see. Make a removable cover for a flat TV remote.</p>
+</header>
+<div class="row tools">
+  <button id="fresh" class="action" type="button">Start my own</button>
+  <button id="example" type="button">Load example</button>
+  <button id="undo" type="button" disabled>Undo</button>
+</div>
+<div class="stage">
+  <div class="screen">
+    <figure class="preview flow">
+      <div class="caption"><span class="pill" id="source"></span><span class="measure" id="measure"></span></div>
+      <div class="board"><svg id="art" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="TV remote and its openings"></svg></div>
+      <div class="row spread">
+        <button type="button" id="map" aria-pressed="true">Layout</button>
+        <button type="button" id="cover" aria-pressed="false">With cover</button>
+      </div>
+      <figcaption class="hint" id="hint"></figcaption>
+    </figure>
+    <button id="demoOK" type="button">Try adding OK</button>
+    <div id="ok" class="notice" role="status" aria-live="polite"></div>
+    <div id="err" class="notice fail" role="alert" hidden></div>
+  </div>
+  <section aria-label="Edit the cover">
+    <div class="panel flow">
+      <h2><span>01</span>Measure the paper</h2>
+      <p class="help">Measure a flat rectangular area with the remote’s top facing up. Changing its size keeps all openings at their current offsets.</p>
+      <div class="pair">
+        <label>Width (mm)<input type="number" id="W" min="22" max="92" step="0.1" value="52" inputmode="decimal"></label>
+        <label>Length (mm)<input type="number" id="H" min="40" max="224" step="0.1" value="165" inputmode="decimal"></label>
+      </div>
+      <details id="photoBox">
+        <summary>Use a photo as a guide</summary>
+        <div class="flow">
+          <p class="help">Optional. Choose a cropped photo taken straight down. Use an upright JPEG or PNG up to 6 MB and 24 megapixels. The photo stays in this view and is left out of the print file.</p>
+          <label>Remote photo<input type="file" id="photo" accept="image/jpeg,image/png"></label>
+          <div id="cal" hidden>
+            <div class="flow">
+              <p id="where" class="notice" role="status"></p>
+              <svg id="calphoto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Tap four corners of the measured rectangle. You can also skip the photo and use the measurement fields."></svg>
+              <div class="row"><button id="back" type="button">Back one</button><button id="apply" class="action" type="button" disabled>Use photo</button></div>
+              <small id="keep"></small>
+            </div>
+          </div>
+          <button id="forget" type="button" hidden>Remove photo</button>
+          <small id="pmsg" role="status"></small>
+        </div>
+      </details>
+    </div>
+    <div class="panel flow">
+      <h2><span>02</span>Place the openings</h2>
+      <p class="help">Measure to the top left of each opening from the paper’s left and top edges. Allow room around each key. All values are in mm.</p>
+      <div class="row"><button type="button" id="add">+ Add opening</button><button type="button" id="draw" aria-pressed="false">Draw on layout</button></div>
+      <p id="drawMsg" role="status" class="help" hidden></p>
+      <div id="edit" class="flow">
+        <label>Opening<select id="which"></select></label>
+        <label>Label for the guide<input type="text" id="label" maxlength="16" autocomplete="off"></label>
+        <div class="pair">
+          <label>From left<input type="number" id="x" min="0" step=".1" inputmode="decimal"></label>
+          <label>From top<input type="number" id="y" min="0" step=".1" inputmode="decimal"></label>
+          <label>Width<input type="number" id="w" min="4" step=".1" inputmode="decimal"></label>
+          <label>Height<input type="number" id="h" min="4" step=".1" inputmode="decimal"></label>
+        </div>
+        <div class="row"><button id="remove" class="rem" type="button">Remove opening</button><span class="help" id="count"></span></div>
+      </div>
+      <small>Keep 2 mm of paper at the edges and between openings. Nearby keys can share a single cutout.</small>
+    </div>
+  </section>
+</div>
+<section class="ending flow">
+  <h2><span>03</span>Try the paper cover</h2>
+  <p>Use it only with the viewer’s agreement. Keep every needed control, label, sensor and signal path clear. Paper hides keys but won’t stop a press.</p>
+  <div class="row get">
+    <label>Sheet<select id="size"><option selected value="Letter">Letter</option><option value="A4">A4</option></select></label>
+    <button type="button" class="action" id="download">Download PDF</button>
+    <button type="button" id="print">Print sheet</button>
+  </div>
+  <p class="help">Print at <strong>Actual size (100%)</strong> with scaling off. Check that the test square measures 50 mm each way. Cut the numbered areas out away from the remote. Trim the outline and try it loose. Remove it if it slips, catches or presses a key.</p>
+  <p id="notifier" class="notice" role="status"></p>
+  <details id="manual">
+    <summary>Copy the plan by hand or save an SVG</summary>
+    <div class="flow">
+      <p class="help" id="hand"></p>
+      <div id="rows"></div>
+      <div id="svgBox" class="flow">
+        <p class="help">If printing or downloads are blocked, copy the text below into a plain text file named <strong>cover.svg</strong>. Open it in a browser and print at 100% without margins or headers. Check the square first.</p>
+        <label>Printable SVG<textarea id="code" rows="3" readonly spellcheck="false"></textarea></label>
+        <div class="row"><button type="button" id="select">Select SVG text</button><button type="button" id="saveSvg">Download SVG</button></div>
+      </div>
+    </div>
+  </details>
+  <small>For flat TV remotes only. Use paper as a visual aid. Do not use on safety, care or medical devices. Save a copy before leaving. This editor keeps no history after you close it.</small>
+</section>
+</div>
+<div id="printView"></div>
+</main>
+<script>(function(){'use strict';
+const MIN=2, LIMIT=12, mm=72/25.4;
+const example=()=>({W:52,H:165,sample:true,holes:[
+ ['Power',6,7,13,11],['Mute',33,7,13,11],
+ ['Volume +',6,61,14,13],['Volume -',6,79,14,13],
+ ['Channel +',32,61,14,13],['Channel -',32,79,14,13]
+].map(([label,x,y,w,h])=>({label,x,y,w,h}))});
+const bounded=(n,a,b)=>Number.isFinite(n)&&n>=a&&n<=b&&Math.abs(n*10-Math.round(n*10))<1e-6;
+const dims=p=>bounded(p.W,22,92)&&bounded(p.H,40,224);
+const digits=n=>Math.round(n*10)/10;
+const validBox=b=>['x','y'].every(k=>bounded(b[k],0,224))&&['w','h'].every(k=>bounded(b[k],4,224));
+function check(p){
+ let messages=[], bad=new Set(), gap=Infinity;
+ const fail=(s,i,j)=>{messages.push(s); if(i!=null)bad.add(i); if(j!=null)bad.add(j)};
+ if(!dims(p))fail('Choose a width of 22–92 mm and a length of 40–224 mm. Use at most one decimal place.');
+ if(!p.holes.length)fail('Add the first opening to make a template.');
+ if(p.holes.length>LIMIT)fail('Use up to 12 openings.');
+ if(dims(p))p.holes.forEach((b,i)=>{
+  if(!validBox(b)){fail('Check #'+(i+1)+'. Enter offsets from 0 to 224 mm and sizes from 4 to 224 mm with at most one decimal place.',i);return}
+  const edge=digits(Math.min(b.x,b.y,p.W-b.x-b.w,p.H-b.y-b.h));
+  gap=Math.min(gap,edge);
+  if(edge<MIN)fail('Move or resize #'+(i+1)+' to leave 2 mm of paper around the outside.',i);
+  p.holes.slice(0,i).forEach((a,j)=>{
+   if(!validBox(a))return;
+   const dx=digits(Math.max(a.x-b.x-b.w,b.x-a.x-a.w)),dy=digits(Math.max(a.y-b.y-b.h,b.y-a.y-a.h));
+   const axis=Math.max(dx,dy);
+   gap=Math.min(gap,axis);
+   if(axis<MIN)fail('#'+(j+1)+' and #'+(i+1)+(axis<0?' overlap.':' are too close.')+' Leave a 2 mm strip horizontally or vertically, or use one opening for the pair.',i,j);
+  });
+ });
+ return {ok:messages.length===0,messages,bad,gap};
+}
+function spare(p){
+ if(!dims(p)||p.holes.length>=LIMIT)return null;
+ for(const side of [10,7,4]){
+  for(let y=2;y+side+2<=p.H;y+=1){
+   for(let x=2;x+side+2<=p.W;x+=1){
+    if(p.holes.every(a=>!validBox(a)||x+side+2<=a.x||a.x+a.w+2<=x||y+side+2<=a.y||a.y+a.h+2<=y))
+     return {x,y,w:side,h:side,label:'Button '+(p.holes.length+1)};
+   }
+  }
+ }
+ return null;
+}
+function corners(a,b){
+ let x=digits(Math.min(a.x,b.x)),y=digits(Math.min(a.y,b.y));
+ return {x,y,w:digits(Math.max(a.x,b.x)-x),h:digits(Math.max(a.y,b.y)-y)};
+}
+// Transform the unit square onto four corners in clockwise order.
+function projector(points,W,H){
+ if(points.length!==4||!dims({W,H}))return null;
+ const [A,B,C,D]=points;
+ const length=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y);
+ for(let i=0;i<4;i++){
+  const p=points[i],q=points[(i+1)%4],r=points[(i+2)%4];
+  if(!Number.isFinite(p.x+p.y)||length(p,q)<24||(q.x-p.x)*(r.y-p.y)-(q.y-p.y)*(r.x-p.x)<50)return null;
+ }
+ if(A.x>=B.x||D.x>=C.x||A.y>=D.y||B.y>=C.y)return null;
+ const top=length(A,B),bot=length(C,D),left=length(A,D),right=length(B,C);
+ const ratio=((top+bot)/(left+right))/(W/H);
+ if(Math.max(top/bot,bot/top,left/right,right/left,ratio,1/ratio)>1.28)return null;
+ const dx1=B.x-C.x,dx2=D.x-C.x,dy1=B.y-C.y,dy2=D.y-C.y;
+ const sx=A.x-B.x+C.x-D.x,sy=A.y-B.y+C.y-D.y;
+ const det=dx1*dy2-dx2*dy1;
+ if(Math.abs(det)<.01)return null;
+ const g=(sx*dy2-dx2*sy)/det,h=(dx1*sy-sx*dy1)/det;
+ if(Math.min(1+g,1+h,1+g+h)<.2)return null;
+ const ax=B.x-A.x+g*B.x,bx=D.x-A.x+h*D.x,ay=B.y-A.y+g*B.y,by=D.y-A.y+h*D.y;
+ return (u,v)=>{
+  const t=g*u+h*v+1;
+  return {x:(ax*u+bx*v+A.x)/t,y:(ay*u+by*v+A.y)/t};
+ };
+}
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const label=(b,i)=>String(b.label||'').trim().slice(0,16)||('Button '+(i+1));
+function sheet(p,paper){
+ if(!check(p).ok||!['Letter','A4'].includes(paper))throw Error('Check the cut plan and page size.');
+ const [w,h]=paper==='A4'?[210,297]:[215.9,279.4];
+ // Draw in millimetres, top left origin. All print formats share this source.
+ const ops=[];
+ const rect=(x,y,W,H,thick=.23)=>ops.push(['rect',x,y,W,H,thick]);
+ const line=(x,y,X,Y,thick=.23)=>ops.push(['line',x,y,X,Y,thick]);
+ const note=(x,y,s,size=10,bold=false)=>ops.push(['text',x,y,s,size,bold]);
+ const X=14,Y=31,R=116;
+ note(X,17,'Just These Buttons',18,true);
+ note(R,16,paper+'   /   PRINT AT 100%',11,true);
+ note(X,24,(p.sample?'EXAMPLE    /    ':'')+p.W+' x '+p.H+' mm    /    TOP',9,true);
+ line(X+1,Y-1.5,X+1,Y-4);
+ line(X+1,Y-4,X,Y-3);
+ line(X+1,Y-4,X+2,Y-3);
+ rect(X,Y,p.W,p.H);
+ p.holes.forEach((b,i)=>{
+  rect(X+b.x,Y+b.y,b.w,b.h,.34);
+  const n=String(i+1),f=Math.min(11,(b.w-1)*mm/(n.length*.63),(b.h-1)*mm/.8);
+  note(X+b.x+b.w/2-n.length*f*.278/mm,Y+b.y+b.h/2+f*.33/mm,n,digits(f),true);
+ });
+ note(R,28,'1   Check both sides',12,true);
+ note(R,34,'Measure this square before cutting.',10);
+ rect(R,39,50,50);
+ note(R+13.5,65,'50 x 50 mm',11,true);
+ note(R,96,'If either side differs, check the paper',10);
+ note(R,101,'size and choose Actual size. Turn off Fit.',10);
+ note(R,112,'2   Cut out the numbered areas',11,true);
+ note(R,119,'Keep the paper around the openings.',10);
+ note(R,124,'Cut away from the remote, then trim',10);
+ note(R,129,'the outside edge. Try the loose sheet.',10);
+ note(R,140,'Opening',10,true);note(R+50,140,'Size (mm)',9,true);
+ p.holes.forEach((b,i)=>{
+  const title=(i+1)+'   '+label(b,i).normalize('NFKD').replace(/[\u0300-\u036f]/g,'').replace(/[^\x20-\x7e]/g,'?').slice(0,16);
+  const em=Array.from(title).reduce((sum,z)=>sum+(' ilI.'.includes(z)?.32:'0123456789'.includes(z)?.56:'W@%#M'.includes(z)?1.04:.85),0);
+  note(R,147+i*5.7,title,Math.min(9,Math.floor(47*mm/em*10)/10));
+  note(R+50,147+i*5.7,b.w+' x '+b.h,9);
+ });
+ line(R,216,195,216);
+ note(R,225,'3   Try it together',12,true);
+ note(R,232,'Flat TV remotes only. Check labels and',10);
+ note(R,237,'signals. Remove the cover if it slides,',10);
+ note(R,242,'catches, obscures needed controls or',10);
+ note(R,247,'presses any key. Paper can hide a key',10);
+ note(R,252,'but cannot disable it.',10);
+ note(X,262,'Paper trial   /   Use with permission. Lift off to remove.',9,true);
+ return {w,h,ops};
+}
+function pdf(p,paper){
+ const {w,h,ops}=sheet(p,paper);
+ const pt=n=>(mm*n).toFixed(4);
+ const body=ops.map(([k,x,y,a,b,c])=>{
+  if(k==='text')return 'BT /F'+(c?2:1)+' '+b+' Tf '+pt(x)+' '+pt(h-y)+' Td ('+a.replace(/[\\()]/g,'\\$&')+') Tj ET';
+  if(k==='rect')return pt(c)+' w '+pt(x)+' '+pt(h-y-b)+' '+pt(a)+' '+pt(b)+' re S';
+  return pt(c)+' w '+pt(x)+' '+pt(h-y)+' m '+pt(a)+' '+pt(h-b)+' l S';
+ }).join('\n')+'\n';
+ if(/[^\x00-\x7f]/.test(body))throw Error('PDF must be ASCII');
+ const objects=[
+  '<< /Type /Catalog /Pages 2 0 R /ViewerPreferences << /PrintScaling /None >> >>',
+  '<< /Type /Pages /Kids [3 0 R] /Count 1 >>',
+  '<< /Type /Page /Parent 2 0 R /MediaBox [0 0 '+pt(w)+' '+pt(h)+'] /Resources << /Font << /F1 4 0 R /F2 5 0 R >> >> /Contents 6 0 R >>',
+  '<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>',
+  '<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>',
+  '<< /Length '+body.length+' >>\nstream\n'+body+'endstream'];
+ let out='%PDF-1.6\n',idx=['0000000000 65535 f \n'];
+ objects.forEach((s,i)=>{idx.push(String(out.length).padStart(10,'0')+' 00000 n \n');out+=(i+1)+' 0 obj\n'+s+'\nendobj\n'});
+ const offset=out.length;
+ return out+'xref\n0 7\n'+idx.join('')+'trailer\n<< /Root 1 0 R /Size 7 >>\nstartxref\n'+offset+'\n%%EOF\n';
+}
+function svg(p,paper){
+ const {w,h,ops}=sheet(p,paper);
+ return '<svg xmlns="http://www.w3.org/2000/svg" width="'+w+'mm" height="'+h+'mm" viewBox="0 0 '+w+' '+h+'">'+ops.map(([k,x,y,a,b,c])=>{
+   const xy=' x="'+x+'" y="'+y+'"';
+   if(k==='text')return '<text'+xy+' font-family="Arial,Helvetica,sans-serif" font-size="'+b/mm+'" font-weight="'+(c?'700':'400')+'">'+esc(a)+'</text>';
+   const ink=' fill="none" stroke="black" stroke-width="'+c+'"/>';
+   if(k==='rect')return '<rect'+xy+' width="'+a+'" height="'+b+'"'+ink;
+   return '<line x1="'+x+'" y1="'+y+'" x2="'+a+'" y2="'+b+'"'+ink;
+ }).join('')+'</svg>';
+}
+const root=document.getElementById('jtb'),$=id=>root.querySelector('#'+id);
+const say=(id,s)=>{$(id).textContent=s};
+const on=(id,fn)=>$(id).addEventListener('click',fn);
+const readNum=id=>$(id).value.trim()===''?null:Number($(id).value);
+const keys=['x','y','w','h','label'];
+const mode=(id,v)=>$(id).setAttribute('aria-pressed',String(v));
+let p=example(),idx=0,layout=true,drawing=false,anchor=null,photo=null,stack=[],editing=null,temp=null,crop=[],version=0;
+let rawSheet='';
+const snap=()=>{stack.push({data:JSON.stringify(p),idx,photo});if(stack.length>35)stack.shift();editing=null};
+function allFields(){
+ $('W').value=p.W??'';$('H').value=p.H??'';
+ for(const k of keys)$(k).value=p.holes[idx]?.[k]??'';
+}
+function halt(){drawing=false;anchor=null}
+function redraw(full=true){
+ const v=check(p),b=p.holes[idx],n=p.holes.length;
+ if(!v.ok)layout=true;
+ if(!dims(p)||n>=LIMIT)halt();
+ if(full)allFields();
+ const selectedName=b?'#'+(idx+1)+' '+label(b,idx):'';
+ if(full||editing==='label'||editing===null){
+  $('which').innerHTML=p.holes.map((h,i)=>'<option value="'+i+'"'+(i===idx?' selected':'')+'>#'+(i+1)+' '+esc(label(h,i))+'</option>').join('');
+ }
+ $('edit').hidden=!b;
+ $('demoOK').hidden=!p.sample||n>=LIMIT||p.holes.some(q=>validBox(q)&&q.x<34&&q.y<49&&q.x+q.w>18&&q.y+q.h>35);
+ say('source',p.sample?'Illustrative remote':photo?'Photo guide':'My remote');
+ say('measure',dims(p)?p.W+' × '+p.H+' mm':'Check size');
+ say('count',n+' of 12');
+ $('undo').disabled=stack.length===0;
+ $('draw').disabled=$('add').disabled=!dims(p)||n>=LIMIT;
+ $('cover').disabled=!v.ok;
+ $('ok').hidden=!v.ok;$('err').hidden=v.ok;
+ say('ok',v.ok?n+(n===1?' opening':' openings')+' · '+v.gap+' mm minimum strip. Check the physical fit.':'');
+ say('err',v.messages.slice(0,3).join(' ')+(v.messages.length>3?' Also review the other marked openings.':''));
+ if(!p.holes.length&&dims(p)){$('err').hidden=true;$('ok').hidden=false;say('ok','Add an opening or draw it on the layout.')}
+ for(const id of ['download','print','saveSvg','select'])$(id).disabled=!v.ok;
+ $('svgBox').hidden=!v.ok;
+ mode('map',layout);mode('cover',!layout);mode('draw',drawing);
+ say('draw',drawing?'Cancel drawing':'Draw on layout');
+ const prompt=drawing?anchor?'Tap the opposite corner of the opening.':'Tap the first corner of the opening.':'';
+ $('drawMsg').hidden=!drawing;say('drawMsg',prompt);
+ say('hint',prompt||(!dims(p)?'Set paper dimensions to see your layout.':!layout?(photo||p.sample?'Trial view. Double-check the shape on the real remote.':'Dark areas show where the keys will be visible.'):b?'Editing '+selectedName+'. Select an opening here or from the list.':'Start with a measured opening. The layout shows proportions only.'));
+ paint(v);printView(v);
+ say('notifier','');
+ if(temp)paintCrop();
+}
+function printView(v){
+ const format=$('size').value;
+ $('paperCss').textContent='@page { size: '+(format==='A4'?'210mm 297mm':'215.9mm 279.4mm')+'; margin:0 }';
+ const raw=v.ok?svg(p,format):'';
+ rawSheet=raw;
+ $('printView').innerHTML=raw||'<p>Correct the layout before printing.</p>';
+ $('code').value=raw;
+ const special=p.holes.some((b,i)=>/[^\x20-\x7E]/.test(label(b,i)));
+ say('hand',v.ok?'Draw a '+p.W+' × '+p.H+' mm rectangle with a ruler. Mark each opening from the top left in mm.'+(special?' The print guide uses basic Latin characters. Use the numbers to match other labels.':''):'Resolve the layout notes first.');
+ $('rows').innerHTML=v.ok?'<table aria-label="Opening measurements, millimetres"><thead><tr><th scope="col">Opening</th><th scope="col">Left</th><th scope="col">Top</th><th scope="col">Width</th><th scope="col">Height</th></tr></thead><tbody>'+p.holes.map((b,i)=>'<tr><th scope="row">'+(i+1)+' '+esc(label(b,i))+'</th><td>'+b.x+'</td><td>'+b.y+'</td><td>'+b.w+'</td><td>'+b.h+'</td></tr>').join('')+'</tbody></table>':'';
+}
+function mock(){
+ const keys=[
+ [12.5,12.5,11,9,''],[39.5,12.5,11,9,'M'],
+ [13,67.5,12,11,'+'],[13,85.5,12,11,'−'],
+ [39,67.5,12,11,'⌃'],[39,85.5,12,11,'⌄'],
+ [10,26,9,5,'TV'],[26,26,9,5,'IN'],[42,26,9,5,'CC'],
+ [10,52,9,5,'↩'],[42,52,9,5,'☰'],
+ [26,42,11,9,'OK'],[26,103,10,7,'▶'],
+ [10,103,9,7,'Ⅱ'],[42,103,9,7,'■'],
+ [10,150,11,7,'…'],[42,150,11,7,'↶'],[26,150,11,7,'0']
+ ];
+ for(let n=0;n<9;n++)keys.push([10+n%3*16,116+Math.floor(n/3)*11,11,7,String(n+1)]);
+ return '<g font-family="Arial,sans-serif" text-anchor="middle"><rect width="52" height="165" rx="6" fill="#283940"/><rect x=".8" y=".8" width="50.4" height="163.4" rx="5.5" fill="none" stroke="#68777b" stroke-width=".4"/><circle cx="26" cy="42" r="11.7" fill="#495a63" stroke="#172328" stroke-width=".5"/><path d="M26 32v3m0 14v3M16 42h3m14 0h3" stroke="#fbfbeb" stroke-width=".75"/>'+
+ keys.map(([x,y,w,h,t],i)=>'<rect x="'+(x-w/2)+'" y="'+(y-h/2)+'" width="'+w+'" height="'+h+'" rx="'+Math.min(2.3,h/2)+'" fill="'+(i===0?'#b1382f':i<6?'#ecf0e4':'#495a63')+'" stroke="#19282d" stroke-width=".3"/><text x="'+x+'" y="'+(y+(i<6?1.7:1.05))+'" font-weight="bold" font-size="'+(i<6?'5':'3')+'" fill="'+(i<6?'#162528':'#fff')+'">'+t+'</text>').join('')+
+ '<g stroke="#fff" stroke-width=".75" fill="none"><path d="M12.5 9.6v3m-1.7-1.7a2.55 2.55 0 1 0 3.4 0"/></g><g fill="#dfe8e7" font-size="2.5"><text x="13" y="77.3">VOL</text><text x="39" y="77.3">CH</text></g></g>';
+}
+function paint(v){
+ const art=$('art');
+ if(!dims(p)){art.innerHTML='';art.style.display='none';return}
+ const W=p.W,H=p.H;
+ art.style.display='block';
+ art.setAttribute('viewBox','0 0 '+W+' '+H);
+ art.style.maxWidth=Math.min(315,(typeof matchMedia==='function'&&matchMedia('(max-width:550px)').matches?365:475)*W/H)+'px';
+ art.setAttribute('class',drawing?'draw':'');
+ const photoOK=photo&&photo.W===W&&photo.H===H;
+ art.setAttribute('aria-label',W+' by '+H+' mm paper. '+p.holes.map((b,i)=>label(b,i)+' at '+b.x+' left, '+b.y+' top, '+b.w+' by '+b.h+' mm').join('. '));
+ let s='<rect width="'+W+'" height="'+H+'" fill="'+(layout?'var(--paper)':'#1a2933')+'"/>';
+ if(photoOK)s+='<image x="0" y="0" width="'+W+'" height="'+H+'" preserveAspectRatio="none" href="'+photo.url+'"/>';
+ else if(p.sample)s+=mock();
+ else if(layout){
+  for(let x=5;x<W;x+=5)s+='<path d="M'+x+' 0v'+H+'" stroke="var(--hair)" stroke-width="'+(x%10?.12:.23)+'"/>';
+  for(let y=5;y<H;y+=5)s+='<path d="M0 '+y+'h'+W+'" stroke="var(--hair)" stroke-width="'+(y%10?.12:.23)+'"/>';
+ }
+ if(!layout){
+  let path='M0 0H'+W+'V'+H+'H0Z';
+  p.holes.forEach(b=>path+=' M'+b.x+' '+b.y+'h'+b.w+'v'+b.h+'h-'+b.w+'Z');
+  s+='<path fill="#fff" stroke="#25414c" stroke-width=".3" fill-rule="evenodd" d="'+path+'"/>';
+ }else{
+  s+='<rect x=".1" y=".1" width="'+(W-.2)+'" height="'+(H-.2)+'" stroke="var(--mut)" fill="none" stroke-width=".22"/>';
+  if(W>=8&&H>=8)s+='<rect x="2" y="2" width="'+(W-4)+'" height="'+(H-4)+'" stroke="'+(p.sample||photoOK?'#d6dfd5':'var(--mut)')+'" stroke-width=".2" stroke-dasharray="1 1" fill="none"/>';
+  p.holes.forEach((b,i)=>{
+   if(!validBox(b))return;
+   const selected=i===idx,invalid=v.bad.has(i),stroke=invalid?'#f56d56':selected?'#ffd462':'#66dec1';
+   const f=Math.min(5,b.h*.68,b.w*.69);
+   s+='<g data-pick="'+i+'"><rect x="'+b.x+'" y="'+b.y+'" width="'+b.w+'" height="'+b.h+'" fill="'+stroke+'" fill-opacity=".21" stroke="#192e34" stroke-width="1.1"/><rect x="'+b.x+'" y="'+b.y+'" width="'+b.w+'" height="'+b.h+'" stroke="'+stroke+'" stroke-width="'+(selected?.85:.59)+'" fill="transparent"'+(invalid?' stroke-dasharray="1 1"':'')+'/>';
+   if(!photoOK&&!p.sample)s+='<text fill="var(--ink)" x="'+(b.x+b.w/2)+'" y="'+(b.y+b.h/2+f*.34)+'" font-size="'+f+'" text-anchor="middle" font-weight="bold">'+(i+1)+'</text>';
+   if(selected||invalid)s+='<rect x="'+(b.x-1.65)+'" y="'+(b.y-1.65)+'" width="3.3" height="3.3" fill="'+stroke+'" stroke="#162f33" stroke-width=".3"/>';
+   s+='</g>';
+  });
+  if(anchor)s+='<circle cx="'+anchor.x+'" cy="'+anchor.y+'" r="1.6" fill="#ffd462" stroke="#162f33" stroke-width=".5"/>';
+ }
+ art.innerHTML=s;
+}
+function relative(e,el,w,h){
+ const z=el.getBoundingClientRect();
+ return {x:Math.max(0,Math.min(w,(e.clientX-z.left)*w/z.width)),y:Math.max(0,Math.min(h,(e.clientY-z.top)*h/z.height))};
+}
+function append(b){
+ if(!dims(p)||p.holes.length>=LIMIT)return;
+ snap();p.holes.push(b);idx=p.holes.length-1;layout=true;halt();redraw();
+}
+function reset(trial){
+ snap();halt();clearPhoto(false);
+ p=trial?example():{W:dims(p)?p.W:52,H:dims(p)?p.H:165,holes:[],sample:false};idx=0;layout=true;redraw();
+ if(!trial){$('W').focus();$('W').select?.()}
+}
+on('fresh',()=>reset(false));on('example',()=>reset(true));
+on('undo',()=>{
+ const a=stack.pop();if(!a)return;
+ p=JSON.parse(a.data);idx=a.idx;photo=a.photo;editing=null;halt();layout=true;
+ discardTemp();$('forget').hidden=!photo;say('pmsg',photo?'Photo restored.':'');redraw();
+});
+on('map',()=>{layout=true;redraw()});
+on('cover',()=>{if(!check(p).ok)return;layout=false;halt();redraw()});
+on('demoOK',()=>{if(p.sample&&!$('demoOK').hidden)append({label:'OK',x:19,y:36,w:14,h:12})});
+on('add',()=>{
+ const b=spare(p);
+ if(!b){say('notifier','No place for a new 4 mm sample opening on the current grid. Adjust the existing openings.');return}
+ append(b);$('label').focus();$('label').select?.();
+});
+on('draw',()=>{
+ drawing=!drawing;anchor=null;layout=true;redraw();
+ if(drawing&&typeof $('art').scrollIntoView==='function')$('art').scrollIntoView({block:'nearest'});
+});
+on('art',e=>{
+ if(!dims(p)||!layout)return;
+ if(drawing){
+  const pos=relative(e,$('art'),p.W,p.H);
+  if(!anchor){anchor=pos;redraw();return}
+  const b=corners(anchor,pos);
+  if(b.w<4||b.h<4){anchor=null;redraw();say('hint','Too small. Tap two corners at least 4 mm apart in both directions.');return}
+  b.label='Button '+(p.holes.length+1);append(b);return;
+ }
+ const g=e.target.closest('[data-pick]');
+ if(g){idx=Number(g.getAttribute('data-pick'));editing=null;redraw()}
+});
+on('remove',()=>{if(!p.holes[idx])return;snap();p.holes.splice(idx,1);idx=Math.max(0,Math.min(idx,p.holes.length-1));layout=true;halt();redraw()});
+$('which').addEventListener('change',()=>{idx=Number($('which').value);editing=null;layout=true;halt();redraw()});
+for(const k of ['W','H',...keys]){
+ $(k).addEventListener('input',()=>{
+  if(editing!==k){snap();editing=k}
+  if(k==='W'||k==='H'){
+   p[k]=readNum(k);
+   if(p.sample&&(p.W!==52||p.H!==165))p.sample=false;
+   if(photo&&(p.W!==photo.W||p.H!==photo.H)){photo=null;$('forget').hidden=!temp;say('pmsg','Size changed. Load the photo again to recalibrate.')}
+  }else if(p.holes[idx])p.holes[idx][k]=k==='label'?$(k).value.slice(0,16):readNum(k);
+  layout=true;halt();redraw(false)
+ });
+ $(k).addEventListener('blur',()=>{editing=null});
+}
+$('size').addEventListener('change',()=>{printView(check(p));say('notifier','')});
+
+
+function discardTemp(){
+ version++;temp=null;crop=[];$('photo').value='';$('cal').hidden=true;$('calphoto').innerHTML='';
+}
+function clearPhoto(forget=true){
+ discardTemp();photo=null;$('forget').hidden=true;say('pmsg','');
+ if(forget)stack.forEach(a=>a.photo=null);
+}
+on('forget',()=>{clearPhoto();redraw();say('pmsg','The photo was removed. The measurements are still here.')});
+function paintCrop(){
+ if(!temp)return;
+ const art=$('calphoto'),{w,h,thumb}=temp;
+ let s='<image href="'+thumb+'" width="'+w+'" height="'+h+'" preserveAspectRatio="none"/>';
+ const r=w/55;
+ if(crop.length>1)s+='<polyline points="'+crop.map(v=>v.x+','+v.y).join(' ')+(crop.length===4?' '+crop[0].x+','+crop[0].y:'')+'" fill="none" stroke="#ffda4d" stroke-width="'+(r*.4)+'"/>';
+ crop.forEach(v=>{s+='<circle cx="'+v.x+'" cy="'+v.y+'" r="'+r+'" fill="#ffda4d" stroke="#1d2d2e" stroke-width="'+(r*.22)+'"/>'});
+ art.setAttribute('viewBox','0 0 '+w+' '+h);art.style.maxWidth=Math.min(550*w/h,580)+'px';art.innerHTML=s;
+ const ready=!!projector(crop,p.W,p.H);
+ $('back').disabled=crop.length===0;$('apply').disabled=!ready;
+ say('where',crop.length<4?'Tap the '+['top left','top right','bottom right','bottom left'][crop.length]+' corner of the measured area.':ready?'Check the outline and measured size, then use this photo.':'Check the size, corner order and angle. Try a larger, straighter image of the remote.');
+ say('keep',p.sample?'Using this photo will clear the example openings.':'Your existing openings will keep their millimetre positions.');
+}
+$('photo').addEventListener('change',()=>{
+ const f=$('photo').files?.[0];if(!f)return;
+ discardTemp();const ticket=version;
+ const failure=()=>{if(ticket===version){say('pmsg','Could not read that photo. Try a cropped JPEG or PNG, or enter the dimensions by hand.');$('forget').hidden=!photo}};
+ if(!/^(image\/jpeg|image\/png)$/.test(f.type)||f.size>6000000||f.size<1){failure();return}
+ try{
+  const file=new FileReader();
+  file.onerror=failure;
+  say('pmsg','Loading the photo…');$('forget').hidden=false;
+  file.onload=()=>{
+   if(ticket!==version)return;
+   const pic=new Image();
+   pic.onerror=failure;
+   pic.onload=()=>{
+    if(ticket!==version)return;
+    try{
+     const n=pic.naturalWidth,m=pic.naturalHeight;
+     if(!n||!m||n*m>24000000||Math.min(n,m)<60||Math.max(n/m,m/n)>13){failure();return}
+     const ratio=Math.min(1,1450/Math.max(n,m)),w=Math.round(n*ratio),h=Math.round(m*ratio);
+     const canvas=document.createElement('canvas');canvas.width=w;canvas.height=h;
+     const ctx=canvas.getContext('2d');ctx.fillStyle='#ffffff';ctx.fillRect(0,0,w,h);ctx.drawImage(pic,0,0,w,h);
+     temp={thumb:canvas.toDataURL('image/jpeg',.89),w,h,ctx};
+     crop=[];$('cal').hidden=false;paintCrop();say('pmsg','');
+    }catch(e){failure()}
+   };
+   pic.src=file.result;
+  };
+  file.readAsDataURL(f);
+ }catch(e){failure()}
+});
+on('calphoto',e=>{
+ if(!temp||crop.length>=4)return;
+ const v=relative(e,$('calphoto'),temp.w,temp.h);
+ if(Number.isFinite(v.x+v.y)){crop.push(v);paintCrop()}
+});
+on('back',()=>{crop.pop();paintCrop()});
+on('apply',()=>{
+ const project=projector(crop,p.W,p.H);
+ if(!project||!temp)return;
+ try{
+  const canvas=document.createElement('canvas');
+  const scale=Math.min(6,1200/p.H,600/p.W);
+  const w=Math.round(p.W*scale),h=Math.round(p.H*scale);
+  canvas.width=w;canvas.height=h;
+  const c=canvas.getContext('2d'),source=temp.ctx.getImageData(0,0,temp.w,temp.h).data;
+  const image=c.createImageData(w,h),dest=image.data;
+  for(let y=0;y<h;y++)for(let x=0;x<w;x++){
+   const pos=project((x+.5)/w,(y+.5)/h);
+   const sx=Math.min(temp.w-1,Math.max(0,Math.floor(pos.x))),sy=Math.min(temp.h-1,Math.max(0,Math.floor(pos.y)));
+   const a=(sy*temp.w+sx)*4,b=(y*w+x)*4;
+   dest[b]=source[a];dest[b+1]=source[a+1];dest[b+2]=source[a+2];dest[b+3]=255;
+  }
+  c.putImageData(image,0,0);
+  const url=canvas.toDataURL('image/jpeg',.93);
+  snap();stack.forEach(a=>a.photo=null);
+  photo={url,W:p.W,H:p.H};discardTemp();
+  if(p.sample){p.holes=[];p.sample=false;idx=0}
+  layout=true;halt();redraw();
+  say('pmsg','Guide ready. Check every opening with a ruler. A photo can distort the measurements.');
+ }catch(e){say('pmsg','The image could not be aligned. Use manual measurements instead.')}
+});
+function fallback(){
+ $('manual').open=true;
+ say('notifier','If the viewer blocks this action, use the measurements or SVG below.');
+}
+function save(kind){
+ const report=check(p);
+ if(!report.ok)return;
+ try{
+  const isPdf=kind==='pdf',content=isPdf?pdf(p,$('size').value):rawSheet;
+  const file=new Blob([content],{type:isPdf?'application/pdf':'image/svg+xml;charset=utf-8'});
+  const url=URL.createObjectURL(file);
+  const a=document.createElement('a');a.href=url;a.download='Just-These-Buttons'+(p.sample?'-Example':'')+'.'+kind;
+  root.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),30000);
+  say('notifier','If the download does not start, open “Copy the plan by hand or save an SVG” below.');
+ }catch(e){fallback()}
+}
+on('download',()=>save('pdf'));on('saveSvg',()=>save('svg'));
+on('select',()=>{$('code').focus();$('code').select?.()});
+on('print',()=>{
+ if(!check(p).ok)return;
+ try{window.print();say('notifier','If the preview shows anything except the cut sheet, cancel it and use the PDF or measurements instead.')}
+ catch(e){fallback()}
+});
+redraw();
+
+})();</script></body></html>
